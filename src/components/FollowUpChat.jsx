@@ -173,6 +173,7 @@ export default function FollowUpChat({
       <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2.5">
         <input
           type="text"
+          aria-label="คำถามต่อเนื่อง"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           disabled={loading}

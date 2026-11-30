@@ -50,8 +50,10 @@ describe('parsePartialAdvisorText', () => {
 });
 
 describe('callGeminiAdvisor (streaming)', () => {
-  it('requires an API key', async () => {
-    await expect(callGeminiAdvisor({ apiKey: ' ', prompt: 'x' })).rejects.toThrow('API Key');
+  it('requires an API key when the server proxy is disabled', async () => {
+    await expect(
+      callGeminiAdvisor({ apiKey: ' ', prompt: 'x', useServerProxy: false })
+    ).rejects.toThrow('API Key');
   });
 
   it('streams partials, sends key via header, and returns the final parse', async () => {

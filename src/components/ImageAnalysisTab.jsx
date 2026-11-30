@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useId } from 'react';
 import {
   AlertCircle,
   Image as ImageIcon,
@@ -11,6 +11,7 @@ import {
 import { callGeminiAdvisor, prepareImageForGemini } from '../services/gemini';
 import { isAIConfigured } from '../utils/storage';
 import { calculateZodiacComparison } from '../utils/zodiac';
+import { Disclaimer } from './common';
 import FormattedAnalysis from './FormattedAnalysis';
 import FollowUpChat from './FollowUpChat';
 import LineShareBox from './LineShareBox';
@@ -23,6 +24,7 @@ export default function ImageAnalysisTab({
   profiles = [],
 }) {
   const fileInputRef = useRef(null);
+  const contextId = useId();
   const [imageData, setImageData] = useState(null);
   const [userContext, setUserContext] = useState('');
   const [loadingImage, setLoadingImage] = useState(false);
@@ -228,7 +230,7 @@ export default function ImageAnalysisTab({
         {/* Optional User Context */}
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <label className="text-sm text-[#a6a6a6]">
+            <label htmlFor={contextId} className="text-sm text-[#a6a6a6]">
               บริบทเพิ่มเติมหรือราศีของคุณ (ไม่บังคับ)
             </label>
             <div className="flex flex-wrap gap-1.5">
@@ -254,6 +256,7 @@ export default function ImageAnalysisTab({
             </div>
           </div>
           <textarea
+            id={contextId}
             rows={2}
             value={userContext}
             onChange={(e) => setUserContext(e.target.value)}
@@ -304,6 +307,7 @@ export default function ImageAnalysisTab({
       {aiResult && (
         <div className="space-y-6">
           <FormattedAnalysis content={aiResult.analysis} model={settings.model} />
+          <Disclaimer />
           {!aiResult.streaming && (
             <>
               <FollowUpChat

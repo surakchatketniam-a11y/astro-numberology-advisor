@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useId } from 'react';
 import {
   BookmarkPlus,
   Calendar,
@@ -22,6 +22,8 @@ import { callGeminiAdvisor } from '../services/gemini';
 import { isAIConfigured } from '../utils/storage';
 import { calculateThaiAscendant, THAI_PROVINCES } from '../utils/ascendant';
 import { renderZodiacCardPng } from '../utils/shareCard';
+import { useScrollToResult } from '../hooks/useScrollToResult';
+import { Disclaimer } from './common';
 import FormattedAnalysis from './FormattedAnalysis';
 import FollowUpChat from './FollowUpChat';
 import LineShareBox from './LineShareBox';
@@ -38,6 +40,8 @@ export default function ZodiacTab({
   onDeleteProfile,
 }) {
   const currentYearAD = new Date().getFullYear();
+  const uid = useId();
+  const [resultRef, scrollToResult] = useScrollToResult();
   const [day, setDay] = useState(15);
   const [month, setMonth] = useState(4);
   const [yearAD, setYearAD] = useState(1995);
@@ -109,6 +113,7 @@ export default function ZodiacTab({
       birthTime: birthTime.trim(),
       birthProvince: birthProvince.trim(),
     });
+    scrollToResult();
   };
 
   const handleSelectProfile = (profile) => {
@@ -271,6 +276,7 @@ export default function ZodiacTab({
         <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
           <input
             type="text"
+            aria-label="ชื่อโปรไฟล์"
             value={profileName}
             onChange={(e) => setProfileName(e.target.value)}
             placeholder="ตั้งชื่อโปรไฟล์เพื่อบันทึกข้อมูลเกิดด้านล่าง เช่น ของฉัน, แฟน, คุณแม่"
@@ -304,10 +310,11 @@ export default function ZodiacTab({
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label className="block text-sm text-[#a6a6a6] mb-2 flex items-center gap-1.5">
+            <label htmlFor={`${uid}-day`} className="block text-sm text-[#a6a6a6] mb-2 flex items-center gap-1.5">
               <Calendar className="h-4 w-4 text-[#FFC000]" /> วันที่
             </label>
             <select
+              id={`${uid}-day`}
               value={safeDay}
               onChange={(e) => setDay(Number(e.target.value))}
               className="lambo-input"
@@ -321,8 +328,9 @@ export default function ZodiacTab({
           </div>
 
           <div>
-            <label className="block text-sm text-[#a6a6a6] mb-2">เดือนเกิด</label>
+            <label htmlFor={`${uid}-month`} className="block text-sm text-[#a6a6a6] mb-2">เดือนเกิด</label>
             <select
+              id={`${uid}-month`}
               value={month}
               onChange={(e) => setMonth(Number(e.target.value))}
               className="lambo-input"
@@ -336,8 +344,9 @@ export default function ZodiacTab({
           </div>
 
           <div>
-            <label className="block text-sm text-[#a6a6a6] mb-2">ปีเกิด (พ.ศ.)</label>
+            <label htmlFor={`${uid}-year`} className="block text-sm text-[#a6a6a6] mb-2">ปีเกิด (พ.ศ.)</label>
             <select
+              id={`${uid}-year`}
               value={yearAD}
               onChange={(e) => setYearAD(Number(e.target.value))}
               className="lambo-input"
@@ -354,10 +363,11 @@ export default function ZodiacTab({
         {/* Optional fields */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
           <div>
-            <label className="block text-sm text-[#7D7D7D] mb-2 flex items-center gap-1.5">
+            <label htmlFor={`${uid}-time`} className="block text-sm text-[#7D7D7D] mb-2 flex items-center gap-1.5">
               <Clock className="h-4 w-4 text-[#7D7D7D]" /> เวลาเกิด (ไม่บังคับ — เสริมวิเคราะห์ AI)
             </label>
             <input
+              id={`${uid}-time`}
               type="time"
               value={birthTime}
               onChange={(e) => setBirthTime(e.target.value)}
@@ -366,10 +376,11 @@ export default function ZodiacTab({
           </div>
 
           <div>
-            <label className="block text-sm text-[#7D7D7D] mb-2 flex items-center gap-1.5">
+            <label htmlFor={`${uid}-province`} className="block text-sm text-[#7D7D7D] mb-2 flex items-center gap-1.5">
               <MapPin className="h-4 w-4 text-[#7D7D7D]" /> จังหวัดที่เกิด (ไม่บังคับ)
             </label>
             <input
+              id={`${uid}-province`}
               type="text"
               list="thai-provinces-list"
               value={birthProvince}
@@ -396,7 +407,7 @@ export default function ZodiacTab({
 
       {/* Instant Client-side Comparison Result */}
       {result && (
-        <div className="space-y-6">
+        <div ref={resultRef} className="space-y-6 scroll-mt-20 sm:scroll-mt-24">
           {/* Summary Strip */}
           <div className="lambo-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
@@ -533,6 +544,7 @@ export default function ZodiacTab({
             </div>
             <input
               type="text"
+              aria-label="คำถามเพิ่มเติมสำหรับ AI (ไม่บังคับ)"
               value={focusTopic}
               onChange={(e) => setFocusTopic(e.target.value)}
               placeholder="คำถามเพิ่มเติม (ไม่บังคับ) เช่น อยากวางแผนเปลี่ยนงานช่วงครึ่งปีหลัง หรือบริหารการเงิน"
@@ -579,6 +591,8 @@ export default function ZodiacTab({
               />
             </>
           )}
+
+          <Disclaimer />
 
           {/* LINE Share Box */}
           <LineShareBox

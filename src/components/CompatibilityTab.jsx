@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   Clock,
@@ -13,12 +13,15 @@ import { THAI_MONTHS } from '../utils/zodiac';
 import { analyzeCompatibility, displayName } from '../utils/compatibility';
 import { callGeminiAdvisor } from '../services/gemini';
 import { isAIConfigured } from '../utils/storage';
+import { useScrollToResult } from '../hooks/useScrollToResult';
+import { Disclaimer } from './common';
 import ProfileBar from './ProfileBar';
 import FormattedAnalysis from './FormattedAnalysis';
 import LineShareBox from './LineShareBox';
 
 function PersonCard({ title, accent, value, onChange }) {
   const currentYearAD = new Date().getFullYear();
+  const timeId = useId();
   const years = useMemo(() => {
     const list = [];
     for (let y = currentYearAD; y >= 1935; y--) list.push(y);
@@ -38,6 +41,7 @@ function PersonCard({ title, accent, value, onChange }) {
       />
       <input
         type="text"
+        aria-label={`${title} ชื่อหรือชื่อเล่น`}
         value={value.name}
         onChange={(e) => set({ name: e.target.value })}
         placeholder="ชื่อ/ชื่อเล่น (ไม่บังคับ)"
@@ -83,10 +87,12 @@ function PersonCard({ title, accent, value, onChange }) {
         </select>
       </div>
       <div>
-        <label className="block text-sm text-[#7D7D7D] mb-2 flex items-center gap-1.5">
+        <label htmlFor={timeId} className="block text-sm text-[#7D7D7D] mb-2 flex items-center gap-1.5">
           <Clock className="h-4 w-4" /> เวลาเกิด (ไม่บังคับ — ให้ราศีจันทร์แม่นขึ้น)
         </label>
         <input
+          id={timeId}
+          aria-label={`${title} เวลาเกิด (ไม่บังคับ)`}
           type="time"
           value={value.birthTime}
           onChange={(e) => set({ birthTime: e.target.value })}
@@ -113,6 +119,7 @@ export default function CompatibilityTab({ settings, onOpenSettings, onSaveHisto
   const [loadingAI, setLoadingAI] = useState(false);
   const [aiError, setAiError] = useState('');
   const abortRef = useRef(null);
+  const [resultRef, scrollToResult] = useScrollToResult();
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
@@ -123,6 +130,7 @@ export default function CompatibilityTab({ settings, onOpenSettings, onSaveHisto
     abortRef.current?.abort();
     const r = analyzeCompatibility(normalize(a), normalize(b));
     setResult(r);
+    scrollToResult();
     setAiResult(null);
     setAiError('');
     onSaveHistory({
@@ -223,7 +231,7 @@ export default function CompatibilityTab({ settings, onOpenSettings, onSaveHisto
       </form>
 
       {result && (
-        <div className="space-y-6">
+        <div ref={resultRef} className="space-y-6 scroll-mt-20 sm:scroll-mt-24">
           <div className="lambo-card border-t-2 border-t-[#FFC000] p-5 sm:p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="min-w-0">
@@ -356,6 +364,8 @@ export default function CompatibilityTab({ settings, onOpenSettings, onSaveHisto
           </div>
 
           {aiResult && <FormattedAnalysis content={aiResult.analysis} model={settings.model} />}
+
+          <Disclaimer />
 
           <LineShareBox
             text={showAiSummary ? aiResult.lineSummary : result.lineSummary}

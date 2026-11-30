@@ -91,6 +91,7 @@ export default function ProfileBar({ current, defaultName = '', onPick, label = 
         <div className="flex flex-wrap items-center gap-2">
           <input
             type="text"
+            aria-label="ชื่อโปรไฟล์"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="ตั้งชื่อโปรไฟล์ เช่น ฉัน, แม่, แฟน"

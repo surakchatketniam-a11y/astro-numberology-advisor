@@ -35,27 +35,27 @@ export default function NumerologyBalanceChart({
 
   return (
     <div className="lambo-panel p-5 sm:p-6 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#333333] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
         <div>
-          <p className="font-display-latin text-[11px] text-[#FFC000] tracking-[0.225px]">
+          <p className="font-display-latin text-[11px] text-spark tracking-[0.225px]">
             5-DIMENSION ENERGY BALANCE
           </p>
-          <h3 className="text-base sm:text-lg font-medium text-white mt-0.5">
+          <h3 className="text-base sm:text-lg font-medium text-ink mt-0.5">
             {secondary ? 'กราฟเปรียบเทียบสมดุลพลังงาน 5 ด้าน (A vs B)' : 'กราฟสมดุลพลังงาน 5 ด้าน'}
           </h3>
         </div>
 
         <div className="flex flex-wrap items-center gap-4 text-xs">
           <div className="flex items-center gap-2">
-            <span className="h-3 w-3 bg-[#FFC000] inline-block" />
-            <span className="text-white font-medium">
+            <span className="h-3 w-3 bg-spark inline-block" />
+            <span className="text-ink font-medium">
               {secondary ? `${primaryLabel} (${primary.overall}/100)` : `สมดุลเฉลี่ย ${primary.overall}/100`}
             </span>
           </div>
           {secondary && (
             <div className="flex items-center gap-2">
-              <span className="h-3 w-3 bg-[#29ABE2] inline-block" />
-              <span className="text-[#29ABE2] font-medium">
+              <span className="h-3 w-3 bg-azure inline-block" />
+              <span className="text-azure font-medium">
                 {secondaryLabel} ({secondary.overall}/100)
               </span>
             </div>
@@ -65,7 +65,7 @@ export default function NumerologyBalanceChart({
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
         {/* Sharp Pentagon Radar SVG */}
-        <div className="md:col-span-5 flex justify-center bg-black border border-[#262626] p-3">
+        <div className="md:col-span-5 flex justify-center bg-inset border border-line-faint p-3">
           <svg
             viewBox={`0 0 ${size} ${size}`}
             className="w-full max-w-[270px] h-auto"
@@ -78,7 +78,7 @@ export default function NumerologyBalanceChart({
                 key={lvl}
                 points={getRingPoints(lvl, cx, cy, radius)}
                 fill="none"
-                stroke={lvl === 1 ? '#494949' : '#262626'}
+                stroke={lvl === 1 ? 'var(--color-line-strong)' : 'var(--color-line-faint)'}
                 strokeWidth="1"
               />
             ))}
@@ -95,7 +95,7 @@ export default function NumerologyBalanceChart({
                   y1={cy}
                   x2={x2}
                   y2={y2}
-                  stroke="#262626"
+                  stroke="var(--color-line-faint)"
                   strokeWidth="1"
                 />
               );
@@ -105,8 +105,8 @@ export default function NumerologyBalanceChart({
             {secondary && (
               <polygon
                 points={getPolygonPoints(secondary.scores, cx, cy, radius)}
-                fill="rgba(41, 171, 226, 0.18)"
-                stroke="#29ABE2"
+                fill="color-mix(in srgb, var(--color-azure) 18%, transparent)"
+                stroke="var(--color-azure)"
                 strokeWidth="2"
               />
             )}
@@ -114,8 +114,8 @@ export default function NumerologyBalanceChart({
             {/* Primary Polygon (A) */}
             <polygon
               points={getPolygonPoints(primary.scores, cx, cy, radius)}
-              fill="rgba(255, 192, 0, 0.2)"
-              stroke="#FFC000"
+              fill="color-mix(in srgb, var(--color-spark) 20%, transparent)"
+              stroke="var(--color-spark)"
               strokeWidth="2"
             />
 
@@ -125,7 +125,7 @@ export default function NumerologyBalanceChart({
               const r = radius * ((primary.scores[dim.key] || 0) / 100);
               const x = cx + Math.cos(angle) * r;
               const y = cy + Math.sin(angle) * r;
-              return <rect key={dim.key} x={x - 3} y={y - 3} width="6" height="6" fill="#FFC000" />;
+              return <rect key={dim.key} x={x - 3} y={y - 3} width="6" height="6" fill="var(--color-spark)" />;
             })}
 
             {/* Axis Labels */}
@@ -141,7 +141,7 @@ export default function NumerologyBalanceChart({
                   y={y}
                   textAnchor="middle"
                   dominantBaseline="middle"
-                  fill="#a6a6a6"
+                  fill="var(--color-muted)"
                   fontSize="11"
                   fontFamily="Anuphan, Noto Sans Thai, sans-serif"
                 >
@@ -160,31 +160,31 @@ export default function NumerologyBalanceChart({
             return (
               <div key={dim.key} className="space-y-1.5">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-[#F5F5F5]">{dim.label}</span>
+                  <span className="text-ink-soft">{dim.label}</span>
                   <div className="flex items-center gap-3 font-medium">
-                    <span className="text-[#FFC000]">{valA}</span>
+                    <span className="text-spark">{valA}</span>
                     {valB !== null && (
                       <>
-                        <span className="text-[#494949]">/</span>
-                        <span className="text-[#29ABE2]">{valB}</span>
+                        <span className="text-line-strong">/</span>
+                        <span className="text-azure">{valB}</span>
                       </>
                     )}
                   </div>
                 </div>
 
                 {/* Primary Bar */}
-                <div className="h-2 bg-black border border-[#262626] overflow-hidden">
+                <div className="h-2 bg-inset border border-line-faint overflow-hidden">
                   <div
-                    className="h-full bg-[#FFC000]"
+                    className="h-full bg-spark"
                     style={{ width: `${valA}%` }}
                   />
                 </div>
 
                 {/* Secondary Bar (Compare Mode) */}
                 {valB !== null && (
-                  <div className="h-2 bg-black border border-[#262626] overflow-hidden">
+                  <div className="h-2 bg-inset border border-line-faint overflow-hidden">
                     <div
-                      className="h-full bg-[#29ABE2]"
+                      className="h-full bg-azure"
                       style={{ width: `${valB}%` }}
                     />
                   </div>

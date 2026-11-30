@@ -4,15 +4,15 @@
 @layer base {
   html {
     font-family: var(--font-body);
-    background-color: #000000;
-    color: #FFFFFF;
+    background-color: var(--color-page);
+    color: var(--color-ink);
     scroll-behavior: smooth;
   }
 
   body {
     min-height: 100dvh;
-    background-color: #000000;
-    color: #FFFFFF;
+    background-color: var(--color-page);
+    color: var(--color-ink);
     font-size: 16px;
     line-height: var(--text-body-ui-lh);
     overflow-wrap: break-word;
@@ -33,28 +33,28 @@
 
 /* Surface elevation via color layering — no shadows, no gradients, sharp 0px corners */
 .lambo-panel {
-  background-color: #181818;
-  border: 1px solid #333333;
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-line);
   border-radius: 0px;
 }
 
 .lambo-card {
-  background-color: #202020;
-  border: 1px solid #333333;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-line);
   border-radius: 0px;
 }
 
 .lambo-inset {
-  background-color: #121212;
-  border: 1px solid #262626;
+  background-color: var(--color-well);
+  border: 1px solid var(--color-line-faint);
   border-radius: 0px;
 }
 
 /* Primary Lamborghini Gold CTA — sharp 0px, color-only hover */
 .lambo-btn-gold {
-  background-color: #FFC000;
-  color: #000000;
-  border: 1px solid #FFC000;
+  background-color: var(--color-spark);
+  color: var(--color-spark-ink);
+  border: 1px solid var(--color-spark);
   border-radius: 0px;
   font-weight: 600;
   min-height: 48px;
@@ -62,20 +62,20 @@
 }
 
 .lambo-btn-gold:hover:not(:disabled) {
-  background-color: #917300;
-  border-color: #917300;
-  color: #FFFFFF;
+  background-color: var(--color-spark-hover);
+  border-color: var(--color-spark-hover);
+  color: var(--color-ink);
 }
 
 .lambo-btn-gold:focus-visible {
-  outline: 2px solid #FFC000;
+  outline: 2px solid var(--color-spark);
   outline-offset: 2px;
 }
 
 .lambo-btn-gold:disabled {
-  background-color: #664d00;
-  border-color: #664d00;
-  color: #000000;
+  background-color: var(--color-spark-disabled);
+  border-color: var(--color-spark-disabled);
+  color: var(--color-spark-ink);
   opacity: 0.6;
   cursor: not-allowed;
 }
@@ -83,21 +83,21 @@
 /* Secondary Transparent Ghost CTA — 1px solid white 50%, hover Teal Action */
 .lambo-btn-ghost {
   background-color: transparent;
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: var(--color-ink);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 50%, transparent);
   border-radius: 0px;
   min-height: 48px;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .lambo-btn-ghost:hover:not(:disabled) {
-  background-color: #1EAEDB;
-  border-color: #1EAEDB;
-  color: #FFFFFF;
+  background-color: var(--color-azure-strong);
+  border-color: var(--color-azure-strong);
+  color: var(--color-ink);
 }
 
 .lambo-btn-ghost:focus-visible {
-  outline: 2px solid #FFC000;
+  outline: 2px solid var(--color-spark);
   outline-offset: 2px;
 }
 
@@ -108,9 +108,9 @@
 
 /* White Filled Button */
 .lambo-btn-white {
-  background-color: #FFFFFF;
-  color: #000000;
-  border: 1px solid #FFFFFF;
+  background-color: var(--color-ink);
+  color: var(--color-spark-ink);
+  border: 1px solid var(--color-ink);
   border-radius: 0px;
   font-weight: 600;
   min-height: 48px;
@@ -118,16 +118,16 @@
 }
 
 .lambo-btn-white:hover:not(:disabled) {
-  background-color: #E6E6E6;
-  border-color: #E6E6E6;
+  background-color: var(--color-ink-hover);
+  border-color: var(--color-ink-hover);
 }
 
 /* Sharp Input / Select */
 .lambo-input {
   width: 100%;
-  background-color: #000000;
-  color: #FFFFFF;
-  border: 1px solid #494949;
+  background-color: var(--color-inset);
+  color: var(--color-ink);
+  border: 1px solid var(--color-line-strong);
   border-radius: 0px;
   min-height: 46px;
   padding: 10px 14px;
@@ -137,12 +137,12 @@
 }
 
 .lambo-input::placeholder {
-  color: #7D7D7D;
+  color: var(--color-subtle);
 }
 
 .lambo-input:focus {
   outline: none;
-  border-color: #FFC000;
+  border-color: var(--color-spark);
 }
 
 /* Micro metallic badge (2px radius max per DESIGN.md) */
@@ -167,13 +167,13 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: var(--color-page);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #333333;
+  background: var(--color-line);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #FFC000;
+  background: var(--color-spark);
 }

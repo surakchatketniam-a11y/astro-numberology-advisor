@@ -52,18 +52,18 @@ export default function ProfileBar({ current, defaultName = '', onPick, label = 
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap items-center gap-2">
-        <UserRound className="h-4 w-4 text-[#FFC000] shrink-0" aria-hidden="true" />
+        <UserRound className="h-4 w-4 text-spark shrink-0" aria-hidden="true" />
         <select
           aria-label={label}
           value={selectedId}
           onChange={(e) => handlePick(e.target.value)}
           className="lambo-input flex-1 min-w-[10rem] text-sm"
         >
-          <option value="" className="bg-black text-white">
+          <option value="" className="bg-inset text-ink">
             {profiles.length ? `${label} (${profiles.length})` : 'ยังไม่มีโปรไฟล์ที่บันทึกไว้'}
           </option>
           {profiles.map((p) => (
-            <option key={p.id} value={p.id} className="bg-black text-white">
+            <option key={p.id} value={p.id} className="bg-inset text-ink">
               {p.name} — {p.day}/{p.month}/{p.yearAD + 543}
             </option>
           ))}
@@ -71,7 +71,7 @@ export default function ProfileBar({ current, defaultName = '', onPick, label = 
         <button
           type="button"
           onClick={openSave}
-          className="h-11 px-3 inline-flex items-center gap-1.5 text-sm text-[#a6a6a6] hover:text-white hover:bg-[#202020] border border-[#333333] cursor-pointer"
+          className="h-11 px-3 inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink hover:bg-card border border-line cursor-pointer"
         >
           <Save className="h-4 w-4" /> บันทึกเป็นโปรไฟล์
         </button>
@@ -79,7 +79,7 @@ export default function ProfileBar({ current, defaultName = '', onPick, label = 
           <button
             type="button"
             onClick={handleDelete}
-            className="h-11 w-11 inline-flex items-center justify-center text-[#7D7D7D] hover:text-[#ff8a80] hover:bg-[#291614] border border-[#333333] cursor-pointer"
+            className="h-11 w-11 inline-flex items-center justify-center text-subtle hover:text-coral hover:bg-coral-tint border border-line cursor-pointer"
             aria-label={`ลบโปรไฟล์ ${selected.name}`}
           >
             <Trash2 className="h-4 w-4" />
@@ -111,7 +111,7 @@ export default function ProfileBar({ current, defaultName = '', onPick, label = 
           <button
             type="button"
             onClick={() => setSaving(false)}
-            className="h-11 px-3 text-sm text-[#7D7D7D] hover:text-white cursor-pointer"
+            className="h-11 px-3 text-sm text-subtle hover:text-ink cursor-pointer"
           >
             ยกเลิก
           </button>
@@ -119,7 +119,7 @@ export default function ProfileBar({ current, defaultName = '', onPick, label = 
       )}
 
       {message && (
-        <p role="status" className={`text-sm ${message.kind === 'ok' ? 'text-[#4ade80]' : 'text-[#ff8a80]'}`}>
+        <p role="status" className={`text-sm ${message.kind === 'ok' ? 'text-mint' : 'text-coral'}`}>
           {message.text}
         </p>
       )}

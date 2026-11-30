@@ -108,7 +108,7 @@ export default function ThaiZodiacWheel({ ascendant, sunSignId }) {
 
               let fill = 'var(--color-well)';
               if (isSelected) fill = 'var(--color-card)';
-              if (isAsc) fill = 'color-mix(in srgb, var(--color-spark) 22%, transparent)';
+              if (isAsc) fill = 'color-mix(in srgb, var(--color-spark) 18%, transparent)';
 
               return (
                 <g

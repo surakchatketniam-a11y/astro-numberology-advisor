@@ -3,62 +3,66 @@
  * Each --color-x creates Tailwind utilities (bg-x, text-x, border-x, ...) and
  * is usable as var(--color-x) in CSS and inline SVG.
  * "static" keeps every variable in the output, even ones used only through var().
- * Not covered yet: the canvas share cards (utils/shareCard.js), icons,
- * manifest.json and the theme-color meta tag.
+ * Keep the canvas share cards (utils/shareCard.js), icons, manifest and
+ * theme-color meta tag in sync with this palette.
  */
 @theme static {
   /* Backgrounds and surfaces */
-  --color-page: #000000;
-  --color-inset: #000000;
-  --color-scrim: #000000;
-  --color-well: #121212;
-  --color-panel: #181818;
-  --color-card: #202020;
-  --color-notice: #181400;
+  --color-page: #0B1030;
+  --color-inset: #2A3585;
+  --color-scrim: #0B1030;
+  --color-well: #101640;
+  --color-panel: #141B4D;
+  --color-card: #1D2766;
+  --color-notice: #292344;
+  --color-sky-glow: #3B2A7A;
 
   /* Lines (dim to bright) */
-  --color-line-faint: #262626;
-  --color-line: #333333;
-  --color-line-strong: #494949;
-  --color-line-bright: #707070;
+  --color-line-faint: #303B83;
+  --color-line: #3A4699;
+  --color-line-strong: #5967B9;
+  --color-line-bright: #9BA8EA;
+
+  /* Control outlines must contrast with both the field and its surroundings. */
+  --color-control-line: #8794D5;
 
   /* Text */
-  --color-ink: #ffffff;
-  --color-ink-soft: #f5f5f5;
-  --color-ink-hover: #e6e6e6;
-  --color-muted: #a6a6a6;
-  --color-steel: #969696;
-  --color-subtle: #7d7d7d;
-  --color-dim: #666666;
+  --color-ink: #F4F6FF;
+  --color-ink-soft: #E0E5FA;
+  --color-ink-hover: #DFE5FF;
+  --color-muted: #B4BCE8;
+  --color-steel: #B4BCE8;
+  --color-subtle: #B4BCE8;
+  --color-dim: #B4BCE8;
 
   /* Spark: primary accent */
-  --color-spark: #ffc000;
-  --color-spark-soft: #ffce3e;
-  --color-spark-hover: #917300;
-  --color-spark-disabled: #664d00;
-  --color-spark-line: #594300;
-  --color-spark-tint: #2e2300;
-  --color-spark-ink: #000000;
-  --color-warn-tint: #281f06;
+  --color-spark: #FFC000;
+  --color-spark-soft: #FFCE3E;
+  --color-spark-hover: #FFD24D;
+  --color-spark-disabled: #343C71;
+  --color-spark-line: #6C5933;
+  --color-spark-tint: #34304F;
+  --color-spark-ink: #2B2100;
+  --color-warn-tint: #302944;
 
   /* Azure: second system (western / option B) */
-  --color-azure: #29abe2;
-  --color-azure-strong: #1eaedb;
-  --color-azure-line: #1b4f68;
-  --color-azure-tint: #0b222e;
-  --color-link: #3860be;
+  --color-azure: #8BD8FF;
+  --color-azure-strong: #74C8F4;
+  --color-azure-line: #375E91;
+  --color-azure-tint: #192F58;
+  --color-link: #CAB9FF;
 
   /* Coral: errors and destructive actions */
-  --color-coral: #ff8a80;
-  --color-coral-line: #59302d;
-  --color-coral-tint: #291614;
+  --color-coral: #FF8A80;
+  --color-coral-line: #744967;
+  --color-coral-tint: #392642;
 
   /* Mint: success */
-  --color-mint: #4ade80;
-  --color-mint-line: #1a4e2d;
-  --color-mint-line-strong: #1f5c3a;
-  --color-mint-tint: #0c2414;
-  --color-mint-tint-soft: #0d1f15;
+  --color-mint: #6EE7B7;
+  --color-mint-line: #326857;
+  --color-mint-line-strong: #43846F;
+  --color-mint-tint: #16363E;
+  --color-mint-tint-soft: #162B3A;
 }
 
 :root {

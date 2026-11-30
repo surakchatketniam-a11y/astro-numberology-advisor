@@ -114,7 +114,7 @@ export default function HistoryModal({ isOpen, onClose, history, onDelete, onCle
               type="button"
               onClick={handleExport}
               disabled={history.length === 0}
-              className="h-9 px-3 inline-flex items-center gap-1.5 text-xs sm:text-sm text-muted hover:text-ink hover:bg-card border border-line disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="h-9 px-3 inline-flex items-center gap-1.5 text-xs sm:text-sm text-muted enabled:hover:text-ink enabled:hover:bg-card border border-line disabled:bg-spark-disabled disabled:cursor-not-allowed transition-colors cursor-pointer"
               aria-label="สำรองประวัติเป็นไฟล์"
             >
               <Download className="h-4 w-4" />

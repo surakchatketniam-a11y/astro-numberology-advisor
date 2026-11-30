@@ -3,6 +3,7 @@
 
 @layer base {
   html {
+    color-scheme: only dark;
     font-family: var(--font-body);
     background-color: var(--color-page);
     color: var(--color-ink);
@@ -11,7 +12,10 @@
 
   body {
     min-height: 100dvh;
-    background-color: var(--color-page);
+    background:
+      radial-gradient(900px 500px at 15% -10%, var(--color-inset) 0%, transparent 60%),
+      radial-gradient(700px 400px at 90% 10%, var(--color-sky-glow) 0%, transparent 55%),
+      var(--color-page);
     color: var(--color-ink);
     font-size: 16px;
     line-height: var(--text-body-ui-lh);
@@ -31,7 +35,7 @@
   font-weight: 400;
 }
 
-/* Surface elevation via color layering — no shadows, no gradients, sharp 0px corners */
+/* Surface elevation via color layering */
 .lambo-panel {
   background-color: var(--color-panel);
   border: 1px solid var(--color-line);
@@ -50,7 +54,7 @@
   border-radius: 0px;
 }
 
-/* Primary Lamborghini Gold CTA — sharp 0px, color-only hover */
+/* Primary CTA */
 .lambo-btn-gold {
   background-color: var(--color-spark);
   color: var(--color-spark-ink);
@@ -64,7 +68,6 @@
 .lambo-btn-gold:hover:not(:disabled) {
   background-color: var(--color-spark-hover);
   border-color: var(--color-spark-hover);
-  color: var(--color-ink);
 }
 
 .lambo-btn-gold:focus-visible {
@@ -72,15 +75,7 @@
   outline-offset: 2px;
 }
 
-.lambo-btn-gold:disabled {
-  background-color: var(--color-spark-disabled);
-  border-color: var(--color-spark-disabled);
-  color: var(--color-spark-ink);
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-/* Secondary Transparent Ghost CTA — 1px solid white 50%, hover Teal Action */
+/* Secondary ghost CTA */
 .lambo-btn-ghost {
   background-color: transparent;
   color: var(--color-ink);
@@ -91,9 +86,8 @@
 }
 
 .lambo-btn-ghost:hover:not(:disabled) {
-  background-color: var(--color-azure-strong);
+  background-color: var(--color-azure-tint);
   border-color: var(--color-azure-strong);
-  color: var(--color-ink);
 }
 
 .lambo-btn-ghost:focus-visible {
@@ -101,12 +95,7 @@
   outline-offset: 2px;
 }
 
-.lambo-btn-ghost:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-/* White Filled Button */
+/* Light filled CTA */
 .lambo-btn-white {
   background-color: var(--color-ink);
   color: var(--color-spark-ink);
@@ -122,12 +111,21 @@
   border-color: var(--color-ink-hover);
 }
 
-/* Sharp Input / Select */
+.lambo-btn-gold:disabled,
+.lambo-btn-ghost:disabled,
+.lambo-btn-white:disabled {
+  background-color: var(--color-spark-disabled);
+  border-color: var(--color-control-line);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+/* Shared input, select and textarea */
 .lambo-input {
   width: 100%;
   background-color: var(--color-inset);
   color: var(--color-ink);
-  border: 1px solid var(--color-line-strong);
+  border: 1px solid var(--color-control-line);
   border-radius: 0px;
   min-height: 46px;
   padding: 10px 14px;
@@ -136,8 +134,14 @@
   transition: border-color 0.15s ease;
 }
 
-.lambo-input::placeholder {
-  color: var(--color-subtle);
+.lambo-input::placeholder,
+.lambo-input:disabled {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+.lambo-input:disabled {
+  -webkit-text-fill-color: var(--color-muted);
 }
 
 .lambo-input:focus {
@@ -160,7 +164,7 @@
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
-/* Flat achromatic scrollbars */
+/* Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;

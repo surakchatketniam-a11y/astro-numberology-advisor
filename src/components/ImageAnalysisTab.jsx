@@ -174,7 +174,7 @@ export default function ImageAnalysisTab({
             onDragOver={(e) => e.preventDefault()}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
-            className="border border-dashed border-line-strong hover:border-spark bg-inset hover:bg-well transition-colors p-8 sm:p-10 text-center cursor-pointer"
+            className="border border-dashed border-control-line hover:border-spark bg-inset hover:bg-well transition-colors p-8 sm:p-10 text-center cursor-pointer"
           >
             <input
               ref={fileInputRef}

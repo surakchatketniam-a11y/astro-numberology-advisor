@@ -157,9 +157,8 @@ function AppShell() {
   };
 
   return (
-    <div className="min-h-dvh bg-page text-ink flex flex-col pb-24 md:pb-12">
-      {/* Minimalist Floating Black Top Bar */}
-      <header className="sticky top-0 z-30 bg-page border-b border-card">
+    <div className="min-h-dvh text-ink flex flex-col pb-24 md:pb-12">
+      <header className="sticky top-0 z-30 bg-page border-b border-card pt-[env(safe-area-inset-top)]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <img
@@ -192,7 +191,7 @@ function AppShell() {
               <button
                 type="button"
                 onClick={handleInstallPWA}
-                className="inline-flex items-center gap-1.5 px-3 h-10 bg-spark hover:bg-spark-hover text-spark-ink hover:text-ink text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 h-10 bg-spark hover:bg-spark-hover text-spark-ink text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">ติดตั้งแอป</span>

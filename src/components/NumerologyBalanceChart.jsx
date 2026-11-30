@@ -165,7 +165,7 @@ export default function NumerologyBalanceChart({
                     <span className="text-spark">{valA}</span>
                     {valB !== null && (
                       <>
-                        <span className="text-line-strong">/</span>
+                        <span className="text-muted">/</span>
                         <span className="text-azure">{valB}</span>
                       </>
                     )}

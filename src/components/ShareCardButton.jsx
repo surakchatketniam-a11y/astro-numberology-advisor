@@ -34,7 +34,7 @@ export default function ShareCardButton({
       disabled={generating}
       className={`w-full flex items-center justify-center gap-2 px-5 py-3.5 text-sm sm:text-base font-medium cursor-pointer transition-colors min-h-[48px] border ${
         done
-          ? 'bg-[#0c2414] border-[#4ade80] text-[#4ade80]'
+          ? 'bg-mint-tint border-mint text-mint'
           : 'lambo-btn-white'
       }`}
     >

@@ -155,15 +155,15 @@ export default function ImageAnalysisTab({
   return (
     <div className="space-y-6">
       <form onSubmit={handleAnalyze} className="lambo-panel p-5 sm:p-8 space-y-6">
-        <div className="border-b border-[#333333] pb-4">
-          <p className="font-display-latin text-xs text-[#FFC000] tracking-[0.225px] mb-1">
+        <div className="border-b border-line pb-4">
+          <p className="font-display-latin text-xs text-spark tracking-[0.225px] mb-1">
             VISION ADVISORY ENGINE
           </p>
-          <h2 className="text-xl sm:text-2xl font-medium text-white flex items-center gap-2.5">
-            <ImageIcon className="h-5 w-5 text-[#FFC000] shrink-0" />
+          <h2 className="text-xl sm:text-2xl font-medium text-ink flex items-center gap-2.5">
+            <ImageIcon className="h-5 w-5 text-spark shrink-0" />
             วิเคราะห์จากภาพคำทำนาย (Gemini Vision)
           </h2>
-          <p className="text-sm sm:text-base text-[#7D7D7D] mt-1">
+          <p className="text-sm sm:text-base text-subtle mt-1">
             อัปโหลดภาพโพสต์ดวงรายปักษ์ ดาวใหญ่ย้าย หรือภาพคำทำนาย เพื่อให้ AI ช่วยตีความอย่างมีเหตุผลและไม่สร้างความกังวล
           </p>
         </div>
@@ -174,7 +174,7 @@ export default function ImageAnalysisTab({
             onDragOver={(e) => e.preventDefault()}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
-            className="border border-dashed border-[#494949] hover:border-[#FFC000] bg-black hover:bg-[#121212] transition-colors p-8 sm:p-10 text-center cursor-pointer"
+            className="border border-dashed border-line-strong hover:border-spark bg-inset hover:bg-well transition-colors p-8 sm:p-10 text-center cursor-pointer"
           >
             <input
               ref={fileInputRef}
@@ -184,20 +184,20 @@ export default function ImageAnalysisTab({
               onChange={(e) => handleFileChange(e.target.files?.[0])}
             />
             {loadingImage ? (
-              <div className="flex flex-col items-center gap-3 text-[#FFC000]">
+              <div className="flex flex-col items-center gap-3 text-spark">
                 <Loader2 className="h-8 w-8 animate-spin" />
                 <p className="text-base">กำลังเตรียมรูปภาพ...</p>
               </div>
             ) : (
               <div className="flex flex-col items-center gap-3">
-                <span className="h-14 w-14 bg-[#181818] border border-[#333333] flex items-center justify-center text-[#FFC000]">
+                <span className="h-14 w-14 bg-panel border border-line flex items-center justify-center text-spark">
                   <UploadCloud className="h-6 w-6" />
                 </span>
                 <div>
-                  <p className="text-base font-medium text-white">
+                  <p className="text-base font-medium text-ink">
                     แตะเพื่อเลือกรูปภาพ หรือลากไฟล์มาวางที่นี่
                   </p>
-                  <p className="text-sm text-[#7D7D7D] mt-1">
+                  <p className="text-sm text-subtle mt-1">
                     รองรับ JPG, PNG, WEBP (ระบบปรับขนาดอัตโนมัติให้อัปโหลดเร็วบนมือถือ)
                   </p>
                 </div>
@@ -205,20 +205,20 @@ export default function ImageAnalysisTab({
             )}
           </div>
         ) : (
-          <div className="border border-[#333333] bg-black">
+          <div className="border border-line bg-inset">
             <img
               src={imageData.previewUrl}
               alt="ตัวอย่างภาพคำทำนาย"
               className="w-full max-h-80 object-contain mx-auto"
             />
-            <div className="flex items-center justify-between px-4 py-3 bg-[#181818] border-t border-[#333333]">
-              <span className="text-sm text-[#F5F5F5] truncate max-w-[70%]">
+            <div className="flex items-center justify-between px-4 py-3 bg-panel border-t border-line">
+              <span className="text-sm text-ink-soft truncate max-w-[70%]">
                 {imageData.fileName}
               </span>
               <button
                 type="button"
                 onClick={handleClearImage}
-                className="inline-flex items-center gap-1.5 text-sm text-[#ff8a80] hover:bg-[#291614] px-3 py-1.5 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-sm text-coral hover:bg-coral-tint px-3 py-1.5 transition-colors cursor-pointer"
               >
                 <Trash2 className="h-4 w-4" />
                 เปลี่ยนรูป
@@ -230,7 +230,7 @@ export default function ImageAnalysisTab({
         {/* Optional User Context */}
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <label htmlFor={contextId} className="text-sm text-[#a6a6a6]">
+            <label htmlFor={contextId} className="text-sm text-muted">
               บริบทเพิ่มเติมหรือราศีของคุณ (ไม่บังคับ)
             </label>
             <div className="flex flex-wrap gap-1.5">
@@ -239,7 +239,7 @@ export default function ImageAnalysisTab({
                   key={p.id}
                   type="button"
                   onClick={() => handleApplyProfile(p)}
-                  className="text-xs px-2.5 py-1 bg-black hover:bg-[#2e2300] border border-[#333333] hover:border-[#FFC000] text-[#F5F5F5] hover:text-[#FFC000] transition-colors cursor-pointer"
+                  className="text-xs px-2.5 py-1 bg-inset hover:bg-spark-tint border border-line hover:border-spark text-ink-soft hover:text-spark transition-colors cursor-pointer"
                 >
                   + {p.name}
                 </button>
@@ -248,7 +248,7 @@ export default function ImageAnalysisTab({
                 <button
                   type="button"
                   onClick={handleApplyLastZodiac}
-                  className="text-xs px-3 py-1 bg-[#202020] hover:bg-[#2e2300] border border-[#494949] hover:border-[#FFC000] text-[#FFCE3E] transition-colors cursor-pointer"
+                  className="text-xs px-3 py-1 bg-card hover:bg-spark-tint border border-line-strong hover:border-spark text-spark-soft transition-colors cursor-pointer"
                 >
                   + ดึงข้อมูลราศีล่าสุด ({lastZodiacResult.thaiSign.thName})
                 </button>
@@ -266,7 +266,7 @@ export default function ImageAnalysisTab({
         </div>
 
         {error && (
-          <div className="bg-[#291614] border border-[#59302d] p-4 text-sm text-[#ff8a80] flex items-start gap-2.5">
+          <div className="bg-coral-tint border border-coral-line p-4 text-sm text-coral flex items-start gap-2.5">
             <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
@@ -298,7 +298,7 @@ export default function ImageAnalysisTab({
             onClick={handleStop}
             className="lambo-btn-ghost w-full px-5 py-3 text-sm font-medium flex items-center justify-center gap-2 cursor-pointer"
           >
-            <Square className="h-3.5 w-3.5 text-[#ff8a80]" />
+            <Square className="h-3.5 w-3.5 text-coral" />
             หยุดการวิเคราะห์
           </button>
         )}

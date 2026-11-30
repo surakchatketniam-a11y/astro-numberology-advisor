@@ -84,15 +84,15 @@ export default function FollowUpChat({
 
   return (
     <div className="lambo-panel p-5 sm:p-6 space-y-4">
-      <div className="border-b border-[#333333] pb-3.5">
-        <p className="font-display-latin text-[11px] text-[#FFC000] tracking-[0.225px]">
+      <div className="border-b border-line pb-3.5">
+        <p className="font-display-latin text-[11px] text-spark tracking-[0.225px]">
           FOLLOW-UP ADVISOR CHAT
         </p>
-        <h3 className="text-base sm:text-lg font-medium text-white flex items-center gap-2 mt-0.5">
-          <MessageSquare className="h-4 w-4 text-[#FFC000]" />
+        <h3 className="text-base sm:text-lg font-medium text-ink flex items-center gap-2 mt-0.5">
+          <MessageSquare className="h-4 w-4 text-spark" />
           ถาม-ตอบต่อเนื่องจากบทวิเคราะห์นี้
         </h3>
-        <p className="text-sm text-[#7D7D7D] mt-0.5">
+        <p className="text-sm text-subtle mt-0.5">
           AI จดจำบริบทดวงชะตาและบทวิเคราะห์ด้านบนไว้แล้ว สามารถถามเจาะลึกเพิ่มเติมได้ทันที
         </p>
       </div>
@@ -106,7 +106,7 @@ export default function FollowUpChat({
               type="button"
               onClick={() => sendQuestion(q)}
               disabled={loading}
-              className="text-left text-xs sm:text-sm px-3 py-2 bg-black hover:bg-[#202020] border border-[#333333] hover:border-[#FFC000] text-[#F5F5F5] transition-colors cursor-pointer"
+              className="text-left text-xs sm:text-sm px-3 py-2 bg-inset hover:bg-card border border-line hover:border-spark text-ink-soft transition-colors cursor-pointer"
             >
               + {q}
             </button>
@@ -122,14 +122,14 @@ export default function FollowUpChat({
               key={idx}
               className={`p-4 border ${
                 msg.role === 'user'
-                  ? 'bg-[#202020] border-[#494949] border-l-2 border-l-[#29ABE2]'
-                  : 'bg-black border-[#333333] border-l-2 border-l-[#FFC000]'
+                  ? 'bg-card border-line-strong border-l-2 border-l-azure'
+                  : 'bg-inset border-line border-l-2 border-l-spark'
               }`}
             >
               <div className="flex items-center justify-between gap-2 mb-1.5">
                 <span
                   className={`font-display-latin text-[11px] tracking-[0.2px] ${
-                    msg.role === 'user' ? 'text-[#29ABE2]' : 'text-[#FFC000]'
+                    msg.role === 'user' ? 'text-azure' : 'text-spark'
                   }`}
                 >
                   {msg.role === 'user' ? 'YOU' : 'AI ADVISOR'}
@@ -138,12 +138,12 @@ export default function FollowUpChat({
                   <button
                     type="button"
                     onClick={() => handleCopySummary(msg.lineSummary, idx)}
-                    className="inline-flex items-center gap-1 text-xs text-[#a6a6a6] hover:text-[#FFC000] cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs text-muted hover:text-spark cursor-pointer"
                   >
                     {copiedIdx === idx ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[#4ade80]" />
-                        <span className="text-[#4ade80]">คัดลอกสรุปแล้ว</span>
+                        <Check className="h-3.5 w-3.5 text-mint" />
+                        <span className="text-mint">คัดลอกสรุปแล้ว</span>
                       </>
                     ) : (
                       <>
@@ -154,7 +154,7 @@ export default function FollowUpChat({
                   </button>
                 )}
               </div>
-              <div className="text-sm sm:text-base text-[#F5F5F5] whitespace-pre-wrap leading-[1.7]">
+              <div className="text-sm sm:text-base text-ink-soft whitespace-pre-wrap leading-[1.7]">
                 {msg.text}
               </div>
             </div>
@@ -163,7 +163,7 @@ export default function FollowUpChat({
       )}
 
       {error && (
-        <div className="bg-[#291614] border border-[#59302d] p-3.5 text-sm text-[#ff8a80] flex items-start gap-2">
+        <div className="bg-coral-tint border border-coral-line p-3.5 text-sm text-coral flex items-start gap-2">
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
           <span>{error}</span>
         </div>

@@ -157,9 +157,9 @@ function AppShell() {
   };
 
   return (
-    <div className="min-h-dvh bg-black text-white flex flex-col pb-24 md:pb-12">
+    <div className="min-h-dvh bg-page text-ink flex flex-col pb-24 md:pb-12">
       {/* Minimalist Floating Black Top Bar */}
-      <header className="sticky top-0 z-30 bg-black border-b border-[#202020]">
+      <header className="sticky top-0 z-30 bg-page border-b border-card">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <img
@@ -168,10 +168,10 @@ function AppShell() {
               className="h-10 w-10 shrink-0"
             />
             <div className="min-w-0">
-              <h1 className="font-display-latin text-sm sm:text-lg text-white leading-tight truncate">
+              <h1 className="font-display-latin text-sm sm:text-lg text-ink leading-tight truncate">
                 ASTRO &amp; NUMEROLOGY ADVISOR
               </h1>
-              <p className="text-xs text-[#7D7D7D] truncate">
+              <p className="text-xs text-subtle truncate">
                 โหราศาสตร์ไทย–สากล และเลขศาสตร์เชิงจิตวิทยา
               </p>
             </div>
@@ -181,7 +181,7 @@ function AppShell() {
             {isOffline && (
               <span
                 title="กำลังใช้งานแบบออฟไลน์"
-                className="inline-flex items-center gap-1.5 px-2.5 h-10 bg-[#181818] border border-[#FFC000] text-xs text-[#FFC000]"
+                className="inline-flex items-center gap-1.5 px-2.5 h-10 bg-panel border border-spark text-xs text-spark"
               >
                 <WifiOff className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">ออฟไลน์</span>
@@ -192,7 +192,7 @@ function AppShell() {
               <button
                 type="button"
                 onClick={handleInstallPWA}
-                className="inline-flex items-center gap-1.5 px-3 h-10 bg-[#FFC000] hover:bg-[#917300] text-black hover:text-white text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 h-10 bg-spark hover:bg-spark-hover text-spark-ink hover:text-ink text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">ติดตั้งแอป</span>
@@ -202,23 +202,23 @@ function AppShell() {
             <button
               type="button"
               onClick={() => openGlossary()}
-              className="relative inline-flex items-center gap-2 px-3 h-10 bg-transparent hover:bg-[#202020] border border-[#333333] hover:border-white/50 text-xs sm:text-sm text-white transition-colors cursor-pointer"
+              className="relative inline-flex items-center gap-2 px-3 h-10 bg-transparent hover:bg-card border border-line hover:border-ink/50 text-xs sm:text-sm text-ink transition-colors cursor-pointer"
               aria-label="เปิดหน้าคำศัพท์"
             >
-              <BookOpen className="h-4 w-4 text-[#FFC000]" />
+              <BookOpen className="h-4 w-4 text-spark" />
               <span className="hidden sm:inline">คำศัพท์</span>
             </button>
 
             <button
               type="button"
               onClick={() => setIsHistoryOpen(true)}
-              className="relative inline-flex items-center gap-2 px-3 h-10 bg-transparent hover:bg-[#202020] border border-[#333333] hover:border-white/50 text-xs sm:text-sm text-white transition-colors cursor-pointer"
+              className="relative inline-flex items-center gap-2 px-3 h-10 bg-transparent hover:bg-card border border-line hover:border-ink/50 text-xs sm:text-sm text-ink transition-colors cursor-pointer"
               aria-label="เปิดประวัติการดูดวง"
             >
-              <Clock className="h-4 w-4 text-[#FFC000]" />
+              <Clock className="h-4 w-4 text-spark" />
               <span className="hidden sm:inline">ประวัติ</span>
               {history.length > 0 && (
-                <span className="min-w-[20px] h-[20px] px-1 bg-[#FFC000] text-black text-[11px] font-semibold flex items-center justify-center">
+                <span className="min-w-[20px] h-[20px] px-1 bg-spark text-spark-ink text-[11px] font-semibold flex items-center justify-center">
                   {history.length}
                 </span>
               )}
@@ -227,14 +227,14 @@ function AppShell() {
             <button
               type="button"
               onClick={() => setIsSettingsOpen(true)}
-              className="relative inline-flex items-center gap-2 px-3 h-10 bg-transparent hover:bg-[#202020] border border-[#333333] hover:border-white/50 text-xs sm:text-sm text-white transition-colors cursor-pointer"
+              className="relative inline-flex items-center gap-2 px-3 h-10 bg-transparent hover:bg-card border border-line hover:border-ink/50 text-xs sm:text-sm text-ink transition-colors cursor-pointer"
               aria-label="ตั้งค่า Gemini API"
             >
-              <Settings className="h-4 w-4 text-white" />
+              <Settings className="h-4 w-4 text-ink" />
               <span className="hidden sm:inline">ตั้งค่า AI</span>
               <span
                 className={`h-2 w-2 ${
-                  aiReady ? 'bg-[#4ade80]' : 'bg-[#FFC000]'
+                  aiReady ? 'bg-mint' : 'bg-spark'
                 }`}
                 title={
                   settings.apiKey
@@ -254,7 +254,7 @@ function AppShell() {
         {/* Desktop Sharp Architectural Tab Bar */}
         <nav
           aria-label="เมนูหลัก"
-          className="hidden md:grid grid-cols-6 border border-[#333333] bg-[#181818]"
+          className="hidden md:grid grid-cols-6 border border-line bg-panel"
         >
           {TABS.map((tab, index) => {
             const Icon = tab.icon;
@@ -265,26 +265,26 @@ function AppShell() {
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex flex-col items-start gap-1 px-4 py-4 text-left transition-colors cursor-pointer ${
-                  index > 0 ? 'border-l border-[#333333]' : ''
+                  index > 0 ? 'border-l border-line' : ''
                 } ${
                   isActive
-                    ? 'bg-[#202020] border-b-2 border-b-[#FFC000]'
-                    : 'bg-[#181818] hover:bg-[#202020] border-b-2 border-b-transparent'
+                    ? 'bg-card border-b-2 border-b-spark'
+                    : 'bg-panel hover:bg-card border-b-2 border-b-transparent'
                 }`}
               >
                 <span
                   className={`font-display-latin text-[11px] tracking-[0.225px] ${
-                    isActive ? 'text-[#FFC000]' : 'text-[#7D7D7D]'
+                    isActive ? 'text-spark' : 'text-subtle'
                   }`}
                 >
                   {tab.enLabel}
                 </span>
                 <span
                   className={`flex items-center gap-2 text-base font-medium ${
-                    isActive ? 'text-white' : 'text-[#a6a6a6]'
+                    isActive ? 'text-ink' : 'text-muted'
                   }`}
                 >
-                  <Icon className={`h-4 w-4 ${isActive ? 'text-[#FFC000]' : 'text-[#7D7D7D]'}`} />
+                  <Icon className={`h-4 w-4 ${isActive ? 'text-spark' : 'text-subtle'}`} />
                   {tab.label}
                 </span>
               </button>
@@ -349,7 +349,7 @@ function AppShell() {
           />
         </section>
 
-        <footer className="pt-8 pb-4 border-t border-[#202020] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#7D7D7D]">
+        <footer className="pt-8 pb-4 border-t border-card flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-subtle">
           <span className="font-display-latin tracking-[0.2px]">
             ASTRO &amp; NUMEROLOGY ADVISOR
           </span>
@@ -360,7 +360,7 @@ function AppShell() {
       {/* Mobile Sharp Bottom Navigation Bar */}
       <nav
         aria-label="เมนูหลักมือถือ"
-        className="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[#333333] bg-black safe-pb"
+        className="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-line bg-page safe-pb"
       >
         <div className="grid grid-cols-6 max-w-xl mx-auto">
           {TABS.map((tab) => {
@@ -373,11 +373,11 @@ function AppShell() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex flex-col items-center justify-center gap-1 py-3 border-t-2 transition-colors cursor-pointer ${
                   isActive
-                    ? 'border-t-[#FFC000] text-white bg-[#181818]'
-                    : 'border-t-transparent text-[#7D7D7D] hover:text-white'
+                    ? 'border-t-spark text-ink bg-panel'
+                    : 'border-t-transparent text-subtle hover:text-ink'
                 }`}
               >
-                <Icon className={`h-5 w-5 ${isActive ? 'text-[#FFC000]' : 'text-[#7D7D7D]'}`} />
+                <Icon className={`h-5 w-5 ${isActive ? 'text-spark' : 'text-subtle'}`} />
                 <span className="text-xs font-medium">{tab.shortLabel}</span>
               </button>
             );

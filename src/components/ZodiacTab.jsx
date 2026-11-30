@@ -222,12 +222,12 @@ export default function ZodiacTab({
       <div className="lambo-panel p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <User className="h-4 w-4 text-[#FFC000]" />
-            <span className="text-sm font-medium text-white">โปรไฟล์ดวงที่บันทึกไว้</span>
-            <span className="text-xs text-[#7D7D7D]">({profiles.length})</span>
+            <User className="h-4 w-4 text-spark" />
+            <span className="text-sm font-medium text-ink">โปรไฟล์ดวงที่บันทึกไว้</span>
+            <span className="text-xs text-subtle">({profiles.length})</span>
           </div>
           {profileSavedNotice && (
-            <span className="text-xs text-[#4ade80]">บันทึกโปรไฟล์เรียบร้อยแล้ว</span>
+            <span className="text-xs text-mint">บันทึกโปรไฟล์เรียบร้อยแล้ว</span>
           )}
         </div>
 
@@ -240,8 +240,8 @@ export default function ZodiacTab({
                   key={p.id}
                   className={`inline-flex items-center border transition-colors ${
                     isSelected
-                      ? 'bg-[#2e2300] border-[#FFC000] text-[#FFC000]'
-                      : 'bg-black border-[#333333] text-[#F5F5F5] hover:border-[#707070]'
+                      ? 'bg-spark-tint border-spark text-spark'
+                      : 'bg-inset border-line text-ink-soft hover:border-line-bright'
                   }`}
                 >
                   <button
@@ -251,7 +251,7 @@ export default function ZodiacTab({
                   >
                     <span className="font-medium">{p.name}</span>
                     {p.thaiSignName && (
-                      <span className="text-xs text-[#7D7D7D]">{p.thaiSignName}</span>
+                      <span className="text-xs text-subtle">{p.thaiSignName}</span>
                     )}
                   </button>
                   {onDeleteProfile && (
@@ -261,7 +261,7 @@ export default function ZodiacTab({
                         if (activeProfileId === p.id) setActiveProfileId(null);
                         onDeleteProfile(p.id);
                       }}
-                      className="px-2 py-1.5 border-l border-[#333333] text-[#7D7D7D] hover:text-[#ff8a80] cursor-pointer"
+                      className="px-2 py-1.5 border-l border-line text-subtle hover:text-coral cursor-pointer"
                       aria-label={`ลบโปรไฟล์ ${p.name}`}
                     >
                       <X className="h-3.5 w-3.5" />
@@ -287,7 +287,7 @@ export default function ZodiacTab({
             onClick={handleSaveCurrentProfile}
             className="lambo-btn-ghost px-4 min-h-[42px] text-sm flex items-center justify-center gap-2 cursor-pointer shrink-0"
           >
-            <BookmarkPlus className="h-4 w-4 text-[#FFC000]" />
+            <BookmarkPlus className="h-4 w-4 text-spark" />
             <span>บันทึกโปรไฟล์</span>
           </button>
         </div>
@@ -295,23 +295,23 @@ export default function ZodiacTab({
 
       {/* Input Panel */}
       <form onSubmit={handleCalculate} className="lambo-panel p-5 sm:p-8 space-y-6">
-        <div className="border-b border-[#333333] pb-4">
-          <p className="font-display-latin text-xs text-[#FFC000] tracking-[0.225px] mb-1">
+        <div className="border-b border-line pb-4">
+          <p className="font-display-latin text-xs text-spark tracking-[0.225px] mb-1">
             ZODIAC COMPARISON ENGINE
           </p>
-          <h2 className="text-xl sm:text-2xl font-medium text-white flex items-center gap-2.5">
-            <Compass className="h-5 w-5 text-[#FFC000] shrink-0" />
+          <h2 className="text-xl sm:text-2xl font-medium text-ink flex items-center gap-2.5">
+            <Compass className="h-5 w-5 text-spark shrink-0" />
             เปรียบเทียบราศีไทยและสากล
           </h2>
-          <p className="text-sm sm:text-base text-[#7D7D7D] mt-1">
+          <p className="text-sm sm:text-base text-subtle mt-1">
             คำนวณทันทีแบบออฟไลน์ เทียบโหราศาสตร์ไทย (กลางเดือน) กับสากล (19–23 ของเดือน)
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label htmlFor={`${uid}-day`} className="block text-sm text-[#a6a6a6] mb-2 flex items-center gap-1.5">
-              <Calendar className="h-4 w-4 text-[#FFC000]" /> วันที่
+            <label htmlFor={`${uid}-day`} className="block text-sm text-muted mb-2 flex items-center gap-1.5">
+              <Calendar className="h-4 w-4 text-spark" /> วันที่
             </label>
             <select
               id={`${uid}-day`}
@@ -320,7 +320,7 @@ export default function ZodiacTab({
               className="lambo-input"
             >
               {Array.from({ length: maxDayInMonth }, (_, i) => i + 1).map((d) => (
-                <option key={d} value={d} className="bg-black text-white">
+                <option key={d} value={d} className="bg-inset text-ink">
                   {d}
                 </option>
               ))}
@@ -328,7 +328,7 @@ export default function ZodiacTab({
           </div>
 
           <div>
-            <label htmlFor={`${uid}-month`} className="block text-sm text-[#a6a6a6] mb-2">เดือนเกิด</label>
+            <label htmlFor={`${uid}-month`} className="block text-sm text-muted mb-2">เดือนเกิด</label>
             <select
               id={`${uid}-month`}
               value={month}
@@ -336,7 +336,7 @@ export default function ZodiacTab({
               className="lambo-input"
             >
               {THAI_MONTHS.map((mName, idx) => (
-                <option key={mName} value={idx + 1} className="bg-black text-white">
+                <option key={mName} value={idx + 1} className="bg-inset text-ink">
                   {mName}
                 </option>
               ))}
@@ -344,7 +344,7 @@ export default function ZodiacTab({
           </div>
 
           <div>
-            <label htmlFor={`${uid}-year`} className="block text-sm text-[#a6a6a6] mb-2">ปีเกิด (พ.ศ.)</label>
+            <label htmlFor={`${uid}-year`} className="block text-sm text-muted mb-2">ปีเกิด (พ.ศ.)</label>
             <select
               id={`${uid}-year`}
               value={yearAD}
@@ -352,7 +352,7 @@ export default function ZodiacTab({
               className="lambo-input"
             >
               {years.map((y) => (
-                <option key={y} value={y} className="bg-black text-white">
+                <option key={y} value={y} className="bg-inset text-ink">
                   {y + 543} ({y})
                 </option>
               ))}
@@ -363,8 +363,8 @@ export default function ZodiacTab({
         {/* Optional fields */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
           <div>
-            <label htmlFor={`${uid}-time`} className="block text-sm text-[#7D7D7D] mb-2 flex items-center gap-1.5">
-              <Clock className="h-4 w-4 text-[#7D7D7D]" /> เวลาเกิด (ไม่บังคับ — เสริมวิเคราะห์ AI)
+            <label htmlFor={`${uid}-time`} className="block text-sm text-subtle mb-2 flex items-center gap-1.5">
+              <Clock className="h-4 w-4 text-subtle" /> เวลาเกิด (ไม่บังคับ — เสริมวิเคราะห์ AI)
             </label>
             <input
               id={`${uid}-time`}
@@ -376,8 +376,8 @@ export default function ZodiacTab({
           </div>
 
           <div>
-            <label htmlFor={`${uid}-province`} className="block text-sm text-[#7D7D7D] mb-2 flex items-center gap-1.5">
-              <MapPin className="h-4 w-4 text-[#7D7D7D]" /> จังหวัดที่เกิด (ไม่บังคับ)
+            <label htmlFor={`${uid}-province`} className="block text-sm text-subtle mb-2 flex items-center gap-1.5">
+              <MapPin className="h-4 w-4 text-subtle" /> จังหวัดที่เกิด (ไม่บังคับ)
             </label>
             <input
               id={`${uid}-province`}
@@ -411,14 +411,14 @@ export default function ZodiacTab({
           {/* Summary Strip */}
           <div className="lambo-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="lambo-badge bg-[#2e2300] border border-[#594300] text-[#FFC000]">
+              <span className="lambo-badge bg-spark-tint border border-spark-line text-spark">
                 {result.dayOfWeek.name}
               </span>
-              <span className="text-base text-white font-medium">{result.formattedDateTH}</span>
+              <span className="text-base text-ink font-medium">{result.formattedDateTH}</span>
             </div>
             <div className="flex items-center gap-2.5">
-              <span className="text-sm text-[#7D7D7D]">เลขรหัสชีวิต</span>
-              <span className="px-3 py-1 bg-black border border-[#FFC000] text-[#FFC000] font-semibold text-base">
+              <span className="text-sm text-subtle">เลขรหัสชีวิต</span>
+              <span className="px-3 py-1 bg-inset border border-spark text-spark font-semibold text-base">
                 {result.lifePathNumber}
               </span>
             </div>
@@ -427,73 +427,73 @@ export default function ZodiacTab({
           {/* Side-by-Side Comparison Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Thai Sidereal Card */}
-            <div className="lambo-card border-t-2 border-t-[#FFC000] p-5 sm:p-6 space-y-4">
+            <div className="lambo-card border-t-2 border-t-spark p-5 sm:p-6 space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="font-display-latin text-[11px] text-[#FFCE3E] tracking-[0.225px]">
+                  <p className="font-display-latin text-[11px] text-spark-soft tracking-[0.225px]">
                     THAI SIDEREAL
                   </p>
-                  <h3 className="text-2xl font-medium text-white mt-1">
+                  <h3 className="text-2xl font-medium text-ink mt-1">
                     {result.thaiSign.thName}
                   </h3>
-                  <p className="text-sm text-[#7D7D7D] mt-0.5">
+                  <p className="text-sm text-subtle mt-0.5">
                     ช่วงวันที่: {result.thaiSign.thaiRange}
                   </p>
                 </div>
-                <span className="lambo-badge bg-black border border-[#494949] text-[#FFCE3E]">
+                <span className="lambo-badge bg-inset border border-line-strong text-spark-soft">
                   {result.thaiSign.element}
                 </span>
               </div>
 
-              <div className="bg-black border border-[#333333] px-4 py-2.5 text-sm flex items-center justify-between">
-                <span className="text-[#7D7D7D]">ดาวประจำตัว</span>
-                <span className="text-white font-medium">{result.thaiSign.thaiRuler}</span>
+              <div className="bg-inset border border-line px-4 py-2.5 text-sm flex items-center justify-between">
+                <span className="text-subtle">ดาวประจำตัว</span>
+                <span className="text-ink font-medium">{result.thaiSign.thaiRuler}</span>
               </div>
 
               <div className="space-y-3 text-base leading-[1.7]">
                 <div>
-                  <p className="text-xs font-medium text-[#FFCE3E] mb-1">จุดเด่นเชิงจิตวิทยา</p>
-                  <p className="text-[#F5F5F5]">{result.thaiSign.psychology}</p>
+                  <p className="text-xs font-medium text-spark-soft mb-1">จุดเด่นเชิงจิตวิทยา</p>
+                  <p className="text-ink-soft">{result.thaiSign.psychology}</p>
                 </div>
-                <div className="pt-3 border-t border-[#333333]">
-                  <p className="text-xs font-medium text-[#a6a6a6] mb-1">แนวทางพัฒนาตนเอง</p>
-                  <p className="text-[#a6a6a6]">{result.thaiSign.growthTip}</p>
+                <div className="pt-3 border-t border-line">
+                  <p className="text-xs font-medium text-muted mb-1">แนวทางพัฒนาตนเอง</p>
+                  <p className="text-muted">{result.thaiSign.growthTip}</p>
                 </div>
               </div>
             </div>
 
             {/* Western Tropical Card */}
-            <div className="lambo-card border-t-2 border-t-[#29ABE2] p-5 sm:p-6 space-y-4">
+            <div className="lambo-card border-t-2 border-t-azure p-5 sm:p-6 space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="font-display-latin text-[11px] text-[#29ABE2] tracking-[0.225px]">
+                  <p className="font-display-latin text-[11px] text-azure tracking-[0.225px]">
                     WESTERN TROPICAL
                   </p>
-                  <h3 className="text-2xl font-medium text-white mt-1">
+                  <h3 className="text-2xl font-medium text-ink mt-1">
                     {result.westernSign.thName} ({result.westernSign.enName})
                   </h3>
-                  <p className="text-sm text-[#7D7D7D] mt-0.5">
+                  <p className="text-sm text-subtle mt-0.5">
                     ช่วงวันที่: {result.westernSign.westernRange}
                   </p>
                 </div>
-                <span className="lambo-badge bg-black border border-[#494949] text-[#29ABE2]">
+                <span className="lambo-badge bg-inset border border-line-strong text-azure">
                   {result.westernSign.element}
                 </span>
               </div>
 
-              <div className="bg-black border border-[#333333] px-4 py-2.5 text-sm flex items-center justify-between">
-                <span className="text-[#7D7D7D]">ดาวประจำตัว</span>
-                <span className="text-white font-medium">{result.westernSign.westernRuler}</span>
+              <div className="bg-inset border border-line px-4 py-2.5 text-sm flex items-center justify-between">
+                <span className="text-subtle">ดาวประจำตัว</span>
+                <span className="text-ink font-medium">{result.westernSign.westernRuler}</span>
               </div>
 
               <div className="space-y-3 text-base leading-[1.7]">
                 <div>
-                  <p className="text-xs font-medium text-[#29ABE2] mb-1">จุดเด่นเชิงจิตวิทยา</p>
-                  <p className="text-[#F5F5F5]">{result.westernSign.psychology}</p>
+                  <p className="text-xs font-medium text-azure mb-1">จุดเด่นเชิงจิตวิทยา</p>
+                  <p className="text-ink-soft">{result.westernSign.psychology}</p>
                 </div>
-                <div className="pt-3 border-t border-[#333333]">
-                  <p className="text-xs font-medium text-[#a6a6a6] mb-1">แนวทางพัฒนาตนเอง</p>
-                  <p className="text-[#a6a6a6]">{result.westernSign.growthTip}</p>
+                <div className="pt-3 border-t border-line">
+                  <p className="text-xs font-medium text-muted mb-1">แนวทางพัฒนาตนเอง</p>
+                  <p className="text-muted">{result.westernSign.growthTip}</p>
                 </div>
               </div>
             </div>
@@ -501,14 +501,14 @@ export default function ZodiacTab({
 
           {/* Comparative Note */}
           <div className="lambo-panel p-5 flex items-start gap-3.5">
-            <Scale className="h-5 w-5 text-[#FFC000] shrink-0 mt-1" />
-            <div className="text-base text-[#F5F5F5] leading-[1.7]">
-              <p className="font-medium text-white mb-1">
+            <Scale className="h-5 w-5 text-spark shrink-0 mt-1" />
+            <div className="text-base text-ink-soft leading-[1.7]">
+              <p className="font-medium text-ink mb-1">
                 {result.isSameSign
                   ? 'ทั้งสองระบบตรงกัน — พลังธาตุชัดเจน'
                   : 'มุมมองเปรียบเทียบ 2 ระบบ (ไทย vs สากล)'}
               </p>
-              <p className="text-[#a6a6a6]">{result.comparisonNote}</p>
+              <p className="text-muted">{result.comparisonNote}</p>
             </div>
           </div>
 
@@ -516,10 +516,10 @@ export default function ZodiacTab({
           {ascendant ? (
             <ThaiZodiacWheel ascendant={ascendant} sunSignId={result.thaiSign.id} />
           ) : (
-            <div className="lambo-inset p-4 flex flex-wrap items-center justify-between gap-2 text-sm text-[#a6a6a6]">
+            <div className="lambo-inset p-4 flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
               <span>
-                ต้องการดู <strong className="text-white">ลัคนาไทยและผังจักรราศี 12 เรือน (SVG)</strong>?
-                กรอก <strong className="text-[#FFC000]">เวลาเกิด</strong> ด้านบนแล้วกดคำนวณอีกครั้ง
+                ต้องการดู <strong className="text-ink">ลัคนาไทยและผังจักรราศี 12 เรือน (SVG)</strong>?
+                กรอก <strong className="text-spark">เวลาเกิด</strong> ด้านบนแล้วกดคำนวณอีกครั้ง
               </span>
             </div>
           )}
@@ -534,11 +534,11 @@ export default function ZodiacTab({
           {/* Deep AI Analysis Trigger */}
           <div className="lambo-panel p-5 sm:p-6 space-y-4">
             <div>
-              <p className="font-display-latin text-[11px] text-[#7D7D7D] tracking-[0.2px]">
+              <p className="font-display-latin text-[11px] text-subtle tracking-[0.2px]">
                 DEEP ADVISORY
               </p>
-              <h3 className="text-base sm:text-lg font-medium text-white flex items-center gap-2 mt-0.5">
-                <Sparkles className="h-4 w-4 text-[#FFC000]" />
+              <h3 className="text-base sm:text-lg font-medium text-ink flex items-center gap-2 mt-0.5">
+                <Sparkles className="h-4 w-4 text-spark" />
                 ต่อยอดวิเคราะห์เชิงลึกด้วย Gemini AI
               </h3>
             </div>
@@ -563,7 +563,7 @@ export default function ZodiacTab({
                 </>
               ) : (
                 <>
-                  <Sparkles className="h-4 w-4 text-[#FFC000]" />
+                  <Sparkles className="h-4 w-4 text-spark" />
                   {isAIConfigured(settings)
                     ? `วิเคราะห์เชิงลึกด้วย AI (${settings.model})`
                     : 'ตั้งค่า Gemini API เพื่อวิเคราะห์เชิงลึก'}
@@ -572,7 +572,7 @@ export default function ZodiacTab({
             </button>
 
             {aiError && (
-              <div className="bg-[#291614] border border-[#59302d] p-4 text-sm text-[#ff8a80] flex items-start gap-2.5">
+              <div className="bg-coral-tint border border-coral-line p-4 text-sm text-coral flex items-start gap-2.5">
                 <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{aiError}</span>
               </div>

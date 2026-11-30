@@ -29,7 +29,7 @@ export function saveSign(id) {
 
 export function Disclaimer() {
   return (
-    <p role="note" className="border border-[#333333] bg-[#121212] px-4 py-3 text-sm text-[#a6a6a6] leading-[1.7]">
+    <p role="note" className="border border-line bg-well px-4 py-3 text-sm text-muted leading-[1.7]">
       ผลนี้จัดทำเพื่อความบันเทิงและแนวทางเชิงจิตวิทยา ไม่ใช่คำทำนายที่แน่นอน
       และไม่ใช้แทนคำแนะนำจากผู้เชี่ยวชาญด้านสุขภาพ การเงิน หรือกฎหมาย
     </p>
@@ -40,7 +40,7 @@ export function ScoreBar({ score }) {
   return (
     <div className="flex gap-1" role="img" aria-label={`คะแนน ${score} จาก 5`}>
       {[1, 2, 3, 4, 5].map((n) => (
-        <span key={n} className={`h-2 w-6 ${n <= score ? 'bg-[#FFC000]' : 'bg-[#333333]'}`} />
+        <span key={n} className={`h-2 w-6 ${n <= score ? 'bg-spark' : 'bg-line'}`} />
       ))}
     </div>
   );
@@ -50,9 +50,9 @@ export function SignPicker({ signId, onChange, note }) {
   const { profiles } = useProfiles();
   return (
     <div>
-      <p className="text-sm text-[#a6a6a6] mb-2">
+      <p className="text-sm text-muted mb-2">
         ราศีกำเนิด (ไทย)
-        {note && <span className="text-[#7D7D7D]"> — {note}</span>}
+        {note && <span className="text-subtle"> — {note}</span>}
       </p>
       {profiles.length > 0 && (
         <select
@@ -64,11 +64,11 @@ export function SignPicker({ signId, onChange, note }) {
           }}
           className="lambo-input text-sm mb-3"
         >
-          <option value="" className="bg-black text-white">
+          <option value="" className="bg-inset text-ink">
             ใช้ราศีจากโปรไฟล์ที่บันทึกไว้...
           </option>
           {profiles.map((p) => (
-            <option key={p.id} value={p.id} className="bg-black text-white">
+            <option key={p.id} value={p.id} className="bg-inset text-ink">
               {p.name} ({ZODIAC_DATA[profileSignId(p)].thName})
             </option>
           ))}
@@ -83,8 +83,8 @@ export function SignPicker({ signId, onChange, note }) {
             aria-pressed={signId === id}
             className={`px-2 py-2.5 text-sm border transition-colors cursor-pointer ${
               signId === id
-                ? 'bg-[#2e2300] border-[#FFC000] text-[#FFC000]'
-                : 'bg-[#181818] border-[#333333] text-[#a6a6a6] hover:border-[#494949] hover:text-white'
+                ? 'bg-spark-tint border-spark text-spark'
+                : 'bg-panel border-line text-muted hover:border-line-strong hover:text-ink'
             }`}
           >
             {ZODIAC_DATA[id].thName.replace('ราศี', '')}
@@ -111,7 +111,7 @@ export function AiActionBlock({ settings, loadingAI, aiError, onRun, onStop, run
           </>
         ) : (
           <>
-            <Sparkles className="h-4 w-4 text-[#FFC000]" />
+            <Sparkles className="h-4 w-4 text-spark" />
             {isAIConfigured(settings)
               ? `${runLabel} (${settings.model})`
               : 'ตั้งค่า Gemini API เพื่อขอคำแนะนำเชิงลึก'}
@@ -125,13 +125,13 @@ export function AiActionBlock({ settings, loadingAI, aiError, onRun, onStop, run
           onClick={onStop}
           className="lambo-btn-ghost w-full px-5 py-3 text-sm font-medium flex items-center justify-center gap-2 cursor-pointer"
         >
-          <Square className="h-3.5 w-3.5 text-[#ff8a80]" />
+          <Square className="h-3.5 w-3.5 text-coral" />
           หยุดการวิเคราะห์
         </button>
       )}
 
       {aiError && (
-        <div className="bg-[#291614] border border-[#59302d] p-4 text-sm text-[#ff8a80] flex items-start gap-2.5">
+        <div className="bg-coral-tint border border-coral-line p-4 text-sm text-coral flex items-start gap-2.5">
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
           <span>{aiError}</span>
         </div>
@@ -145,10 +145,10 @@ export function DignityBadge({ dignity }) {
   if (!dignity) return null;
   const style =
     dignity.type === 'exalt'
-      ? 'text-[#4ade80] border-[#1f5c3a] bg-[#0d1f15]'
+      ? 'text-mint border-mint-line-strong bg-mint-tint-soft'
       : dignity.type === 'debil'
-        ? 'text-[#ff8a80] border-[#59302d] bg-[#291614]'
-        : 'text-[#FFC000] border-[#594300] bg-[#2e2300]';
+        ? 'text-coral border-coral-line bg-coral-tint'
+        : 'text-spark border-spark-line bg-spark-tint';
   return (
     <button
       type="button"
@@ -169,7 +169,7 @@ export function TermLink({ id, children }) {
     <button
       type="button"
       onClick={() => openGlossary(id)}
-      className="underline decoration-dotted underline-offset-4 text-[#FFCE3E] hover:text-white cursor-pointer"
+      className="underline decoration-dotted underline-offset-4 text-spark-soft hover:text-ink cursor-pointer"
     >
       {children}
     </button>

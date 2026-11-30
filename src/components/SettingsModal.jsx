@@ -102,30 +102,30 @@ export default function SettingsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-scrim/80"
       role="dialog"
       aria-modal="true"
       aria-labelledby="settings-modal-title"
     >
-      <div className="lambo-panel border-t-2 border-t-[#FFC000] w-full max-w-lg max-h-[90dvh] overflow-y-auto p-6 relative">
+      <div className="lambo-panel border-t-2 border-t-spark w-full max-w-lg max-h-[90dvh] overflow-y-auto p-6 relative">
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 h-10 w-10 flex items-center justify-center text-[#969696] hover:text-white hover:bg-[#202020] transition-colors cursor-pointer"
+          className="absolute top-4 right-4 h-10 w-10 flex items-center justify-center text-steel hover:text-ink hover:bg-card transition-colors cursor-pointer"
           aria-label="ปิดหน้าต่างตั้งค่า"
         >
           <X className="h-5 w-5" />
         </button>
 
         <div className="flex items-center gap-3 mb-5">
-          <div className="h-11 w-11 bg-[#202020] border border-[#333333] flex items-center justify-center text-[#FFC000] shrink-0">
+          <div className="h-11 w-11 bg-card border border-line flex items-center justify-center text-spark shrink-0">
             <KeyRound className="h-5 w-5" />
           </div>
           <div>
-            <p className="font-display-latin text-[11px] text-[#7D7D7D] tracking-[0.2px]">
+            <p className="font-display-latin text-[11px] text-subtle tracking-[0.2px]">
               API &amp; SERVER PROXY
             </p>
-            <h2 id="settings-modal-title" className="text-lg font-medium text-white">
+            <h2 id="settings-modal-title" className="text-lg font-medium text-ink">
               ตั้งค่าการเชื่อมต่อ Gemini AI
             </h2>
           </div>
@@ -135,26 +135,26 @@ export default function SettingsModal({
         <div
           className={`p-3.5 mb-5 border flex items-start gap-3 ${
             proxyStatus.serverKeyConfigured
-              ? 'bg-[#0c2414] border-[#1a4e2d]'
-              : 'bg-[#121212] border-[#333333]'
+              ? 'bg-mint-tint border-mint-line'
+              : 'bg-well border-line'
           }`}
         >
           <Server
             className={`h-4 w-4 shrink-0 mt-1 ${
-              proxyStatus.serverKeyConfigured ? 'text-[#4ade80]' : 'text-[#7D7D7D]'
+              proxyStatus.serverKeyConfigured ? 'text-mint' : 'text-subtle'
             }`}
           />
           <div className="text-xs sm:text-sm leading-[1.6]">
             <p
               className={`font-medium ${
-                proxyStatus.serverKeyConfigured ? 'text-[#4ade80]' : 'text-white'
+                proxyStatus.serverKeyConfigured ? 'text-mint' : 'text-ink'
               }`}
             >
               {proxyStatus.serverKeyConfigured
                 ? 'Server Proxy พร้อมใช้งาน (ซ่อน API Key ฝั่งเซิร์ฟเวอร์แล้ว)'
                 : 'Server Proxy ยังไม่ได้ตั้งค่า GEMINI_API_KEY บนเซิร์ฟเวอร์'}
             </p>
-            <p className="text-[#a6a6a6] mt-0.5">
+            <p className="text-muted mt-0.5">
               {proxyStatus.serverKeyConfigured
                 ? `ใช้งานได้ทันทีโดยไม่ต้องกรอก Key เอง${
                     proxyStatus.rateLimit
@@ -171,9 +171,9 @@ export default function SettingsModal({
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Personal API Key (BYOK — optional when Server Proxy is ready) */}
           <div>
-            <label htmlFor="gemini-api-key" className="block text-sm text-[#a6a6a6] mb-1.5">
+            <label htmlFor="gemini-api-key" className="block text-sm text-muted mb-1.5">
               Gemini API Key ส่วนตัว{' '}
-              <span className="text-xs text-[#7D7D7D]">
+              <span className="text-xs text-subtle">
                 (ไม่บังคับหากใช้ Server Proxy — กรอกเพื่อไม่ติด Rate Limit)
               </span>
             </label>
@@ -190,19 +190,19 @@ export default function SettingsModal({
               <button
                 type="button"
                 onClick={() => setShowKey((prev) => !prev)}
-                className="absolute right-2 top-1/2 -translate-y-1/2 h-9 w-9 flex items-center justify-center text-[#969696] hover:text-white cursor-pointer"
+                className="absolute right-2 top-1/2 -translate-y-1/2 h-9 w-9 flex items-center justify-center text-steel hover:text-ink cursor-pointer"
                 aria-label={showKey ? 'ซ่อน API Key' : 'แสดง API Key'}
               >
                 {showKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
-            <div className="mt-1.5 flex items-center justify-between text-xs text-[#7D7D7D]">
+            <div className="mt-1.5 flex items-center justify-between text-xs text-subtle">
               <span>สร้างคีย์ฟรีได้ที่ Google AI Studio</span>
               <a
                 href="https://aistudio.google.com/apikey"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-white underline underline-offset-4 hover:text-[#3860BE] transition-colors"
+                className="inline-flex items-center gap-1 text-ink underline underline-offset-4 hover:text-link transition-colors"
               >
                 รับ API Key <ExternalLink className="h-3 w-3" />
               </a>
@@ -211,7 +211,7 @@ export default function SettingsModal({
 
           {/* Model Selector */}
           <div>
-            <label htmlFor="gemini-model" className="block text-sm text-[#a6a6a6] mb-1.5">
+            <label htmlFor="gemini-model" className="block text-sm text-muted mb-1.5">
               เลือกโมเดล Gemini
             </label>
             <select
@@ -223,7 +223,7 @@ export default function SettingsModal({
               className="lambo-input"
             >
               {AVAILABLE_MODELS.map((item) => (
-                <option key={item.id} value={item.id} className="bg-black text-white">
+                <option key={item.id} value={item.id} className="bg-inset text-ink">
                   {item.label}
                 </option>
               ))}
@@ -232,9 +232,9 @@ export default function SettingsModal({
 
           {/* Optional Custom Proxy URL (Cloudflare Worker / External Server) */}
           <div>
-            <label htmlFor="custom-proxy-url" className="block text-sm text-[#a6a6a6] mb-1.5">
+            <label htmlFor="custom-proxy-url" className="block text-sm text-muted mb-1.5">
               Custom Proxy URL{' '}
-              <span className="text-xs text-[#7D7D7D]">(ไม่บังคับ — ค่าเริ่มต้นใช้ /api/gemini)</span>
+              <span className="text-xs text-subtle">(ไม่บังคับ — ค่าเริ่มต้นใช้ /api/gemini)</span>
             </label>
             <input
               id="custom-proxy-url"
@@ -251,8 +251,8 @@ export default function SettingsModal({
             <div
               className={`p-3.5 border text-sm flex items-start gap-2.5 ${
                 testResult.ok
-                  ? 'bg-[#0c2414] border-[#1a4e2d] text-[#4ade80]'
-                  : 'bg-[#291614] border-[#59302d] text-[#ff8a80]'
+                  ? 'bg-mint-tint border-mint-line text-mint'
+                  : 'bg-coral-tint border-coral-line text-coral'
               }`}
             >
               {testResult.ok ? (
@@ -265,11 +265,11 @@ export default function SettingsModal({
           )}
 
           <div className="lambo-inset p-3.5 flex items-start gap-3">
-            <ShieldCheck className="h-4 w-4 text-[#FFC000] shrink-0 mt-1" />
-            <p className="text-xs text-[#a6a6a6] leading-[1.6]">
-              เมื่อใช้ <strong className="text-white">Server Proxy</strong> คีย์จะถูกซ่อนไว้ฝั่งเซิร์ฟเวอร์ทั้งหมด ส่วน{' '}
-              <strong className="text-white">API Key ส่วนตัว</strong> จะเก็บไว้เฉพาะใน{' '}
-              <code className="text-white">localStorage</code> บนเครื่องของคุณเท่านั้น
+            <ShieldCheck className="h-4 w-4 text-spark shrink-0 mt-1" />
+            <p className="text-xs text-muted leading-[1.6]">
+              เมื่อใช้ <strong className="text-ink">Server Proxy</strong> คีย์จะถูกซ่อนไว้ฝั่งเซิร์ฟเวอร์ทั้งหมด ส่วน{' '}
+              <strong className="text-ink">API Key ส่วนตัว</strong> จะเก็บไว้เฉพาะใน{' '}
+              <code className="text-ink">localStorage</code> บนเครื่องของคุณเท่านั้น
             </p>
           </div>
 
@@ -283,7 +283,7 @@ export default function SettingsModal({
               {testing ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <Zap className="h-4 w-4 text-[#FFC000]" />
+                <Zap className="h-4 w-4 text-spark" />
               )}
               <span>ทดสอบเชื่อมต่อ</span>
             </button>
@@ -292,7 +292,7 @@ export default function SettingsModal({
               <button
                 type="button"
                 onClick={handleClearKey}
-                className="inline-flex items-center justify-center gap-1.5 border border-[#59302d] bg-[#291614] hover:border-[#ff8a80] px-3.5 min-h-[48px] text-sm font-medium text-[#ff8a80] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 border border-coral-line bg-coral-tint hover:border-coral px-3.5 min-h-[48px] text-sm font-medium text-coral transition-colors cursor-pointer"
               >
                 <Trash2 className="h-4 w-4" />
                 ล้างคีย์

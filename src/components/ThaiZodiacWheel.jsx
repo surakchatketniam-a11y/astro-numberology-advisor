@@ -58,33 +58,33 @@ export default function ThaiZodiacWheel({ ascendant, sunSignId }) {
   const activeHouse = houseBySignIndex[selectedSignIdx] || ascendant.houses[0];
 
   return (
-    <div className="lambo-panel border-t-2 border-t-[#FFC000] p-5 sm:p-6 space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#333333] pb-4">
+    <div className="lambo-panel border-t-2 border-t-spark p-5 sm:p-6 space-y-5">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-4">
         <div>
-          <p className="font-display-latin text-[11px] text-[#FFC000] tracking-[0.225px]">
+          <p className="font-display-latin text-[11px] text-spark tracking-[0.225px]">
             THAI SIDEREAL ASCENDANT &amp; 12-HOUSE CHART
           </p>
-          <h3 className="text-lg sm:text-xl font-medium text-white mt-0.5">
+          <h3 className="text-lg sm:text-xl font-medium text-ink mt-0.5">
             ลัคนา{ascendant.ascSign.thName} ({ascendant.degreeInSign}°{String(ascendant.minuteInSign).padStart(2, '0')}&apos;)
           </h3>
-          <p className="text-sm text-[#7D7D7D] mt-0.5">
+          <p className="text-sm text-subtle mt-0.5">
             พิกัดอ้างอิง: {ascendant.location.name} • แตะแต่ละช่องราศีเพื่อดูความหมายเรือนชะตา
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 text-xs">
-          <span className="inline-flex items-center gap-1.5 text-[#FFC000]">
-            <span className="h-3 w-3 bg-[#FFC000] inline-block" /> ลัคนา (ล)
+          <span className="inline-flex items-center gap-1.5 text-spark">
+            <span className="h-3 w-3 bg-spark inline-block" /> ลัคนา (ล)
           </span>
-          <span className="inline-flex items-center gap-1.5 text-[#29ABE2]">
-            <span className="h-3 w-3 bg-[#29ABE2] inline-block" /> อาทิตย์ (๑)
+          <span className="inline-flex items-center gap-1.5 text-azure">
+            <span className="h-3 w-3 bg-azure inline-block" /> อาทิตย์ (๑)
           </span>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         {/* SVG 12-House Thai Zodiac Wheel */}
-        <div className="lg:col-span-6 flex justify-center bg-black border border-[#262626] p-3">
+        <div className="lg:col-span-6 flex justify-center bg-inset border border-line-faint p-3">
           <svg
             viewBox={`0 0 ${size} ${size}`}
             className="w-full max-w-[330px] h-auto"
@@ -106,9 +106,9 @@ export default function ThaiZodiacWheel({ ascendant, sunSignId }) {
               const signPos = polarToCartesian(cx, cy, 128, centerAngle);
               const housePos = polarToCartesian(cx, cy, 94, centerAngle);
 
-              let fill = '#121212';
-              if (isSelected) fill = '#202020';
-              if (isAsc) fill = 'rgba(255, 192, 0, 0.22)';
+              let fill = 'var(--color-well)';
+              if (isSelected) fill = 'var(--color-card)';
+              if (isAsc) fill = 'color-mix(in srgb, var(--color-spark) 22%, transparent)';
 
               return (
                 <g
@@ -119,7 +119,7 @@ export default function ThaiZodiacWheel({ ascendant, sunSignId }) {
                   <path
                     d={path}
                     fill={fill}
-                    stroke={isSelected ? '#FFC000' : '#333333'}
+                    stroke={isSelected ? 'var(--color-spark)' : 'var(--color-line)'}
                     strokeWidth={isSelected ? '2' : '1'}
                   />
                   <text
@@ -127,7 +127,7 @@ export default function ThaiZodiacWheel({ ascendant, sunSignId }) {
                     y={signPos.y - 4}
                     textAnchor="middle"
                     dominantBaseline="middle"
-                    fill={isAsc ? '#FFC000' : '#FFFFFF'}
+                    fill={isAsc ? 'var(--color-spark)' : 'var(--color-ink)'}
                     fontSize="11"
                     fontWeight={isAsc ? '700' : '500'}
                     fontFamily="Anuphan, Noto Sans Thai, sans-serif"
@@ -139,7 +139,7 @@ export default function ThaiZodiacWheel({ ascendant, sunSignId }) {
                     y={housePos.y + 4}
                     textAnchor="middle"
                     dominantBaseline="middle"
-                    fill={isAsc ? '#FFCE3E' : '#7D7D7D'}
+                    fill={isAsc ? 'var(--color-spark-soft)' : 'var(--color-subtle)'}
                     fontSize="9.5"
                     fontFamily="Anuphan, Noto Sans Thai, sans-serif"
                   >
@@ -153,7 +153,7 @@ export default function ThaiZodiacWheel({ ascendant, sunSignId }) {
                       y={polarToCartesian(cx, cy, 74, centerAngle).y}
                       textAnchor="middle"
                       dominantBaseline="middle"
-                      fill="#FFC000"
+                      fill="var(--color-spark)"
                       fontSize="11"
                       fontWeight="700"
                     >
@@ -166,7 +166,7 @@ export default function ThaiZodiacWheel({ ascendant, sunSignId }) {
                       y={polarToCartesian(cx, cy, isAsc ? 144 : 74, centerAngle).y}
                       textAnchor="middle"
                       dominantBaseline="middle"
-                      fill="#29ABE2"
+                      fill="var(--color-azure)"
                       fontSize="11"
                       fontWeight="700"
                     >
@@ -178,12 +178,12 @@ export default function ThaiZodiacWheel({ ascendant, sunSignId }) {
             })}
 
             {/* Center Core */}
-            <circle cx={cx} cy={cy} r={rInner} fill="#000000" stroke="#494949" strokeWidth="1.5" />
+            <circle cx={cx} cy={cy} r={rInner} fill="var(--color-inset)" stroke="var(--color-line-strong)" strokeWidth="1.5" />
             <text
               x={cx}
               y={cy - 10}
               textAnchor="middle"
-              fill="#FFC000"
+              fill="var(--color-spark)"
               fontSize="10"
               fontFamily="Inter, sans-serif"
             >
@@ -193,7 +193,7 @@ export default function ThaiZodiacWheel({ ascendant, sunSignId }) {
               x={cx}
               y={cy + 10}
               textAnchor="middle"
-              fill="#FFFFFF"
+              fill="var(--color-ink)"
               fontSize="14"
               fontWeight="600"
               fontFamily="Anuphan, Noto Sans Thai, sans-serif"
@@ -205,21 +205,21 @@ export default function ThaiZodiacWheel({ ascendant, sunSignId }) {
 
         {/* Selected House Detail + Key Life Pillars */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="bg-[#202020] border border-[#333333] border-l-2 border-l-[#FFC000] p-4 sm:p-5 space-y-2.5">
+          <div className="bg-card border border-line border-l-2 border-l-spark p-4 sm:p-5 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-display-latin text-[11px] text-[#FFC000] tracking-[0.225px]">
+              <span className="font-display-latin text-[11px] text-spark tracking-[0.225px]">
                 HOUSE {String(activeHouse.num).padStart(2, '0')} / {activeHouse.en}
               </span>
-              <span className="lambo-badge bg-black border border-[#494949] text-[#F5F5F5]">
+              <span className="lambo-badge bg-inset border border-line-strong text-ink-soft">
                 {activeHouse.sign.thName} ({activeHouse.sign.element})
               </span>
             </div>
-            <h4 className="text-lg font-medium text-white">
+            <h4 className="text-lg font-medium text-ink">
               เรือน{activeHouse.name} — {activeHouse.sign.thName}
             </h4>
-            <p className="text-sm sm:text-base text-[#F5F5F5] leading-[1.7]">{activeHouse.desc}</p>
-            <p className="text-sm text-[#a6a6a6] pt-2 border-t border-[#333333]">
-              ดาวเจ้าเรือน: <strong className="text-white">{activeHouse.sign.thaiRuler}</strong>
+            <p className="text-sm sm:text-base text-ink-soft leading-[1.7]">{activeHouse.desc}</p>
+            <p className="text-sm text-muted pt-2 border-t border-line">
+              ดาวเจ้าเรือน: <strong className="text-ink">{activeHouse.sign.thaiRuler}</strong>
             </p>
           </div>
 
@@ -234,13 +234,13 @@ export default function ThaiZodiacWheel({ ascendant, sunSignId }) {
                 key={item.label}
                 type="button"
                 onClick={() => setSelectedSignIdx(item.house.signIndex)}
-                className="text-left bg-black border border-[#333333] hover:border-[#FFC000] p-3 transition-colors cursor-pointer"
+                className="text-left bg-inset border border-line hover:border-spark p-3 transition-colors cursor-pointer"
               >
-                <span className="text-[11px] text-[#7D7D7D] block">{item.label}</span>
-                <span className="text-sm font-medium text-white mt-0.5 block">
+                <span className="text-[11px] text-subtle block">{item.label}</span>
+                <span className="text-sm font-medium text-ink mt-0.5 block">
                   {item.house.sign.thName}
                 </span>
-                <span className="text-xs text-[#FFC000] mt-0.5 block">
+                <span className="text-xs text-spark mt-0.5 block">
                   {item.house.sign.thaiRuler}
                 </span>
               </button>

@@ -3,7 +3,7 @@ import { AlertCircle, CalendarRange, ChevronLeft, ChevronRight, Moon, Sparkles, 
 import { getMonthlyForecast, shiftMonth } from '../utils/monthly';
 import { thaiToday } from '../utils/daily';
 import { useAiAdvisor } from '../hooks/useAiAdvisor';
-import { AiActionBlock, ScoreBar, SignPicker, loadSavedSign, saveSign } from './common';
+import { AiActionBlock, Disclaimer, ScoreBar, SignPicker, loadSavedSign, saveSign } from './common';
 import FormattedAnalysis from './FormattedAnalysis';
 import LineShareBox from './LineShareBox';
 
@@ -238,6 +238,8 @@ export default function MonthlyTab({ settings, onOpenSettings, onSaveHistory, la
       />
 
       {ai.aiResult && <FormattedAnalysis content={ai.aiResult.analysis} model={settings.model} />}
+
+      <Disclaimer />
 
       <LineShareBox
         text={showAiSummary ? ai.aiResult.lineSummary : forecast.lineSummary}

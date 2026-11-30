@@ -10,7 +10,7 @@ import {
 import { formatDegree } from '../utils/ephemeris';
 import { getDailyForecast, shiftDate, thaiToday } from '../utils/daily';
 import { useAiAdvisor } from '../hooks/useAiAdvisor';
-import { AiActionBlock, DignityBadge, ScoreBar, SignPicker, TermLink, loadSavedSign, saveSign } from './common';
+import { AiActionBlock, DignityBadge, Disclaimer, ScoreBar, SignPicker, TermLink, loadSavedSign, saveSign } from './common';
 import FormattedAnalysis from './FormattedAnalysis';
 import LineShareBox from './LineShareBox';
 
@@ -253,6 +253,8 @@ export default function DailyTab({ settings, onOpenSettings, onSaveHistory, last
       />
 
       {ai.aiResult && <FormattedAnalysis content={ai.aiResult.analysis} model={settings.model} />}
+
+      <Disclaimer />
 
       <LineShareBox
         text={showAiSummary ? ai.aiResult.lineSummary : forecast.lineSummary}

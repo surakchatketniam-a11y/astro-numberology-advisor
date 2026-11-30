@@ -27,6 +27,15 @@ export function saveSign(id) {
   }
 }
 
+export function Disclaimer() {
+  return (
+    <p role="note" className="border border-[#333333] bg-[#121212] px-4 py-3 text-sm text-[#a6a6a6] leading-[1.7]">
+      ผลนี้จัดทำเพื่อความบันเทิงและแนวทางเชิงจิตวิทยา ไม่ใช่คำทำนายที่แน่นอน
+      และไม่ใช้แทนคำแนะนำจากผู้เชี่ยวชาญด้านสุขภาพ การเงิน หรือกฎหมาย
+    </p>
+  );
+}
+
 export function ScoreBar({ score }) {
   return (
     <div className="flex gap-1" role="img" aria-label={`คะแนน ${score} จาก 5`}>

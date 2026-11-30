@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useId } from 'react';
 import {
   AlertCircle,
   Car,
@@ -24,6 +24,8 @@ import {
 import { callGeminiAdvisor } from '../services/gemini';
 import { isAIConfigured } from '../utils/storage';
 import { renderCompareCardPng, renderNumerologyCardPng } from '../utils/shareCard';
+import { useScrollToResult } from '../hooks/useScrollToResult';
+import { Disclaimer } from './common';
 import FormattedAnalysis from './FormattedAnalysis';
 import FollowUpChat from './FollowUpChat';
 import LineShareBox from './LineShareBox';
@@ -56,6 +58,8 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
   const [lastAiPrompt, setLastAiPrompt] = useState('');
   const [loadingAI, setLoadingAI] = useState(false);
   const [aiError, setAiError] = useState('');
+  const uid = useId();
+  const [resultRef, scrollToResult] = useScrollToResult();
 
   const balanceA = useMemo(() => (result ? computeNumerologyBalance(result) : null), [result]);
   const balanceB = useMemo(() => (resultB ? computeNumerologyBalance(resultB) : null), [resultB]);
@@ -96,6 +100,7 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
         return;
       }
       setNameResult(computed);
+      scrollToResult();
       const summary = generateNameLineSummary(computed);
       onSaveHistory({
         category: 'numerology',
@@ -122,6 +127,7 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
       }
 
       setResult(computed);
+      scrollToResult();
       setResultB(null);
       const offlineSummary = generateNumerologyLineSummary(computed);
       onSaveHistory({
@@ -150,6 +156,7 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
 
     setResult(computedA);
     setResultB(computedB);
+    scrollToResult();
     const compareSummary = generateCompareLineSummary(computedA, computedB);
     onSaveHistory({
       category: 'numerology',
@@ -381,8 +388,9 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
         {mode === 'name' ? (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm text-[#a6a6a6] mb-2">ชื่อตัว (ภาษาไทย)</label>
+              <label htmlFor={`${uid}-first`} className="block text-sm text-[#a6a6a6] mb-2">ชื่อตัว (ภาษาไทย)</label>
               <input
+                id={`${uid}-first`}
                 type="text"
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
@@ -391,8 +399,9 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
               />
             </div>
             <div>
-              <label className="block text-sm text-[#a6a6a6] mb-2">นามสกุล (ไม่บังคับ)</label>
+              <label htmlFor={`${uid}-last`} className="block text-sm text-[#a6a6a6] mb-2">นามสกุล (ไม่บังคับ)</label>
               <input
+                id={`${uid}-last`}
                 type="text"
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
@@ -401,8 +410,9 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
               />
             </div>
             <div>
-              <label className="block text-sm text-[#a6a6a6] mb-2">วันเกิดอ้างอิงทักษา</label>
+              <label htmlFor={`${uid}-birthday`} className="block text-sm text-[#a6a6a6] mb-2">วันเกิดอ้างอิงทักษา</label>
               <select
+                id={`${uid}-birthday`}
                 value={birthDayId}
                 onChange={(e) => setBirthDayId(e.target.value)}
                 className="lambo-input"
@@ -417,12 +427,13 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
           </div>
         ) : viewMode === 'single' ? (
           <div>
-            <label className="block text-sm text-[#a6a6a6] mb-2">
+            <label htmlFor={`${uid}-single`} className="block text-sm text-[#a6a6a6] mb-2">
               {mode === 'phone'
                 ? 'กรอกเบอร์โทรศัพท์ (10 หลัก)'
                 : 'กรอกเลขทะเบียนรถ (รองรับอักษรไทยและตัวเลข)'}
             </label>
             <input
+              id={`${uid}-single`}
               type={mode === 'phone' ? 'tel' : 'text'}
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
@@ -433,10 +444,11 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm text-[#FFC000] font-medium mb-2">
+              <label htmlFor={`${uid}-a`} className="block text-sm text-[#FFC000] font-medium mb-2">
                 ตัวเลือก A ({mode === 'phone' ? 'เบอร์โทรศัพท์' : 'เลขทะเบียนรถ'})
               </label>
               <input
+                id={`${uid}-a`}
                 type={mode === 'phone' ? 'tel' : 'text'}
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
@@ -445,10 +457,11 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
               />
             </div>
             <div>
-              <label className="block text-sm text-[#29ABE2] font-medium mb-2">
+              <label htmlFor={`${uid}-b`} className="block text-sm text-[#29ABE2] font-medium mb-2">
                 ตัวเลือก B ({mode === 'phone' ? 'เบอร์โทรศัพท์' : 'เลขทะเบียนรถ'})
               </label>
               <input
+                id={`${uid}-b`}
                 type={mode === 'phone' ? 'tel' : 'text'}
                 value={inputB}
                 onChange={(e) => setInputB(e.target.value)}
@@ -489,6 +502,8 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
         </button>
       </form>
 
+      {/* Scroll target: wraps whichever result view is active */}
+      <div ref={resultRef} className="space-y-6 empty:hidden scroll-mt-20 sm:scroll-mt-24">
       {/* THAI NAME NUMEROLOGY & TAKSA RESULT */}
       {mode === 'name' && nameResult && (
         <div className="space-y-6">
@@ -844,6 +859,7 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
             </div>
             <input
               type="text"
+              aria-label="อาชีพหรือเป้าหมาย (ไม่บังคับ)"
               value={userGoal}
               onChange={(e) => setUserGoal(e.target.value)}
               placeholder="ระบุอาชีพหรือเป้าหมาย (ไม่บังคับ) เช่น งานขาย/การตลาด, เจ้าของธุรกิจ, วิศวกร"
@@ -890,6 +906,8 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
             </>
           )}
 
+          <Disclaimer />
+
           <LineShareBox
             text={aiResult ? aiResult.lineSummary : offlineLineSummary}
             title={
@@ -904,6 +922,7 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
           />
         </div>
       )}
+      </div>
     </div>
   );
 }

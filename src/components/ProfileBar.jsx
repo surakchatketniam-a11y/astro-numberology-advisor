@@ -52,7 +52,7 @@ export default function ProfileBar({ current, defaultName = '', onPick, label = 
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap items-center gap-2">
-        <UserRound className="h-4 w-4 text-[#FFC000] shrink-0" aria-hidden="true" />
+        <UserRound className="h-4 w-4 text-spark shrink-0" aria-hidden="true" />
         <select
           aria-label={label}
           value={selectedId}
@@ -91,6 +91,7 @@ export default function ProfileBar({ current, defaultName = '', onPick, label = 
         <div className="flex flex-wrap items-center gap-2">
           <input
             type="text"
+            aria-label="ชื่อโปรไฟล์"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="ตั้งชื่อโปรไฟล์ เช่น ฉัน, แม่, แฟน"

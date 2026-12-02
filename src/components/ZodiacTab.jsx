@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useId } from 'react';
 import {
   BookmarkPlus,
   Calendar,
@@ -22,6 +22,8 @@ import { callGeminiAdvisor } from '../services/gemini';
 import { isAIConfigured } from '../utils/storage';
 import { calculateThaiAscendant, THAI_PROVINCES } from '../utils/ascendant';
 import { renderZodiacCardPng } from '../utils/shareCard';
+import { useScrollToResult } from '../hooks/useScrollToResult';
+import { Disclaimer } from './common';
 import FormattedAnalysis from './FormattedAnalysis';
 import FollowUpChat from './FollowUpChat';
 import LineShareBox from './LineShareBox';
@@ -38,6 +40,8 @@ export default function ZodiacTab({
   onDeleteProfile,
 }) {
   const currentYearAD = new Date().getFullYear();
+  const uid = useId();
+  const [resultRef, scrollToResult] = useScrollToResult();
   const [day, setDay] = useState(15);
   const [month, setMonth] = useState(4);
   const [yearAD, setYearAD] = useState(1995);
@@ -109,6 +113,7 @@ export default function ZodiacTab({
       birthTime: birthTime.trim(),
       birthProvince: birthProvince.trim(),
     });
+    scrollToResult();
   };
 
   const handleSelectProfile = (profile) => {
@@ -271,6 +276,7 @@ export default function ZodiacTab({
         <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
           <input
             type="text"
+            aria-label="ชื่อโปรไฟล์"
             value={profileName}
             onChange={(e) => setProfileName(e.target.value)}
             placeholder="ตั้งชื่อโปรไฟล์เพื่อบันทึกข้อมูลเกิดด้านล่าง เช่น ของฉัน, แฟน, คุณแม่"
@@ -281,7 +287,7 @@ export default function ZodiacTab({
             onClick={handleSaveCurrentProfile}
             className="lambo-btn-ghost px-4 min-h-[42px] text-sm flex items-center justify-center gap-2 cursor-pointer shrink-0"
           >
-            <BookmarkPlus className="h-4 w-4 text-[#FFC000]" />
+            <BookmarkPlus className="h-4 w-4 text-spark" />
             <span>บันทึกโปรไฟล์</span>
           </button>
         </div>
@@ -310,6 +316,7 @@ export default function ZodiacTab({
               <Calendar className="h-4 w-4 text-[#FFC000]" /> วันที่
             </label>
             <select
+              id={`${uid}-day`}
               value={safeDay}
               onChange={(e) => setDay(Number(e.target.value))}
               className="lambo-input"
@@ -325,6 +332,7 @@ export default function ZodiacTab({
           <div>
             <label className="block text-sm text-[var(--muted)] mb-2">เดือนเกิด</label>
             <select
+              id={`${uid}-month`}
               value={month}
               onChange={(e) => setMonth(Number(e.target.value))}
               className="lambo-input"
@@ -340,6 +348,7 @@ export default function ZodiacTab({
           <div>
             <label className="block text-sm text-[var(--muted)] mb-2">ปีเกิด (พ.ศ.)</label>
             <select
+              id={`${uid}-year`}
               value={yearAD}
               onChange={(e) => setYearAD(Number(e.target.value))}
               className="lambo-input"
@@ -411,6 +420,7 @@ export default function ZodiacTab({
               <MapPin className="h-4 w-4 text-[var(--muted)]" /> จังหวัดที่เกิด (ไม่บังคับ)
             </label>
             <input
+              id={`${uid}-province`}
               type="text"
               list="thai-provinces-list"
               value={birthProvince}
@@ -437,14 +447,14 @@ export default function ZodiacTab({
 
       {/* Instant Client-side Comparison Result */}
       {result && (
-        <div className="space-y-6">
+        <div ref={resultRef} className="space-y-6 scroll-mt-20 sm:scroll-mt-24">
           {/* Summary Strip */}
           <div className="lambo-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
               <span className="lambo-badge bg-[var(--spark-soft)] border border-[var(--spark-border)] text-[#FFC000]">
                 {result.dayOfWeek.name}
               </span>
-              <span className="text-base text-white font-medium">{result.formattedDateTH}</span>
+              <span className="text-base text-ink font-medium">{result.formattedDateTH}</span>
             </div>
             <div className="flex items-center gap-2.5">
               <span className="text-sm text-[var(--muted)]">เลขรหัสชีวิต</span>
@@ -463,7 +473,7 @@ export default function ZodiacTab({
                   <p className="text-xs font-semibold text-[#FFD24D]">
                     โหราศาสตร์ไทย (นิรายนะ)
                   </p>
-                  <h3 className="text-2xl font-medium text-white mt-1">
+                  <h3 className="text-2xl font-medium text-ink mt-1">
                     {result.thaiSign.thName}
                   </h3>
                   <p className="text-sm text-[var(--muted)] mt-0.5">
@@ -499,7 +509,7 @@ export default function ZodiacTab({
                   <p className="font-display-latin text-[11px] text-[var(--violet)] tracking-[0.225px]">
                     WESTERN TROPICAL
                   </p>
-                  <h3 className="text-2xl font-medium text-white mt-1">
+                  <h3 className="text-2xl font-medium text-ink mt-1">
                     {result.westernSign.thName} ({result.westernSign.enName})
                   </h3>
                   <p className="text-sm text-[var(--muted)] mt-0.5">
@@ -548,8 +558,8 @@ export default function ZodiacTab({
           ) : (
             <div className="lambo-inset p-4 flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--muted)]">
               <span>
-                ต้องการดู <strong className="text-white">ลัคนาไทยและผังจักรราศี 12 เรือน (SVG)</strong>?
-                กรอก <strong className="text-[#FFC000]">เวลาเกิด</strong> ด้านบนแล้วกดคำนวณอีกครั้ง
+                ต้องการดู <strong className="text-ink">ลัคนาไทยและผังจักรราศี 12 เรือน (SVG)</strong>?
+                กรอก <strong className="text-spark">เวลาเกิด</strong> ด้านบนแล้วกดคำนวณอีกครั้ง
               </span>
             </div>
           )}
@@ -567,13 +577,14 @@ export default function ZodiacTab({
               <p className="font-display-latin text-[11px] text-[var(--muted)] tracking-[0.2px]">
                 DEEP ADVISORY
               </p>
-              <h3 className="text-base sm:text-lg font-medium text-white flex items-center gap-2 mt-0.5">
-                <Sparkles className="h-4 w-4 text-[#FFC000]" />
+              <h3 className="text-base sm:text-lg font-medium text-ink flex items-center gap-2 mt-0.5">
+                <Sparkles className="h-4 w-4 text-spark" />
                 ต่อยอดวิเคราะห์เชิงลึกด้วย Gemini AI
               </h3>
             </div>
             <input
               type="text"
+              aria-label="คำถามเพิ่มเติมสำหรับ AI (ไม่บังคับ)"
               value={focusTopic}
               onChange={(e) => setFocusTopic(e.target.value)}
               placeholder="คำถามเพิ่มเติม (ไม่บังคับ) เช่น อยากวางแผนเปลี่ยนงานช่วงครึ่งปีหลัง หรือบริหารการเงิน"
@@ -592,7 +603,7 @@ export default function ZodiacTab({
                 </>
               ) : (
                 <>
-                  <Sparkles className="h-4 w-4 text-[#FFC000]" />
+                  <Sparkles className="h-4 w-4 text-spark" />
                   {isAIConfigured(settings)
                     ? `วิเคราะห์เชิงลึกด้วย AI (${settings.model})`
                     : 'ตั้งค่า Gemini API เพื่อวิเคราะห์เชิงลึก'}
@@ -620,6 +631,8 @@ export default function ZodiacTab({
               />
             </>
           )}
+
+          <Disclaimer />
 
           {/* LINE Share Box */}
           <LineShareBox

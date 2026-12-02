@@ -28,11 +28,20 @@ export function saveSign(id) {
   }
 }
 
+export function Disclaimer() {
+  return (
+    <p role="note" className="border border-line bg-well px-4 py-3 text-sm text-muted leading-[1.7]">
+      ผลนี้จัดทำเพื่อความบันเทิงและแนวทางเชิงจิตวิทยา ไม่ใช่คำทำนายที่แน่นอน
+      และไม่ใช้แทนคำแนะนำจากผู้เชี่ยวชาญด้านสุขภาพ การเงิน หรือกฎหมาย
+    </p>
+  );
+}
+
 export function ScoreBar({ score }) {
   return (
     <div className="flex gap-1" role="img" aria-label={`คะแนน ${score} จาก 5`}>
       {[1, 2, 3, 4, 5].map((n) => (
-        <span key={n} className={`h-2 w-6 ${n <= score ? 'bg-[#FFC000]' : 'bg-[#333333]'}`} />
+        <span key={n} className={`h-2 w-6 ${n <= score ? 'bg-spark' : 'bg-line'}`} />
       ))}
     </div>
   );
@@ -103,7 +112,7 @@ export function AiActionBlock({ settings, loadingAI, aiError, onRun, onStop, run
           </>
         ) : (
           <>
-            <Sparkles className="h-4 w-4 text-[#FFC000]" />
+            <Sparkles className="h-4 w-4 text-spark" />
             {isAIConfigured(settings)
               ? `${runLabel} (${settings.model})`
               : 'ตั้งค่า Gemini API เพื่อขอคำแนะนำเชิงลึก'}

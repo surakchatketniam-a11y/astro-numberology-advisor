@@ -3,7 +3,7 @@ import { AlertCircle, CalendarRange, ChevronLeft, ChevronRight, Moon, Sparkles, 
 import { getMonthlyForecast, shiftMonth } from '../utils/monthly';
 import { thaiToday } from '../utils/daily';
 import { useAiAdvisor } from '../hooks/useAiAdvisor';
-import { AiActionBlock, ScoreBar, SignPicker, loadSavedSign, saveSign } from './common';
+import { AiActionBlock, Disclaimer, ScoreBar, SignPicker, loadSavedSign, saveSign } from './common';
 import FormattedAnalysis from './FormattedAnalysis';
 import LineShareBox from './LineShareBox';
 
@@ -78,8 +78,8 @@ export default function MonthlyTab({ settings, onOpenSettings, onSaveHistory, la
           <p className="font-display-latin text-xs text-[#FFC000] tracking-[0.225px] mb-1">
             MONTHLY TRANSIT ENGINE
           </p>
-          <h2 className="text-xl sm:text-2xl font-medium text-white flex items-center gap-2.5">
-            <CalendarRange className="h-5 w-5 text-[#FFC000] shrink-0" />
+          <h2 className="text-xl sm:text-2xl font-medium text-ink flex items-center gap-2.5">
+            <CalendarRange className="h-5 w-5 text-spark shrink-0" />
             ดวงรายเดือนจากดาวจรจริง
           </h2>
           <p className="text-sm sm:text-base text-[var(--muted)] mt-1">
@@ -128,7 +128,7 @@ export default function MonthlyTab({ settings, onOpenSettings, onSaveHistory, la
         </div>
       </div>
 
-      <div className="lambo-card border-t-2 border-t-[#FFC000] p-5 sm:p-6 space-y-4">
+      <div className="lambo-card border-t-2 border-t-spark p-5 sm:p-6 space-y-4">
         <div>
           <p className="font-display-latin text-[11px] text-[#FFD24D] tracking-[0.225px]">MONTH THEME</p>
           <h3 className="text-lg sm:text-xl font-medium text-white mt-0.5">{forecast.headline}</h3>
@@ -139,7 +139,7 @@ export default function MonthlyTab({ settings, onOpenSettings, onSaveHistory, la
           {forecast.areas.map((a) => (
             <div key={a.id} className="bg-[var(--sky-0)]/75 border border-[var(--line)] p-4 space-y-2">
               <div className="flex items-center justify-between gap-3">
-                <span className="text-sm font-medium text-white">{a.label}</span>
+                <span className="text-sm font-medium text-ink">{a.label}</span>
                 <ScoreBar score={a.score} />
               </div>
               <p className="text-sm text-[var(--muted)] leading-[1.6]">{a.text}</p>
@@ -163,7 +163,7 @@ export default function MonthlyTab({ settings, onOpenSettings, onSaveHistory, la
           {forecast.weeks.map((w) => (
             <div key={w.index} className="bg-[var(--sky-0)]/75 border border-[var(--line)] p-4 space-y-2">
               <div className="flex items-center justify-between gap-3">
-                <span className="text-sm font-medium text-white">
+                <span className="text-sm font-medium text-ink">
                   สัปดาห์ที่ {w.index} (วันที่ {w.from}–{w.to})
                 </span>
                 <ScoreBar score={w.score} />
@@ -180,13 +180,13 @@ export default function MonthlyTab({ settings, onOpenSettings, onSaveHistory, la
             <span className="text-[var(--muted)] flex items-center gap-1.5">
               <Star className="h-4 w-4 text-[#FFC000]" /> วันเด่น
             </span>
-            <span className="text-white font-medium">วันที่ {forecast.bestDays.join(', ')}</span>
+            <span className="text-ink font-medium">วันที่ {forecast.bestDays.join(', ')}</span>
           </div>
           <div className="bg-[var(--sky-0)]/75 border border-[var(--line)] px-4 py-3 flex items-center justify-between gap-3">
             <span className="text-[var(--muted)] flex items-center gap-1.5">
               <Moon className="h-4 w-4" /> วันควรเผื่อเวลา
             </span>
-            <span className="text-white font-medium">วันที่ {forecast.calmDays.join(', ')}</span>
+            <span className="text-ink font-medium">วันที่ {forecast.calmDays.join(', ')}</span>
           </div>
         </div>
       </div>
@@ -196,13 +196,13 @@ export default function MonthlyTab({ settings, onOpenSettings, onSaveHistory, la
         {forecast.events.length === 0 ? (
           <p className="text-sm text-[var(--muted)]">ไม่มีเหตุการณ์สำคัญในเดือนนี้</p>
         ) : (
-          <ul className="divide-y divide-[#202020]">
+          <ul className="divide-y divide-card">
             {forecast.events.map((e, i) => {
               const st = EVENT_STYLE[e.type];
               return (
                 <li key={`${e.day}-${e.title}-${i}`} className="py-3 flex gap-4">
                   <span className="w-10 shrink-0 text-center">
-                    <span className="block text-xl font-semibold text-white leading-none">{e.day}</span>
+                    <span className="block text-xl font-semibold text-ink leading-none">{e.day}</span>
                     <span className={`block text-[10px] mt-1 ${st.color}`}>{st.label}</span>
                   </span>
                   <div className="min-w-0">
@@ -238,6 +238,8 @@ export default function MonthlyTab({ settings, onOpenSettings, onSaveHistory, la
       />
 
       {ai.aiResult && <FormattedAnalysis content={ai.aiResult.analysis} model={settings.model} />}
+
+      <Disclaimer />
 
       <LineShareBox
         text={showAiSummary ? ai.aiResult.lineSummary : forecast.lineSummary}

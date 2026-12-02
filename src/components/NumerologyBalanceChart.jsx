@@ -37,18 +37,18 @@ export default function NumerologyBalanceChart({
     <div className="lambo-panel p-5 sm:p-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
         <div>
-          <p className="font-display-latin text-[11px] text-[#FFC000] tracking-[0.225px]">
+          <p className="font-display-latin text-[11px] text-spark tracking-[0.225px]">
             5-DIMENSION ENERGY BALANCE
           </p>
-          <h3 className="text-base sm:text-lg font-medium text-white mt-0.5">
+          <h3 className="text-base sm:text-lg font-medium text-ink mt-0.5">
             {secondary ? 'กราฟเปรียบเทียบสมดุลพลังงาน 5 ด้าน (A vs B)' : 'กราฟสมดุลพลังงาน 5 ด้าน'}
           </h3>
         </div>
 
         <div className="flex flex-wrap items-center gap-4 text-xs">
           <div className="flex items-center gap-2">
-            <span className="h-3 w-3 bg-[#FFC000] inline-block" />
-            <span className="text-white font-medium">
+            <span className="h-3 w-3 bg-spark inline-block" />
+            <span className="text-ink font-medium">
               {secondary ? `${primaryLabel} (${primary.overall}/100)` : `สมดุลเฉลี่ย ${primary.overall}/100`}
             </span>
           </div>
@@ -78,7 +78,7 @@ export default function NumerologyBalanceChart({
                 key={lvl}
                 points={getRingPoints(lvl, cx, cy, radius)}
                 fill="none"
-                stroke={lvl === 1 ? '#494949' : '#262626'}
+                stroke={lvl === 1 ? 'var(--color-line-strong)' : 'var(--color-line-faint)'}
                 strokeWidth="1"
               />
             ))}
@@ -95,7 +95,7 @@ export default function NumerologyBalanceChart({
                   y1={cy}
                   x2={x2}
                   y2={y2}
-                  stroke="#262626"
+                  stroke="var(--color-line-faint)"
                   strokeWidth="1"
                 />
               );
@@ -105,8 +105,8 @@ export default function NumerologyBalanceChart({
             {secondary && (
               <polygon
                 points={getPolygonPoints(secondary.scores, cx, cy, radius)}
-                fill="rgba(41, 171, 226, 0.18)"
-                stroke="#29ABE2"
+                fill="color-mix(in srgb, var(--color-azure) 18%, transparent)"
+                stroke="var(--color-azure)"
                 strokeWidth="2"
               />
             )}
@@ -114,8 +114,8 @@ export default function NumerologyBalanceChart({
             {/* Primary Polygon (A) */}
             <polygon
               points={getPolygonPoints(primary.scores, cx, cy, radius)}
-              fill="rgba(255, 192, 0, 0.2)"
-              stroke="#FFC000"
+              fill="color-mix(in srgb, var(--color-spark) 20%, transparent)"
+              stroke="var(--color-spark)"
               strokeWidth="2"
             />
 
@@ -125,7 +125,7 @@ export default function NumerologyBalanceChart({
               const r = radius * ((primary.scores[dim.key] || 0) / 100);
               const x = cx + Math.cos(angle) * r;
               const y = cy + Math.sin(angle) * r;
-              return <rect key={dim.key} x={x - 3} y={y - 3} width="6" height="6" fill="#FFC000" />;
+              return <rect key={dim.key} x={x - 3} y={y - 3} width="6" height="6" fill="var(--color-spark)" />;
             })}
 
             {/* Axis Labels */}
@@ -141,7 +141,7 @@ export default function NumerologyBalanceChart({
                   y={y}
                   textAnchor="middle"
                   dominantBaseline="middle"
-                  fill="#a6a6a6"
+                  fill="var(--color-muted)"
                   fontSize="11"
                   fontFamily="Anuphan, Noto Sans Thai, sans-serif"
                 >
@@ -162,7 +162,7 @@ export default function NumerologyBalanceChart({
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-[var(--ink)]">{dim.label}</span>
                   <div className="flex items-center gap-3 font-medium">
-                    <span className="text-[#FFC000]">{valA}</span>
+                    <span className="text-spark">{valA}</span>
                     {valB !== null && (
                       <>
                         <span className="text-[#494949]">/</span>
@@ -175,7 +175,7 @@ export default function NumerologyBalanceChart({
                 {/* Primary Bar */}
                 <div className="h-2 bg-[var(--sky-0)]/75 border border-[var(--line-soft)] overflow-hidden">
                   <div
-                    className="h-full bg-[#FFC000]"
+                    className="h-full bg-spark"
                     style={{ width: `${valA}%` }}
                   />
                 </div>
@@ -184,7 +184,7 @@ export default function NumerologyBalanceChart({
                 {valB !== null && (
                   <div className="h-2 bg-[var(--sky-0)]/75 border border-[var(--line-soft)] overflow-hidden">
                     <div
-                      className="h-full bg-[#29ABE2]"
+                      className="h-full bg-azure"
                       style={{ width: `${valB}%` }}
                     />
                   </div>

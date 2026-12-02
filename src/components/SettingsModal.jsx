@@ -107,7 +107,7 @@ export default function SettingsModal({
       aria-modal="true"
       aria-labelledby="settings-modal-title"
     >
-      <div className="lambo-panel border-t-2 border-t-[#FFC000] w-full max-w-lg max-h-[90dvh] overflow-y-auto p-6 relative">
+      <div className="lambo-panel border-t-2 border-t-spark w-full max-w-lg max-h-[90dvh] overflow-y-auto p-6 relative">
         <button
           type="button"
           onClick={onClose}
@@ -125,7 +125,7 @@ export default function SettingsModal({
             <p className="font-display-latin text-[11px] text-[var(--muted)] tracking-[0.2px]">
               API &amp; SERVER PROXY
             </p>
-            <h2 id="settings-modal-title" className="text-lg font-medium text-white">
+            <h2 id="settings-modal-title" className="text-lg font-medium text-ink">
               ตั้งค่าการเชื่อมต่อ Gemini AI
             </h2>
           </div>
@@ -202,7 +202,7 @@ export default function SettingsModal({
                 href="https://aistudio.google.com/apikey"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-white underline underline-offset-4 hover:text-[#3860BE] transition-colors"
+                className="inline-flex items-center gap-1 text-ink underline underline-offset-4 hover:text-link transition-colors"
               >
                 รับ API Key <ExternalLink className="h-3 w-3" />
               </a>
@@ -283,7 +283,7 @@ export default function SettingsModal({
               {testing ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <Zap className="h-4 w-4 text-[#FFC000]" />
+                <Zap className="h-4 w-4 text-spark" />
               )}
               <span>ทดสอบเชื่อมต่อ</span>
             </button>

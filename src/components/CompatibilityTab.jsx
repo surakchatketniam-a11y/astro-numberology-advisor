@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   Clock,
@@ -13,12 +13,15 @@ import { THAI_MONTHS } from '../utils/zodiac';
 import { analyzeCompatibility, displayName } from '../utils/compatibility';
 import { callGeminiAdvisor } from '../services/gemini';
 import { isAIConfigured } from '../utils/storage';
+import { useScrollToResult } from '../hooks/useScrollToResult';
+import { Disclaimer } from './common';
 import ProfileBar from './ProfileBar';
 import FormattedAnalysis from './FormattedAnalysis';
 import LineShareBox from './LineShareBox';
 
 function PersonCard({ title, accent, value, onChange }) {
   const currentYearAD = new Date().getFullYear();
+  const timeId = useId();
   const years = useMemo(() => {
     const list = [];
     for (let y = currentYearAD; y >= 1935; y--) list.push(y);
@@ -38,6 +41,7 @@ function PersonCard({ title, accent, value, onChange }) {
       />
       <input
         type="text"
+        aria-label={`${title} ชื่อหรือชื่อเล่น`}
         value={value.name}
         onChange={(e) => set({ name: e.target.value })}
         placeholder="ชื่อ/ชื่อเล่น (ไม่บังคับ)"
@@ -87,6 +91,8 @@ function PersonCard({ title, accent, value, onChange }) {
           <Clock className="h-4 w-4" /> เวลาเกิด (ไม่บังคับ — ให้ราศีจันทร์แม่นขึ้น)
         </label>
         <input
+          id={timeId}
+          aria-label={`${title} เวลาเกิด (ไม่บังคับ)`}
           type="time"
           value={value.birthTime}
           onChange={(e) => set({ birthTime: e.target.value })}
@@ -99,8 +105,8 @@ function PersonCard({ title, accent, value, onChange }) {
 
 function Meter({ score }) {
   return (
-    <div className="h-2 bg-[#333333] w-full" role="img" aria-label={`${score}%`}>
-      <div className="h-2 bg-[#FFC000]" style={{ width: `${score}%` }} />
+    <div className="h-2 bg-line w-full" role="img" aria-label={`${score}%`}>
+      <div className="h-2 bg-spark" style={{ width: `${score}%` }} />
     </div>
   );
 }
@@ -113,6 +119,7 @@ export default function CompatibilityTab({ settings, onOpenSettings, onSaveHisto
   const [loadingAI, setLoadingAI] = useState(false);
   const [aiError, setAiError] = useState('');
   const abortRef = useRef(null);
+  const [resultRef, scrollToResult] = useScrollToResult();
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
@@ -123,6 +130,7 @@ export default function CompatibilityTab({ settings, onOpenSettings, onSaveHisto
     abortRef.current?.abort();
     const r = analyzeCompatibility(normalize(a), normalize(b));
     setResult(r);
+    scrollToResult();
     setAiResult(null);
     setAiError('');
     onSaveHistory({
@@ -199,8 +207,8 @@ export default function CompatibilityTab({ settings, onOpenSettings, onSaveHisto
           <p className="font-display-latin text-xs text-[#FFC000] tracking-[0.225px] mb-1">
             COMPATIBILITY ENGINE
           </p>
-          <h2 className="text-xl sm:text-2xl font-medium text-white flex items-center gap-2.5">
-            <Heart className="h-5 w-5 text-[#FFC000] shrink-0" />
+          <h2 className="text-xl sm:text-2xl font-medium text-ink flex items-center gap-2.5">
+            <Heart className="h-5 w-5 text-spark shrink-0" />
             ดูคู่ความเข้ากัน
           </h2>
           <p className="text-sm sm:text-base text-[var(--muted)] mt-1">
@@ -223,14 +231,14 @@ export default function CompatibilityTab({ settings, onOpenSettings, onSaveHisto
       </form>
 
       {result && (
-        <div className="space-y-6">
-          <div className="lambo-card border-t-2 border-t-[#FFC000] p-5 sm:p-6 space-y-5">
+        <div ref={resultRef} className="space-y-6 scroll-mt-20 sm:scroll-mt-24">
+          <div className="lambo-card border-t-2 border-t-spark p-5 sm:p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="min-w-0">
                 <p className="text-sm text-[var(--muted)]">
                   {nameA} &amp; {nameB}
                 </p>
-                <h3 className="text-xl sm:text-2xl font-medium text-white mt-1">{result.label}</h3>
+                <h3 className="text-xl sm:text-2xl font-medium text-ink mt-1">{result.label}</h3>
               </div>
               <div className="px-5 py-3 bg-[var(--sky-0)]/75 border border-[#FFC000] text-center">
                 <span className="text-3xl font-semibold text-[#FFC000]">{result.percent}</span>
@@ -257,11 +265,11 @@ export default function CompatibilityTab({ settings, onOpenSettings, onSaveHisto
               {result.dimensions.map((d) => (
                 <div key={d.id} className="space-y-1.5">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="font-medium text-white">
+                    <span className="font-medium text-ink">
                       {d.label}
                       {d.approx && <span className="text-[var(--muted)] font-normal"> (โดยประมาณ)</span>}
                     </span>
-                    <span className="text-[#FFC000]">{d.score}%</span>
+                    <span className="text-spark">{d.score}%</span>
                   </div>
                   <Meter score={d.score} />
                   <p className="text-sm text-[var(--muted)] leading-[1.6]">{d.note}</p>
@@ -330,7 +338,7 @@ export default function CompatibilityTab({ settings, onOpenSettings, onSaveHisto
                 </>
               ) : (
                 <>
-                  <Sparkles className="h-4 w-4 text-[#FFC000]" />
+                  <Sparkles className="h-4 w-4 text-spark" />
                   {isAIConfigured(settings)
                     ? `วิเคราะห์ความสัมพันธ์เชิงลึกด้วย AI (${settings.model})`
                     : 'ตั้งค่า Gemini API เพื่อวิเคราะห์เชิงลึก'}
@@ -356,6 +364,8 @@ export default function CompatibilityTab({ settings, onOpenSettings, onSaveHisto
           </div>
 
           {aiResult && <FormattedAnalysis content={aiResult.analysis} model={settings.model} />}
+
+          <Disclaimer />
 
           <LineShareBox
             text={showAiSummary ? aiResult.lineSummary : result.lineSummary}

@@ -31,7 +31,7 @@ export default function LineShareBox({ text, title = 'ข้อความส�
   const lineShareUrl = `https://line.me/R/share?text=${encodeURIComponent(text)}`;
 
   return (
-    <div className="lambo-panel border-t-2 border-t-[#FFC000] p-5 sm:p-6">
+    <div className="lambo-panel border-t-2 border-t-spark p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3 mb-4">
         <div className="flex items-center gap-3">
           <span className="inline-flex h-10 w-10 items-center justify-center bg-[var(--sky-2)] border border-[var(--line)] text-[#FFC000] shrink-0">
@@ -41,7 +41,7 @@ export default function LineShareBox({ text, title = 'ข้อความส�
             <p className="font-display-latin text-[11px] text-[var(--muted)] tracking-[0.2px]">
               LINE SHARE SUMMARY
             </p>
-            <h3 className="text-base font-medium text-white">{title}</h3>
+            <h3 className="text-base font-medium text-ink">{title}</h3>
           </div>
         </div>
       </div>

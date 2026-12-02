@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useId } from 'react';
 import {
   AlertCircle,
   Image as ImageIcon,
@@ -11,6 +11,7 @@ import {
 import { callGeminiAdvisor, prepareImageForGemini } from '../services/gemini';
 import { isAIConfigured } from '../utils/storage';
 import { calculateZodiacComparison } from '../utils/zodiac';
+import { Disclaimer } from './common';
 import FormattedAnalysis from './FormattedAnalysis';
 import FollowUpChat from './FollowUpChat';
 import LineShareBox from './LineShareBox';
@@ -23,6 +24,7 @@ export default function ImageAnalysisTab({
   profiles = [],
 }) {
   const fileInputRef = useRef(null);
+  const contextId = useId();
   const [imageData, setImageData] = useState(null);
   const [userContext, setUserContext] = useState('');
   const [loadingImage, setLoadingImage] = useState(false);
@@ -157,8 +159,8 @@ export default function ImageAnalysisTab({
           <p className="font-display-latin text-xs text-[#FFC000] tracking-[0.225px] mb-1">
             VISION ADVISORY ENGINE
           </p>
-          <h2 className="text-xl sm:text-2xl font-medium text-white flex items-center gap-2.5">
-            <ImageIcon className="h-5 w-5 text-[#FFC000] shrink-0" />
+          <h2 className="text-xl sm:text-2xl font-medium text-ink flex items-center gap-2.5">
+            <ImageIcon className="h-5 w-5 text-spark shrink-0" />
             วิเคราะห์จากภาพคำทำนาย (Gemini Vision)
           </h2>
           <p className="text-sm sm:text-base text-[var(--muted)] mt-1">
@@ -182,7 +184,7 @@ export default function ImageAnalysisTab({
               onChange={(e) => handleFileChange(e.target.files?.[0])}
             />
             {loadingImage ? (
-              <div className="flex flex-col items-center gap-3 text-[#FFC000]">
+              <div className="flex flex-col items-center gap-3 text-spark">
                 <Loader2 className="h-8 w-8 animate-spin" />
                 <p className="text-base">กำลังเตรียมรูปภาพ...</p>
               </div>
@@ -192,7 +194,7 @@ export default function ImageAnalysisTab({
                   <UploadCloud className="h-6 w-6" />
                 </span>
                 <div>
-                  <p className="text-base font-medium text-white">
+                  <p className="text-base font-medium text-ink">
                     แตะเพื่อเลือกรูปภาพ หรือลากไฟล์มาวางที่นี่
                   </p>
                   <p className="text-sm text-[var(--muted)] mt-1">
@@ -254,6 +256,7 @@ export default function ImageAnalysisTab({
             </div>
           </div>
           <textarea
+            id={contextId}
             rows={2}
             value={userContext}
             onChange={(e) => setUserContext(e.target.value)}
@@ -304,6 +307,7 @@ export default function ImageAnalysisTab({
       {aiResult && (
         <div className="space-y-6">
           <FormattedAnalysis content={aiResult.analysis} model={settings.model} />
+          <Disclaimer />
           {!aiResult.streaming && (
             <>
               <FollowUpChat

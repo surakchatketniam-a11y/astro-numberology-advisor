@@ -10,7 +10,7 @@ import {
 import { formatDegree } from '../utils/ephemeris';
 import { getDailyForecast, shiftDate, thaiToday } from '../utils/daily';
 import { useAiAdvisor } from '../hooks/useAiAdvisor';
-import { AiActionBlock, DignityBadge, ScoreBar, SignPicker, TermLink, loadSavedSign, saveSign } from './common';
+import { AiActionBlock, DignityBadge, Disclaimer, ScoreBar, SignPicker, TermLink, loadSavedSign, saveSign } from './common';
 import FormattedAnalysis from './FormattedAnalysis';
 import LineShareBox from './LineShareBox';
 
@@ -85,8 +85,8 @@ export default function DailyTab({ settings, onOpenSettings, onSaveHistory, last
           <p className="font-display-latin text-xs text-[#FFC000] tracking-[0.225px] mb-1">
             DAILY TRANSIT ENGINE
           </p>
-          <h2 className="text-xl sm:text-2xl font-medium text-white flex items-center gap-2.5">
-            <CalendarDays className="h-5 w-5 text-[#FFC000] shrink-0" />
+          <h2 className="text-xl sm:text-2xl font-medium text-ink flex items-center gap-2.5">
+            <CalendarDays className="h-5 w-5 text-spark shrink-0" />
             ดวงรายวันจากดาวจรจริง
           </h2>
           <p className="text-sm sm:text-base text-[var(--muted)] mt-1">
@@ -138,7 +138,7 @@ export default function DailyTab({ settings, onOpenSettings, onSaveHistory, last
         </div>
       </div>
 
-      <div className="lambo-card border-t-2 border-t-[#FFC000] p-5 sm:p-6 space-y-4">
+      <div className="lambo-card border-t-2 border-t-spark p-5 sm:p-6 space-y-4">
         <div className="flex items-start gap-3">
           <span className="h-10 w-10 bg-[var(--sky-2)] border border-[var(--line)] flex items-center justify-center text-[#FFC000] shrink-0">
             <Moon className="h-4 w-4" />
@@ -165,7 +165,7 @@ export default function DailyTab({ settings, onOpenSettings, onSaveHistory, last
           {forecast.areas.map((a) => (
             <div key={a.id} className="bg-[var(--sky-0)]/75 border border-[var(--line)] p-4 space-y-2">
               <div className="flex items-center justify-between gap-3">
-                <span className="text-sm font-medium text-white">{a.label}</span>
+                <span className="text-sm font-medium text-ink">{a.label}</span>
                 <ScoreBar score={a.score} />
               </div>
               <p className="text-sm text-[var(--muted)] leading-[1.6]">{a.text}</p>
@@ -195,7 +195,7 @@ export default function DailyTab({ settings, onOpenSettings, onSaveHistory, last
           <span className="text-[var(--muted)] flex items-center gap-1.5">
             <Palette className="h-4 w-4" /> สีประจำวัน
           </span>
-          <span className="text-white font-medium">{forecast.luckyColor}</span>
+          <span className="text-ink font-medium">{forecast.luckyColor}</span>
         </div>
       </div>
 
@@ -253,6 +253,8 @@ export default function DailyTab({ settings, onOpenSettings, onSaveHistory, last
       />
 
       {ai.aiResult && <FormattedAnalysis content={ai.aiResult.analysis} model={settings.model} />}
+
+      <Disclaimer />
 
       <LineShareBox
         text={showAiSummary ? ai.aiResult.lineSummary : forecast.lineSummary}

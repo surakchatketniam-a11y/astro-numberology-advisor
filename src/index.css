@@ -23,6 +23,12 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 .font-display-latin {
   font-family: var(--font-display);
   font-weight: 500;

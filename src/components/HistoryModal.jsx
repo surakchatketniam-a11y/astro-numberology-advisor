@@ -105,7 +105,7 @@ export default function HistoryModal({ isOpen, onClose, history, onDelete, onCle
               <p className="font-display-latin text-[11px] text-[var(--muted)] tracking-[0.2px]">
                 ARCHIVE LOG
               </p>
-              <h2 id="history-modal-title" className="text-base sm:text-lg font-medium text-white">
+              <h2 id="history-modal-title" className="text-base sm:text-lg font-medium text-ink">
                 ประวัติการดูดวงล่าสุด ({history.length} รายการ)
               </h2>
             </div>
@@ -214,7 +214,7 @@ export default function HistoryModal({ isOpen, onClose, history, onDelete, onCle
                             {formatThaiDateTime(item.createdAt)}
                           </span>
                         </div>
-                        <p className="text-base font-medium text-white mt-1 break-words">
+                        <p className="text-base font-medium text-ink mt-1 break-words">
                           {item.title}
                         </p>
                         {item.subtitle && (

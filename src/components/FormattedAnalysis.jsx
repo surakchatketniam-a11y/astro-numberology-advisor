@@ -31,7 +31,7 @@ export default function FormattedAnalysis({ content, model }) {
             <p className="font-display-latin text-[11px] text-[var(--muted)] tracking-[0.2px]">
               AI ADVISORY REPORT
             </p>
-            <h3 className="text-base sm:text-lg font-medium text-white">
+            <h3 className="text-base sm:text-lg font-medium text-ink">
               บทวิเคราะห์เชิงลึกโดยที่ปรึกษา AI
             </h3>
           </div>
@@ -67,7 +67,7 @@ export default function FormattedAnalysis({ content, model }) {
           if (/^[-*•]\s+/.test(line)) {
             return (
               <div key={idx} className="flex items-start gap-3 pl-1">
-                <span className="mt-2.5 h-1.5 w-1.5 bg-[#FFC000] shrink-0" />
+                <span className="mt-2.5 h-1.5 w-1.5 bg-spark shrink-0" />
                 <p className="flex-1">{renderInlineBold(line.replace(/^[-*•]\s+/, ''))}</p>
               </div>
             );

@@ -88,8 +88,8 @@ export default function FollowUpChat({
         <p className="font-display-latin text-[11px] text-[#FFC000] tracking-[0.225px]">
           FOLLOW-UP ADVISOR CHAT
         </p>
-        <h3 className="text-base sm:text-lg font-medium text-white flex items-center gap-2 mt-0.5">
-          <MessageSquare className="h-4 w-4 text-[#FFC000]" />
+        <h3 className="text-base sm:text-lg font-medium text-ink flex items-center gap-2 mt-0.5">
+          <MessageSquare className="h-4 w-4 text-spark" />
           ถาม-ตอบต่อเนื่องจากบทวิเคราะห์นี้
         </h3>
         <p className="text-sm text-[var(--muted)] mt-0.5">
@@ -173,6 +173,7 @@ export default function FollowUpChat({
       <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2.5">
         <input
           type="text"
+          aria-label="คำถามต่อเนื่อง"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           disabled={loading}

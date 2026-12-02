@@ -134,7 +134,7 @@ export default function NightSkyHero({ onStartZodiac, onOpenTarot }) {
         </div>
 
         {/* Interactive Mascot + 4 Floating Orbit Tiles */}
-        <div className="md:col-span-5 relative flex flex-col items-center justify-center min-h-[230px] sm:min-h-[250px]">
+        <div className="md:col-span-5 relative flex flex-col items-center justify-center min-h-[250px] sm:min-h-[270px] pb-4">
           {/* Speech Bubble when petted */}
           {speech && (
             <div
@@ -169,7 +169,7 @@ export default function NightSkyHero({ onStartZodiac, onOpenTarot }) {
 
           {/* Floating Tile 3: Bottom-Left (Numerology) */}
           <div
-            className="anim-orbit-b absolute bottom-2 left-3 sm:left-5 flex items-center gap-2 rounded-2xl bg-[#1D2766]/95 border border-[#3A4699] px-3 py-2 shadow-[0_10px_28px_rgba(3,6,30,0.45)]"
+            className="anim-orbit-b absolute bottom-8 left-2 sm:left-4 flex items-center gap-2 rounded-2xl bg-[#1D2766]/95 border border-[#3A4699] px-3 py-2 shadow-[0_10px_28px_rgba(3,6,30,0.45)]"
             style={{ animationDelay: '-4.8s', animationDuration: '8.8s' }}
           >
             <span className="h-7 w-7 rounded-xl bg-[#2A3585] flex items-center justify-center text-[#6EE7B7]">
@@ -180,7 +180,7 @@ export default function NightSkyHero({ onStartZodiac, onOpenTarot }) {
 
           {/* Floating Tile 4: Bottom-Right (Daily Star) */}
           <div
-            className="anim-orbit-a absolute bottom-1 right-3 sm:right-5 flex items-center gap-2 rounded-2xl bg-[#1D2766]/95 border border-[#3A4699] px-3 py-2 shadow-[0_10px_28px_rgba(3,6,30,0.45)]"
+            className="anim-orbit-a absolute bottom-8 right-2 sm:right-4 flex items-center gap-2 rounded-2xl bg-[#1D2766]/95 border border-[#3A4699] px-3 py-2 shadow-[0_10px_28px_rgba(3,6,30,0.45)]"
             style={{ animationDelay: '-2.2s', animationDuration: '7.8s' }}
           >
             <span className="h-7 w-7 rounded-xl bg-[#2A3585] flex items-center justify-center text-[#FF8A80]">

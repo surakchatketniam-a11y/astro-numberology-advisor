@@ -1,34 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <!-- Absolute Black Canvas -->
-  <rect width="512" height="512" fill="#000000"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="skyBg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#2A3585"/>
+      <stop offset="65%" stop-color="#141B4D"/>
+      <stop offset="100%" stop-color="#0B1030"/>
+    </radialGradient>
+  </defs>
+  <!-- Night Sky Rounded Background -->
+  <rect width="200" height="200" rx="44" fill="url(#skyBg)"/>
+  <circle cx="100" cy="104" r="76" fill="#2A3585" fill-opacity="0.45"/>
 
-  <!-- Outer Sharp Hexagon -->
-  <polygon
-    points="256,36 446,146 446,366 256,476 66,366 66,146"
-    fill="#181818"
-    stroke="#FFC000"
-    stroke-width="10"
-  />
+  <!-- Sparkle stars -->
+  <g stroke="#FFC000" stroke-width="4" stroke-linecap="round">
+    <path d="M30 44 L30 56 M24 50 L36 50"/>
+    <path d="M170 40 L170 54 M163 47 L177 47"/>
+    <circle cx="170" cy="148" r="4" fill="#FFC000" stroke="none"/>
+    <circle cx="28" cy="142" r="3.5" fill="#FF8A80" stroke="none"/>
+  </g>
 
-  <!-- Inner Architectural Hexagon -->
-  <polygon
-    points="256,88 400,172 400,340 256,424 112,340 112,172"
-    fill="none"
-    stroke="#494949"
-    stroke-width="4"
-  />
+  <!-- Tail -->
+  <path d="M142 146 C168 144, 174 116, 158 104 C150 98, 144 106, 150 114 C158 122, 150 134, 138 136" fill="#3B489E" stroke="#0B1030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Angular 4-Point Geometric Compass Star in Lamborghini Gold -->
-  <polygon
-    points="256,118 282,230 394,256 282,282 256,394 230,282 118,256 230,230"
-    fill="#FFC000"
-  />
-  <polygon
-    points="256,192 272,240 320,256 272,272 256,320 240,272 192,256 240,240"
-    fill="#000000"
-  />
-  <polygon
-    points="256,232 276,256 256,280 236,256"
-    fill="#FFFFFF"
-  />
+  <!-- Body -->
+  <ellipse cx="100" cy="148" rx="44" ry="34" fill="#3B489E" stroke="#0B1030" stroke-width="5"/>
+  <ellipse cx="100" cy="154" rx="24" ry="20" fill="#5A69C8"/>
+
+  <!-- Collar + Star -->
+  <path d="M66 130 Q100 144 134 130" fill="none" stroke="#FF8A80" stroke-width="6" stroke-linecap="round"/>
+  <polygon points="100,130 103.5,137.5 111.5,138.5 105.5,144 107,152 100,148 93,152 94.5,144 88.5,138.5 96.5,137.5" fill="#FFC000" stroke="#0B1030" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Ears -->
+  <path d="M54 84 L46 40 L84 62 Z" fill="#3B489E" stroke="#0B1030" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M58 76 L53 50 L75 64 Z" fill="#FF8A80"/>
+  <path d="M146 84 L154 40 L116 62 Z" fill="#3B489E" stroke="#0B1030" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M142 76 L147 50 L125 64 Z" fill="#FF8A80"/>
+
+  <!-- Head -->
+  <ellipse cx="100" cy="94" rx="52" ry="44" fill="#4A58B5" stroke="#0B1030" stroke-width="5"/>
+
+  <!-- Crescent Moon on forehead -->
+  <path d="M104 60 A10 10 0 1 0 104 78 A7.5 7.5 0 1 1 104 60 Z" fill="#FFC000"/>
+
+  <!-- Cheeks -->
+  <ellipse cx="67" cy="105" rx="9.5" ry="5.5" fill="#FF8A80" fill-opacity="0.72"/>
+  <ellipse cx="133" cy="105" rx="9.5" ry="5.5" fill="#FF8A80" fill-opacity="0.72"/>
+
+  <!-- Eyes -->
+  <circle cx="80" cy="94" r="8" fill="#0B1030"/>
+  <circle cx="77.5" cy="91" r="3" fill="#FFFFFF"/>
+  <circle cx="82.5" cy="96.5" r="1.5" fill="#FFC000"/>
+
+  <circle cx="120" cy="94" r="8" fill="#0B1030"/>
+  <circle cx="117.5" cy="91" r="3" fill="#FFFFFF"/>
+  <circle cx="122.5" cy="96.5" r="1.5" fill="#FFC000"/>
+
+  <!-- Nose & Mouth -->
+  <polygon points="96,102 104,102 100,106" fill="#FF8A80"/>
+  <path d="M92 108 Q96 113 100 108 Q104 113 108 108" fill="none" stroke="#F4F6FF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Paws & Crystal Orb -->
+  <ellipse cx="72" cy="168" rx="13" ry="9" fill="#4A58B5" stroke="#0B1030" stroke-width="4"/>
+  <ellipse cx="128" cy="168" rx="13" ry="9" fill="#4A58B5" stroke="#0B1030" stroke-width="4"/>
+  <circle cx="100" cy="166" r="16" fill="#A78BFA" stroke="#0B1030" stroke-width="3.5"/>
+  <circle cx="95" cy="161" r="4" fill="#FFFFFF" fill-opacity="0.75"/>
 </svg>

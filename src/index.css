@@ -4,149 +4,162 @@
 @layer base {
   html {
     font-family: var(--font-body);
-    background-color: #000000;
-    color: #FFFFFF;
+    background-color: var(--sky-0);
+    color: var(--ink);
     scroll-behavior: smooth;
   }
 
   body {
     min-height: 100dvh;
-    background-color: #000000;
-    color: #FFFFFF;
+    background:
+      radial-gradient(900px 500px at 15% -10%, #2A3585 0%, transparent 60%),
+      radial-gradient(700px 400px at 90% 10%, #3B2A7A 0%, transparent 55%),
+      var(--sky-0);
+    background-attachment: fixed;
+    color: var(--ink);
     font-size: 16px;
-    line-height: var(--text-body-ui-lh);
+    line-height: 1.7;
     overflow-wrap: break-word;
   }
 }
 
 .font-display-latin {
-  font-family: Inter, system-ui, sans-serif;
-  text-transform: uppercase;
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 500;
 }
 
-/* Surface elevation via color layering — no shadows, no gradients, sharp 0px corners */
+/* Night Sky Friendly Surfaces */
 .lambo-panel {
-  background-color: #181818;
-  border: 1px solid #333333;
-  border-radius: 0px;
+  background: linear-gradient(180deg, rgba(29, 39, 102, 0.88) 0%, rgba(20, 27, 77, 0.94) 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-card);
 }
 
 .lambo-card {
-  background-color: #202020;
-  border: 1px solid #333333;
-  border-radius: 0px;
+  background-color: var(--sky-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
 .lambo-inset {
-  background-color: #121212;
-  border: 1px solid #262626;
-  border-radius: 0px;
+  background-color: rgba(11, 16, 48, 0.65);
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
 }
 
-/* Primary Lamborghini Gold CTA — sharp 0px, color-only hover */
+/* Primary Spark Yellow Pill CTA */
 .lambo-btn-gold {
-  background-color: #FFC000;
-  color: #000000;
-  border: 1px solid #FFC000;
-  border-radius: 0px;
+  background-color: var(--spark);
+  color: var(--spark-ink);
+  border: 1px solid var(--spark);
+  border-radius: var(--radius-pill);
   font-weight: 600;
   min-height: 48px;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  box-shadow: 0 8px 22px rgba(255, 192, 0, 0.25);
+  transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .lambo-btn-gold:hover:not(:disabled) {
-  background-color: #917300;
-  border-color: #917300;
-  color: #FFFFFF;
+  background-color: var(--spark-hover);
+  border-color: var(--spark-hover);
+  color: var(--spark-ink);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(255, 192, 0, 0.34);
 }
 
 .lambo-btn-gold:focus-visible {
-  outline: 2px solid #FFC000;
+  outline: 2px solid var(--spark);
   outline-offset: 2px;
 }
 
 .lambo-btn-gold:disabled {
-  background-color: #664d00;
-  border-color: #664d00;
-  color: #000000;
-  opacity: 0.6;
+  background-color: #7c6419;
+  border-color: #7c6419;
+  color: #1f1700;
+  opacity: 0.65;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
-/* Secondary Transparent Ghost CTA — 1px solid white 50%, hover Teal Action */
+/* Secondary Transparent Pill CTA */
 .lambo-btn-ghost {
-  background-color: transparent;
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 0px;
+  background-color: rgba(20, 27, 77, 0.6);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
   min-height: 48px;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 
 .lambo-btn-ghost:hover:not(:disabled) {
-  background-color: #1EAEDB;
-  border-color: #1EAEDB;
-  color: #FFFFFF;
+  background-color: var(--sky-3);
+  border-color: var(--spark);
+  color: var(--ink);
+  transform: translateY(-1px);
 }
 
 .lambo-btn-ghost:focus-visible {
-  outline: 2px solid #FFC000;
+  outline: 2px solid var(--spark);
   outline-offset: 2px;
 }
 
 .lambo-btn-ghost:disabled {
-  opacity: 0.4;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
-/* White Filled Button */
+/* Light Pill Button */
 .lambo-btn-white {
-  background-color: #FFFFFF;
-  color: #000000;
-  border: 1px solid #FFFFFF;
-  border-radius: 0px;
+  background-color: var(--ink);
+  color: var(--sky-0);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-pill);
   font-weight: 600;
   min-height: 48px;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.16s ease, background-color 0.16s ease;
 }
 
 .lambo-btn-white:hover:not(:disabled) {
-  background-color: #E6E6E6;
-  border-color: #E6E6E6;
+  background-color: #dce2ff;
+  border-color: #dce2ff;
+  transform: translateY(-1px);
 }
 
-/* Sharp Input / Select */
+/* Friendly Rounded Input / Select */
 .lambo-input {
   width: 100%;
-  background-color: #000000;
-  color: #FFFFFF;
-  border: 1px solid #494949;
-  border-radius: 0px;
-  min-height: 46px;
-  padding: 10px 14px;
+  background-color: var(--sky-3);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  min-height: 48px;
+  padding: 11px 16px;
   font-size: 16px;
   line-height: 1.5;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
 }
 
 .lambo-input::placeholder {
-  color: #7D7D7D;
+  color: var(--muted);
+  opacity: 0.72;
 }
 
 .lambo-input:focus {
   outline: none;
-  border-color: #FFC000;
+  border-color: var(--spark);
+  box-shadow: 0 0 0 2px rgba(255, 192, 0, 0.28);
 }
 
-/* Micro metallic badge (2px radius max per DESIGN.md) */
+/* Friendly Pill Badge */
 .lambo-badge {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
+  padding: 4px 12px;
   font-size: 12px;
-  font-weight: 500;
-  border-radius: 2px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
   line-height: 1.4;
 }
 
@@ -154,20 +167,206 @@
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
-/* Flat achromatic scrollbars */
+/* Night Sky Animations (DESIGN.md) */
+@keyframes aa-bob {
+  from { translate: 0 -1.6%; }
+  to { translate: 0 1.8%; }
+}
+
+@keyframes aa-orbit-a {
+  from { translate: -2.2% 0.5%; }
+  to { translate: 2.2% -0.5%; }
+}
+
+@keyframes aa-orbit-b {
+  from { translate: 2.2% -0.5%; }
+  to { translate: -2.2% 0.5%; }
+}
+
+@keyframes aa-pop {
+  from { opacity: 0; scale: 0.86; rotate: -4deg; }
+  to { opacity: 1; scale: 1; rotate: 0deg; }
+}
+
+@keyframes aa-rise {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes aa-pulse {
+  50% { opacity: 0.35; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; scale: 0.8; }
+  50% { opacity: 1; scale: 1.15; }
+}
+
+@keyframes tarot-fan-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    rotate: -6deg;
+    scale: 0.92;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+  }
+}
+
+/* Starry Cat Living Mascot Animations */
+@keyframes cat-tail-wag {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(9deg); }
+}
+
+@keyframes cat-ear-left {
+  0%, 82%, 100% { transform: rotate(0deg); }
+  86% { transform: rotate(-10deg); }
+  90% { transform: rotate(3deg); }
+  94% { transform: rotate(-6deg); }
+}
+
+@keyframes cat-ear-right {
+  0%, 62%, 100% { transform: rotate(0deg); }
+  66% { transform: rotate(10deg); }
+  70% { transform: rotate(-3deg); }
+  74% { transform: rotate(5deg); }
+}
+
+@keyframes cat-blink {
+  0%, 44%, 48%, 94%, 100% { transform: scaleY(1); }
+  46%, 96% { transform: scaleY(0.08); }
+}
+
+@keyframes cat-orb-glow {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.07); }
+}
+
+@keyframes cat-hop {
+  0% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-14px) scale(1.06, 0.95); }
+  55% { transform: translateY(0) scale(0.96, 1.05); }
+  78% { transform: translateY(-5px) scale(1.02); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes cat-spark-burst {
+  0% { opacity: 0; transform: translateY(6px) scale(0.5); }
+  25% { opacity: 1; transform: translateY(-8px) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-28px) scale(0.7); }
+}
+
+.cat-tail {
+  transform-box: fill-box;
+  transform-origin: 18% 82%;
+  animation: cat-tail-wag 3.2s ease-in-out infinite;
+}
+
+.cat-ear-l {
+  transform-box: fill-box;
+  transform-origin: 65% 85%;
+  animation: cat-ear-left 6.4s ease-in-out infinite;
+}
+
+.cat-ear-r {
+  transform-box: fill-box;
+  transform-origin: 35% 85%;
+  animation: cat-ear-right 7.6s ease-in-out infinite;
+}
+
+.cat-eyes-blink {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: cat-blink 4.8s ease-in-out infinite;
+}
+
+.cat-orb {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: cat-orb-glow 2.8s ease-in-out infinite;
+}
+
+.cat-hop-active {
+  animation: cat-hop 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cat-spark-pop {
+  animation: cat-spark-burst 0.85s ease-out forwards;
+}
+
+.anim-bob {
+  animation: aa-bob 5.8s ease-in-out infinite alternate;
+}
+
+.anim-orbit-a {
+  animation: aa-orbit-a 7.5s ease-in-out infinite alternate;
+}
+
+.anim-orbit-b {
+  animation: aa-orbit-b 8.6s ease-in-out infinite alternate;
+}
+
+.anim-pop {
+  animation: aa-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-rise {
+  animation: aa-rise 0.35s ease-out both;
+}
+
+.anim-pulse-dot {
+  animation: aa-pulse 1.4s ease-in-out infinite;
+}
+
+.anim-twinkle {
+  animation: twinkle 3.4s ease-in-out infinite;
+}
+
+.anim-tarot-fan {
+  animation: tarot-fan-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-bob,
+  .anim-orbit-a,
+  .anim-orbit-b,
+  .anim-pop,
+  .anim-rise,
+  .anim-pulse-dot,
+  .anim-twinkle,
+  .anim-tarot-fan,
+  .cat-tail,
+  .cat-ear-l,
+  .cat-ear-r,
+  .cat-eyes-blink,
+  .cat-orb,
+  .cat-hop-active,
+  .cat-spark-pop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Soft Night Sky Scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: var(--sky-0);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #333333;
+  background: var(--line);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #FFC000;
+  background: var(--spark);
 }

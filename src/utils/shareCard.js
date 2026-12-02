@@ -14,7 +14,7 @@ function drawHexEmblem(ctx, cx, cy, r) {
     else ctx.lineTo(x, y);
   }
   ctx.closePath();
-  ctx.fillStyle = '#181818';
+  ctx.fillStyle = '#141B4D';
   ctx.fill();
   ctx.lineWidth = 3;
   ctx.strokeStyle = '#FFC000';
@@ -79,35 +79,50 @@ async function createBaseCanvas(subtitleEn, titleTh) {
   canvas.height = CARD_H;
   const ctx = canvas.getContext('2d');
 
-  // Absolute Black Canvas
-  ctx.fillStyle = '#000000';
+  // Night Sky Gradient Canvas
+  const bgGrad = ctx.createLinearGradient(0, 0, CARD_W, CARD_H);
+  bgGrad.addColorStop(0, '#0B1030');
+  bgGrad.addColorStop(0.55, '#141B4D');
+  bgGrad.addColorStop(1, '#0B1030');
+  ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, CARD_W, CARD_H);
 
-  // Top Lamborghini Gold Bar
+  // Subtle decorative stars on share card
+  ctx.fillStyle = 'rgba(255, 192, 0, 0.35)';
+  [
+    [180, 190, 3], [880, 120, 4], [960, 260, 3], [120, 920, 3],
+    [980, 860, 4], [540, 140, 2.5], [820, 1210, 3],
+  ].forEach(([sx, sy, sr]) => {
+    ctx.beginPath();
+    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Top Spark Gold Bar
   ctx.fillStyle = '#FFC000';
   ctx.fillRect(0, 0, CARD_W, 12);
 
   // Header Brand
   drawHexEmblem(ctx, 100, 96, 36);
 
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = '500 28px Inter, sans-serif';
-  ctx.fillText('ASTRO & NUMEROLOGY ADVISOR', 158, 90);
+  ctx.fillStyle = '#F4F6FF';
+  ctx.font = '600 28px Anuphan, Inter, sans-serif';
+  ctx.fillText('Astro & Numerology Advisor', 158, 90);
 
-  ctx.fillStyle = '#7D7D7D';
+  ctx.fillStyle = '#B4BCE8';
   ctx.font = '400 22px Anuphan, "Noto Sans Thai", sans-serif';
-  ctx.fillText('ที่ปรึกษาโหราศาสตร์ไทย–สากล และเลขศาสตร์เชิงจิตวิทยา', 158, 122);
+  ctx.fillText('โหราศาสตร์ไทย–สากล ไพ่ทาโรต์ และเลขศาสตร์เข้าใจง่าย', 158, 122);
 
   // Divider
-  ctx.fillStyle = '#262626';
+  ctx.fillStyle = '#3A4699';
   ctx.fillRect(64, 158, CARD_W - 128, 2);
 
   // Section Kicker & Title
   ctx.fillStyle = '#FFC000';
-  ctx.font = '500 20px Inter, sans-serif';
+  ctx.font = '600 20px Anuphan, Inter, sans-serif';
   ctx.fillText(subtitleEn, 64, 212);
 
-  ctx.fillStyle = '#FFFFFF';
+  ctx.fillStyle = '#F4F6FF';
   ctx.font = '600 44px Anuphan, "Noto Sans Thai", sans-serif';
   ctx.fillText(titleTh, 64, 268);
 
@@ -115,17 +130,17 @@ async function createBaseCanvas(subtitleEn, titleTh) {
 }
 
 function drawFooter(ctx) {
-  ctx.fillStyle = '#262626';
+  ctx.fillStyle = '#3A4699';
   ctx.fillRect(64, CARD_H - 108, CARD_W - 128, 2);
 
-  ctx.fillStyle = '#7D7D7D';
+  ctx.fillStyle = '#B4BCE8';
   ctx.font = '400 20px Anuphan, "Noto Sans Thai", sans-serif';
-  ctx.fillText('ออกแบบเพื่อการรับรู้ตนเองและการวางแผนชีวิตอย่างมีเหตุผล', 64, CARD_H - 60);
+  ctx.fillText('เพื่อความบันเทิง การรับรู้ตนเอง และแนวทางเชิงจิตวิทยา', 64, CARD_H - 60);
 
   ctx.fillStyle = '#FFC000';
-  ctx.font = '500 18px Inter, sans-serif';
+  ctx.font = '600 18px Anuphan, Inter, sans-serif';
   ctx.textAlign = 'right';
-  ctx.fillText('ASTRO ADVISOR PWA', CARD_W - 64, CARD_H - 60);
+  ctx.fillText('NIGHT SKY ADVISOR', CARD_W - 64, CARD_H - 60);
   ctx.textAlign = 'left';
 }
 
@@ -136,9 +151,9 @@ export async function renderZodiacCardPng(result) {
   );
 
   // Meta strip
-  ctx.fillStyle = '#181818';
+  ctx.fillStyle = '#141B4D';
   ctx.fillRect(64, 298, CARD_W - 128, 72);
-  ctx.strokeStyle = '#333333';
+  ctx.strokeStyle = '#3A4699';
   ctx.lineWidth = 2;
   ctx.strokeRect(64, 298, CARD_W - 128, 72);
 
@@ -146,7 +161,7 @@ export async function renderZodiacCardPng(result) {
   ctx.font = '600 24px Anuphan, "Noto Sans Thai", sans-serif';
   ctx.fillText(`${result.dayOfWeek.name}`, 92, 343);
 
-  ctx.fillStyle = '#a6a6a6';
+  ctx.fillStyle = '#B4BCE8';
   ctx.font = '400 22px Anuphan, "Noto Sans Thai", sans-serif';
   ctx.textAlign = 'right';
   ctx.fillText(`เลขรหัสชีวิต (Life Path): ${result.lifePathNumber}`, CARD_W - 92, 343);
@@ -158,7 +173,7 @@ export async function renderZodiacCardPng(result) {
   const panelH = 440;
 
   // Thai Sidereal Panel
-  ctx.fillStyle = '#202020';
+  ctx.fillStyle = '#1D2766';
   ctx.fillRect(64, panelY, panelW, panelH);
   ctx.fillStyle = '#FFC000';
   ctx.fillRect(64, panelY, panelW, 6);
@@ -171,25 +186,25 @@ export async function renderZodiacCardPng(result) {
   ctx.font = '600 40px Anuphan, "Noto Sans Thai", sans-serif';
   ctx.fillText(result.thaiSign.thName, 92, panelY + 102);
 
-  ctx.fillStyle = '#a6a6a6';
+  ctx.fillStyle = '#B4BCE8';
   ctx.font = '400 22px Anuphan, "Noto Sans Thai", sans-serif';
   ctx.fillText(`${result.thaiSign.element}  |  ${result.thaiSign.thaiRuler}`, 92, panelY + 144);
 
-  ctx.fillStyle = '#333333';
+  ctx.fillStyle = '#3A4699';
   ctx.fillRect(92, panelY + 168, panelW - 56, 2);
 
-  ctx.fillStyle = '#F5F5F5';
+  ctx.fillStyle = '#F4F6FF';
   ctx.font = '400 22px Anuphan, "Noto Sans Thai", sans-serif';
   drawWrappedText(ctx, result.thaiSign.psychology, 92, panelY + 214, panelW - 56, 36, 6);
 
   // Western Tropical Panel
   const rightX = 64 + panelW + 28;
-  ctx.fillStyle = '#202020';
+  ctx.fillStyle = '#1D2766';
   ctx.fillRect(rightX, panelY, panelW, panelH);
-  ctx.fillStyle = '#29ABE2';
+  ctx.fillStyle = '#A78BFA';
   ctx.fillRect(rightX, panelY, panelW, 6);
 
-  ctx.fillStyle = '#29ABE2';
+  ctx.fillStyle = '#A78BFA';
   ctx.font = '500 18px Inter, sans-serif';
   ctx.fillText('WESTERN TROPICAL', rightX + 28, panelY + 46);
 
@@ -197,33 +212,33 @@ export async function renderZodiacCardPng(result) {
   ctx.font = '600 36px Anuphan, "Noto Sans Thai", sans-serif';
   ctx.fillText(`${result.westernSign.thName} (${result.westernSign.enName})`, rightX + 28, panelY + 102);
 
-  ctx.fillStyle = '#a6a6a6';
+  ctx.fillStyle = '#B4BCE8';
   ctx.font = '400 22px Anuphan, "Noto Sans Thai", sans-serif';
   ctx.fillText(`${result.westernSign.element}  |  ${result.westernSign.westernRuler}`, rightX + 28, panelY + 144);
 
-  ctx.fillStyle = '#333333';
+  ctx.fillStyle = '#3A4699';
   ctx.fillRect(rightX + 28, panelY + 168, panelW - 56, 2);
 
-  ctx.fillStyle = '#F5F5F5';
+  ctx.fillStyle = '#F4F6FF';
   ctx.font = '400 22px Anuphan, "Noto Sans Thai", sans-serif';
   drawWrappedText(ctx, result.westernSign.psychology, rightX + 28, panelY + 214, panelW - 56, 36, 6);
 
   // Psychological Insight Panel
   const noteY = 876;
-  ctx.fillStyle = '#181818';
+  ctx.fillStyle = '#141B4D';
   ctx.fillRect(64, noteY, CARD_W - 128, 326);
-  ctx.strokeStyle = '#333333';
+  ctx.strokeStyle = '#3A4699';
   ctx.strokeRect(64, noteY, CARD_W - 128, 326);
 
   ctx.fillStyle = '#FFC000';
   ctx.font = '600 24px Anuphan, "Noto Sans Thai", sans-serif';
   ctx.fillText('มุมมองเชิงจิตวิทยาและแนวทางพัฒนาตนเอง', 96, noteY + 52);
 
-  ctx.fillStyle = '#F5F5F5';
+  ctx.fillStyle = '#F4F6FF';
   ctx.font = '400 23px Anuphan, "Noto Sans Thai", sans-serif';
   const nextY = drawWrappedText(ctx, result.comparisonNote, 96, noteY + 100, CARD_W - 192, 38, 3);
 
-  ctx.fillStyle = '#a6a6a6';
+  ctx.fillStyle = '#B4BCE8';
   ctx.font = '400 22px Anuphan, "Noto Sans Thai", sans-serif';
   drawWrappedText(ctx, `คำแนะนำ: ${result.thaiSign.growthTip}`, 96, nextY + 14, CARD_W - 192, 36, 3);
 
@@ -237,12 +252,12 @@ export async function renderNumerologyCardPng(result, balance) {
   const { canvas, ctx } = await createBaseCanvas('NUMEROLOGY ANALYSIS REPORT', title);
 
   // Top KPI Row
-  ctx.fillStyle = '#202020';
+  ctx.fillStyle = '#1D2766';
   ctx.fillRect(64, 304, 462, 160);
   ctx.fillStyle = '#FFC000';
   ctx.fillRect(64, 304, 462, 6);
 
-  ctx.fillStyle = '#a6a6a6';
+  ctx.fillStyle = '#B4BCE8';
   ctx.font = '400 22px Anuphan, "Noto Sans Thai", sans-serif';
   ctx.fillText(result.type === 'phone' ? 'ผลรวมทั้งหมด (10 หลัก)' : 'ผลรวมอักษรและตัวเลข', 92, 356);
 
@@ -251,23 +266,23 @@ export async function renderNumerologyCardPng(result, balance) {
   ctx.fillText(String(result.totalSumAll), 92, 434);
 
   const rightX = 554;
-  ctx.fillStyle = '#202020';
+  ctx.fillStyle = '#1D2766';
   ctx.fillRect(rightX, 304, 462, 160);
-  ctx.fillStyle = '#29ABE2';
+  ctx.fillStyle = '#A78BFA';
   ctx.fillRect(rightX, 304, 462, 6);
 
-  ctx.fillStyle = '#a6a6a6';
+  ctx.fillStyle = '#B4BCE8';
   ctx.font = '400 22px Anuphan, "Noto Sans Thai", sans-serif';
   ctx.fillText('คะแนนสมดุลเฉลี่ย 5 ด้าน', rightX + 28, 356);
 
-  ctx.fillStyle = '#29ABE2';
+  ctx.fillStyle = '#A78BFA';
   ctx.font = '600 62px Inter, sans-serif';
   ctx.fillText(`${balance.overall}/100`, rightX + 28, 434);
 
   // Pairs Strip
-  ctx.fillStyle = '#181818';
+  ctx.fillStyle = '#141B4D';
   ctx.fillRect(64, 496, CARD_W - 128, 128);
-  ctx.strokeStyle = '#333333';
+  ctx.strokeStyle = '#3A4699';
   ctx.strokeRect(64, 496, CARD_W - 128, 128);
 
   ctx.fillStyle = '#FFC000';
@@ -281,9 +296,9 @@ export async function renderNumerologyCardPng(result, balance) {
 
   // 5-Dimension Balance Bars
   const barPanelY = 656;
-  ctx.fillStyle = '#181818';
+  ctx.fillStyle = '#141B4D';
   ctx.fillRect(64, barPanelY, CARD_W - 128, 420);
-  ctx.strokeStyle = '#333333';
+  ctx.strokeStyle = '#3A4699';
   ctx.strokeRect(64, barPanelY, CARD_W - 128, 420);
 
   ctx.fillStyle = '#FFC000';
@@ -304,7 +319,7 @@ export async function renderNumerologyCardPng(result, balance) {
     ctx.fillText(`${score}/100`, CARD_W - 96, rowY);
     ctx.textAlign = 'left';
 
-    ctx.fillStyle = '#000000';
+    ctx.fillStyle = '#0B1030';
     ctx.fillRect(96, rowY + 14, barMaxW, 14);
     ctx.fillStyle = '#FFC000';
     ctx.fillRect(96, rowY + 14, Math.round((barMaxW * score) / 100), 14);
@@ -313,7 +328,7 @@ export async function renderNumerologyCardPng(result, balance) {
   }
 
   // Summary Description
-  ctx.fillStyle = '#F5F5F5';
+  ctx.fillStyle = '#F4F6FF';
   ctx.font = '400 23px Anuphan, "Noto Sans Thai", sans-serif';
   drawWrappedText(ctx, result.sumSummary.description, 64, 1126, CARD_W - 128, 36, 3);
 
@@ -326,7 +341,7 @@ export async function renderCompareCardPng(resultA, resultB, balA, balB) {
   const { canvas, ctx } = await createBaseCanvas('NUMEROLOGY COMPARISON', typeLabel);
 
   // Two headers A vs B
-  ctx.fillStyle = '#202020';
+  ctx.fillStyle = '#1D2766';
   ctx.fillRect(64, 304, 462, 180);
   ctx.fillStyle = '#FFC000';
   ctx.fillRect(64, 304, 462, 6);
@@ -336,30 +351,30 @@ export async function renderCompareCardPng(resultA, resultB, balA, balB) {
   ctx.fillStyle = '#FFFFFF';
   ctx.font = '600 34px Inter, Anuphan, sans-serif';
   ctx.fillText(resultA.formatted, 92, 400);
-  ctx.fillStyle = '#a6a6a6';
+  ctx.fillStyle = '#B4BCE8';
   ctx.font = '400 22px Anuphan, "Noto Sans Thai", sans-serif';
   ctx.fillText(`ผลรวม ${resultA.totalSumAll}  |  สมดุล ${balA.overall}/100`, 92, 450);
 
   const rightX = 554;
-  ctx.fillStyle = '#202020';
+  ctx.fillStyle = '#1D2766';
   ctx.fillRect(rightX, 304, 462, 180);
-  ctx.fillStyle = '#29ABE2';
+  ctx.fillStyle = '#A78BFA';
   ctx.fillRect(rightX, 304, 462, 6);
-  ctx.fillStyle = '#29ABE2';
+  ctx.fillStyle = '#A78BFA';
   ctx.font = '500 18px Inter, sans-serif';
   ctx.fillText('OPTION B', rightX + 28, 348);
   ctx.fillStyle = '#FFFFFF';
   ctx.font = '600 34px Inter, Anuphan, sans-serif';
   ctx.fillText(resultB.formatted, rightX + 28, 400);
-  ctx.fillStyle = '#a6a6a6';
+  ctx.fillStyle = '#B4BCE8';
   ctx.font = '400 22px Anuphan, "Noto Sans Thai", sans-serif';
   ctx.fillText(`ผลรวม ${resultB.totalSumAll}  |  สมดุล ${balB.overall}/100`, rightX + 28, 450);
 
   // 5-Dimension Dual Bars
   const barPanelY = 520;
-  ctx.fillStyle = '#181818';
+  ctx.fillStyle = '#141B4D';
   ctx.fillRect(64, barPanelY, CARD_W - 128, 570);
-  ctx.strokeStyle = '#333333';
+  ctx.strokeStyle = '#3A4699';
   ctx.strokeRect(64, barPanelY, CARD_W - 128, 570);
 
   ctx.fillStyle = '#FFFFFF';
@@ -371,7 +386,7 @@ export async function renderCompareCardPng(resultA, resultB, balA, balB) {
   for (const dim of BALANCE_DIMENSIONS) {
     const sA = balA.scores[dim.key];
     const sB = balB.scores[dim.key];
-    ctx.fillStyle = '#F5F5F5';
+    ctx.fillStyle = '#F4F6FF';
     ctx.font = '400 24px Anuphan, "Noto Sans Thai", sans-serif';
     ctx.fillText(dim.label, 96, rowY);
 
@@ -381,26 +396,143 @@ export async function renderCompareCardPng(resultA, resultB, balA, balB) {
     ctx.fillText(`A: ${sA}   /   B: ${sB}`, CARD_W - 96, rowY);
     ctx.textAlign = 'left';
 
-    ctx.fillStyle = '#000000';
+    ctx.fillStyle = '#0B1030';
     ctx.fillRect(96, rowY + 14, barMaxW, 12);
     ctx.fillStyle = '#FFC000';
     ctx.fillRect(96, rowY + 14, Math.round((barMaxW * sA) / 100), 12);
 
-    ctx.fillStyle = '#000000';
+    ctx.fillStyle = '#0B1030';
     ctx.fillRect(96, rowY + 32, barMaxW, 12);
-    ctx.fillStyle = '#29ABE2';
+    ctx.fillStyle = '#A78BFA';
     ctx.fillRect(96, rowY + 32, Math.round((barMaxW * sB) / 100), 12);
 
     rowY += 88;
   }
 
-  ctx.fillStyle = '#a6a6a6';
+  ctx.fillStyle = '#B4BCE8';
   ctx.font = '400 22px Anuphan, "Noto Sans Thai", sans-serif';
   ctx.fillText(
     `จุดเด่น A: ${balA.topDimension.label}   |   จุดเด่น B: ${balB.topDimension.label}`,
     64,
     1156
   );
+
+  drawFooter(ctx);
+  return canvas.toDataURL('image/png');
+}
+
+export async function renderTarotCardPng(reading) {
+  const title = reading.question
+    ? reading.question.slice(0, 42)
+    : `${reading.topic.label}`;
+  const { canvas, ctx } = await createBaseCanvas(
+    `TAROT ARCHETYPE • ${reading.spread.enLabel}`,
+    title
+  );
+
+  // Meta strip
+  ctx.fillStyle = '#141B4D';
+  ctx.fillRect(64, 298, CARD_W - 128, 68);
+  ctx.strokeStyle = '#3A4699';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(64, 298, CARD_W - 128, 68);
+
+  ctx.fillStyle = '#FFC000';
+  ctx.font = '600 22px Anuphan, "Noto Sans Thai", sans-serif';
+  ctx.fillText(reading.spread.label, 92, 340);
+
+  if (reading.signThName) {
+    ctx.fillStyle = '#B4BCE8';
+    ctx.font = '400 22px Anuphan, "Noto Sans Thai", sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(`ราศีผู้ถาม: ${reading.signThName}`, CARD_W - 92, 340);
+    ctx.textAlign = 'left';
+  }
+
+  // Drawn Cards Section
+  const cards = reading.drawnCards;
+  const panelY = 394;
+  const panelH = 510;
+
+  if (cards.length === 1) {
+    const item = cards[0];
+    const w = CARD_W - 128;
+    ctx.fillStyle = '#1D2766';
+    ctx.fillRect(64, panelY, w, panelH);
+    ctx.fillStyle = item.isReversed ? '#A78BFA' : '#FFC000';
+    ctx.fillRect(64, panelY, w, 6);
+
+    ctx.fillStyle = item.isReversed ? '#A78BFA' : '#FFCE3E';
+    ctx.font = '500 20px Inter, sans-serif';
+    ctx.fillText(`${item.position.code}  •  ${item.orientationLabel}`, 96, panelY + 52);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '600 44px Inter, Anuphan, "Noto Sans Thai", sans-serif';
+    ctx.fillText(`${item.card.roman}. ${item.card.enName}`, 96, panelY + 114);
+
+    ctx.fillStyle = '#FFC000';
+    ctx.font = '500 30px Anuphan, "Noto Sans Thai", sans-serif';
+    ctx.fillText(`${item.card.thName}  (${item.card.astroLink})`, 96, panelY + 162);
+
+    ctx.fillStyle = '#3A4699';
+    ctx.fillRect(96, panelY + 190, w - 64, 2);
+
+    ctx.fillStyle = '#F4F6FF';
+    ctx.font = '400 25px Anuphan, "Noto Sans Thai", sans-serif';
+    const nextY = drawWrappedText(ctx, item.topicMeaning, 96, panelY + 240, w - 64, 40, 4);
+
+    ctx.fillStyle = '#B4BCE8';
+    ctx.font = '400 23px Anuphan, "Noto Sans Thai", sans-serif';
+    drawWrappedText(ctx, `คำแนะนำ: ${item.advice}`, 96, nextY + 20, w - 64, 38, 3);
+  } else {
+    const gap = 20;
+    const colW = Math.floor((CARD_W - 128 - gap * 2) / 3);
+    cards.forEach((item, idx) => {
+      const x = 64 + idx * (colW + gap);
+      ctx.fillStyle = '#1D2766';
+      ctx.fillRect(x, panelY, colW, panelH);
+      ctx.fillStyle = item.isReversed ? '#A78BFA' : '#FFC000';
+      ctx.fillRect(x, panelY, colW, 6);
+
+      ctx.fillStyle = '#B4BCE8';
+      ctx.font = '500 16px Anuphan, "Noto Sans Thai", sans-serif';
+      ctx.fillText(item.position.title, x + 22, panelY + 42);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '600 26px Inter, sans-serif';
+      ctx.fillText(`${item.card.roman}. ${item.card.enName}`, x + 22, panelY + 84);
+
+      ctx.fillStyle = item.isReversed ? '#A78BFA' : '#FFCE3E';
+      ctx.font = '500 20px Anuphan, "Noto Sans Thai", sans-serif';
+      ctx.fillText(`${item.card.thName} (${item.orientationShort})`, x + 22, panelY + 120);
+
+      ctx.fillStyle = '#3A4699';
+      ctx.fillRect(x + 22, panelY + 142, colW - 44, 2);
+
+      ctx.fillStyle = '#F4F6FF';
+      ctx.font = '400 20px Anuphan, "Noto Sans Thai", sans-serif';
+      const ny = drawWrappedText(ctx, item.topicMeaning, x + 22, panelY + 182, colW - 44, 32, 6);
+
+      ctx.fillStyle = '#B4BCE8';
+      ctx.font = '400 18px Anuphan, "Noto Sans Thai", sans-serif';
+      drawWrappedText(ctx, `แนวทาง: ${item.advice}`, x + 22, Math.max(ny + 12, panelY + 382), colW - 44, 28, 4);
+    });
+  }
+
+  // Synthesis Panel
+  const noteY = 934;
+  ctx.fillStyle = '#141B4D';
+  ctx.fillRect(64, noteY, CARD_W - 128, 268);
+  ctx.strokeStyle = '#3A4699';
+  ctx.strokeRect(64, noteY, CARD_W - 128, 268);
+
+  ctx.fillStyle = '#FFC000';
+  ctx.font = '600 24px Anuphan, "Noto Sans Thai", sans-serif';
+  ctx.fillText('บทสังเคราะห์หน้าไพ่เชิงจิตวิทยาและการวางแผน', 96, noteY + 50);
+
+  ctx.fillStyle = '#F4F6FF';
+  ctx.font = '400 22px Anuphan, "Noto Sans Thai", sans-serif';
+  drawWrappedText(ctx, reading.synthesis, 96, noteY + 96, CARD_W - 192, 36, 4);
 
   drawFooter(ctx);
   return canvas.toDataURL('image/png');

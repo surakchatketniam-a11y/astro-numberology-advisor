@@ -34,11 +34,11 @@ export default function LineShareBox({ text, title = 'ข้อความส�
     <div className="lambo-panel border-t-2 border-t-[#FFC000] p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3 mb-4">
         <div className="flex items-center gap-3">
-          <span className="inline-flex h-10 w-10 items-center justify-center bg-[#202020] border border-[#333333] text-[#FFC000] shrink-0">
+          <span className="inline-flex h-10 w-10 items-center justify-center bg-[var(--sky-2)] border border-[var(--line)] text-[#FFC000] shrink-0">
             <MessageCircle className="h-4 w-4" />
           </span>
           <div>
-            <p className="font-display-latin text-[11px] text-[#7D7D7D] tracking-[0.2px]">
+            <p className="font-display-latin text-[11px] text-[var(--muted)] tracking-[0.2px]">
               LINE SHARE SUMMARY
             </p>
             <h3 className="text-base font-medium text-white">{title}</h3>
@@ -46,7 +46,7 @@ export default function LineShareBox({ text, title = 'ข้อความส�
         </div>
       </div>
 
-      <div className="bg-black border border-[#333333] p-4 sm:p-5 text-base text-[#F5F5F5] leading-[1.7] whitespace-pre-wrap break-words max-h-80 overflow-y-auto">
+      <div className="bg-[var(--sky-0)]/75 border border-[var(--line)] p-4 sm:p-5 text-base text-[var(--ink)] leading-[1.7] whitespace-pre-wrap break-words max-h-80 overflow-y-auto">
         {text}
       </div>
 
@@ -56,7 +56,7 @@ export default function LineShareBox({ text, title = 'ข้อความส�
           onClick={handleCopy}
           className={`flex items-center justify-center gap-2 px-5 py-3 text-sm sm:text-base font-medium cursor-pointer transition-colors min-h-[48px] border ${
             copied
-              ? 'bg-[#0c2414] border-[#4ade80] text-[#4ade80]'
+              ? 'bg-[var(--mint-soft)] border-[#4ade80] text-[var(--mint)]'
               : 'lambo-btn-ghost'
           }`}
         >

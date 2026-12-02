@@ -59,7 +59,7 @@ export default function ThaiZodiacWheel({ ascendant, sunSignId }) {
 
   return (
     <div className="lambo-panel border-t-2 border-t-[#FFC000] p-5 sm:p-6 space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#333333] pb-4">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--line)] pb-4">
         <div>
           <p className="font-display-latin text-[11px] text-[#FFC000] tracking-[0.225px]">
             THAI SIDEREAL ASCENDANT &amp; 12-HOUSE CHART
@@ -67,7 +67,7 @@ export default function ThaiZodiacWheel({ ascendant, sunSignId }) {
           <h3 className="text-lg sm:text-xl font-medium text-white mt-0.5">
             ลัคนา{ascendant.ascSign.thName} ({ascendant.degreeInSign}°{String(ascendant.minuteInSign).padStart(2, '0')}&apos;)
           </h3>
-          <p className="text-sm text-[#7D7D7D] mt-0.5">
+          <p className="text-sm text-[var(--muted)] mt-0.5">
             พิกัดอ้างอิง: {ascendant.location.name} • แตะแต่ละช่องราศีเพื่อดูความหมายเรือนชะตา
           </p>
         </div>
@@ -76,7 +76,7 @@ export default function ThaiZodiacWheel({ ascendant, sunSignId }) {
           <span className="inline-flex items-center gap-1.5 text-[#FFC000]">
             <span className="h-3 w-3 bg-[#FFC000] inline-block" /> ลัคนา (ล)
           </span>
-          <span className="inline-flex items-center gap-1.5 text-[#29ABE2]">
+          <span className="inline-flex items-center gap-1.5 text-[var(--violet)]">
             <span className="h-3 w-3 bg-[#29ABE2] inline-block" /> อาทิตย์ (๑)
           </span>
         </div>
@@ -84,7 +84,7 @@ export default function ThaiZodiacWheel({ ascendant, sunSignId }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         {/* SVG 12-House Thai Zodiac Wheel */}
-        <div className="lg:col-span-6 flex justify-center bg-black border border-[#262626] p-3">
+        <div className="lg:col-span-6 flex justify-center bg-[var(--sky-0)]/75 border border-[var(--line-soft)] p-3">
           <svg
             viewBox={`0 0 ${size} ${size}`}
             className="w-full max-w-[330px] h-auto"
@@ -205,20 +205,20 @@ export default function ThaiZodiacWheel({ ascendant, sunSignId }) {
 
         {/* Selected House Detail + Key Life Pillars */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="bg-[#202020] border border-[#333333] border-l-2 border-l-[#FFC000] p-4 sm:p-5 space-y-2.5">
+          <div className="bg-[var(--sky-2)] border border-[var(--line)] border-l-2 border-l-[#FFC000] p-4 sm:p-5 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="font-display-latin text-[11px] text-[#FFC000] tracking-[0.225px]">
                 HOUSE {String(activeHouse.num).padStart(2, '0')} / {activeHouse.en}
               </span>
-              <span className="lambo-badge bg-black border border-[#494949] text-[#F5F5F5]">
+              <span className="lambo-badge bg-[var(--sky-0)]/75 border border-[var(--line)] text-[var(--ink)]">
                 {activeHouse.sign.thName} ({activeHouse.sign.element})
               </span>
             </div>
             <h4 className="text-lg font-medium text-white">
               เรือน{activeHouse.name} — {activeHouse.sign.thName}
             </h4>
-            <p className="text-sm sm:text-base text-[#F5F5F5] leading-[1.7]">{activeHouse.desc}</p>
-            <p className="text-sm text-[#a6a6a6] pt-2 border-t border-[#333333]">
+            <p className="text-sm sm:text-base text-[var(--ink)] leading-[1.7]">{activeHouse.desc}</p>
+            <p className="text-sm text-[var(--muted)] pt-2 border-t border-[var(--line)]">
               ดาวเจ้าเรือน: <strong className="text-white">{activeHouse.sign.thaiRuler}</strong>
             </p>
           </div>
@@ -234,9 +234,9 @@ export default function ThaiZodiacWheel({ ascendant, sunSignId }) {
                 key={item.label}
                 type="button"
                 onClick={() => setSelectedSignIdx(item.house.signIndex)}
-                className="text-left bg-black border border-[#333333] hover:border-[#FFC000] p-3 transition-colors cursor-pointer"
+                className="text-left bg-[var(--sky-0)]/75 border border-[var(--line)] hover:border-[#FFC000] p-3 transition-colors cursor-pointer"
               >
-                <span className="text-[11px] text-[#7D7D7D] block">{item.label}</span>
+                <span className="text-[11px] text-[var(--muted)] block">{item.label}</span>
                 <span className="text-sm font-medium text-white mt-0.5 block">
                   {item.house.sign.thName}
                 </span>

@@ -31,9 +31,9 @@ import NumerologyBalanceChart from './NumerologyBalanceChart';
 import ShareCardButton from './ShareCardButton';
 
 const TONE_BADGE = {
-  high: { label: 'พลังโดดเด่น', cls: 'bg-[#2e2300] text-[#FFC000] border border-[#594300]' },
-  good: { label: 'พลังส่งเสริม', cls: 'bg-[#0b222e] text-[#29ABE2] border border-[#1b4f68]' },
-  balance: { label: 'จุดบริหารสมดุล', cls: 'bg-[#121212] text-[#a6a6a6] border border-[#494949]' },
+  high: { label: 'พลังโดดเด่น', cls: 'bg-[var(--spark-soft)] text-[#FFC000] border border-[var(--spark-border)]' },
+  good: { label: 'พลังส่งเสริม', cls: 'bg-[var(--violet-soft)] text-[var(--violet)] border border-[var(--violet)]/45' },
+  balance: { label: 'จุดบริหารสมดุล', cls: 'bg-[var(--sky-0)]/70 text-[var(--muted)] border border-[var(--line)]' },
 };
 
 export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory }) {
@@ -293,7 +293,7 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
     <div className="space-y-6">
       {/* Input Panel */}
       <form onSubmit={handleAnalyze} className="lambo-panel p-5 sm:p-8 space-y-6">
-        <div className="border-b border-[#333333] pb-4 flex flex-wrap items-start justify-between gap-3">
+        <div className="border-b border-[var(--line)] pb-4 flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="font-display-latin text-xs text-[#FFC000] tracking-[0.225px] mb-1">
               NUMEROLOGY &amp; TAKSA ENGINE
@@ -302,21 +302,21 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
               <Hash className="h-5 w-5 text-[#FFC000] shrink-0" />
               วิเคราะห์เลขศาสตร์ เบอร์โทร ทะเบียนรถ และชื่อ–นามสกุล
             </h2>
-            <p className="text-sm sm:text-base text-[#7D7D7D] mt-1">
+            <p className="text-sm sm:text-base text-[var(--muted)] mt-1">
               แยกคู่เลขเด่น กราฟสมดุล 5 ด้าน เปรียบเทียบ A vs B และถอดทักษาอักษรไทยได้ทันทีแบบออฟไลน์
             </p>
           </div>
 
           {/* Single vs Compare Toggle (Phone & Plate only) */}
           {mode !== 'name' && (
-            <div className="inline-flex border border-[#333333] bg-black shrink-0">
+            <div className="inline-flex border border-[var(--line)] bg-[var(--sky-0)]/75 shrink-0">
               <button
                 type="button"
                 onClick={() => handleViewModeChange('single')}
                 className={`px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                   viewMode === 'single'
                     ? 'bg-[#FFC000] text-black'
-                    : 'text-[#a6a6a6] hover:text-white'
+                    : 'text-[var(--muted)] hover:text-white'
                 }`}
               >
                 วิเคราะห์เดี่ยว
@@ -324,10 +324,10 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
               <button
                 type="button"
                 onClick={() => handleViewModeChange('compare')}
-                className={`px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer border-l border-[#333333] inline-flex items-center gap-1.5 ${
+                className={`px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer border-l border-[var(--line)] inline-flex items-center gap-1.5 ${
                   viewMode === 'compare'
                     ? 'bg-[#FFC000] text-black'
-                    : 'text-[#a6a6a6] hover:text-white'
+                    : 'text-[var(--muted)] hover:text-white'
                 }`}
               >
                 <Columns2 className="h-3.5 w-3.5" />
@@ -338,14 +338,14 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
         </div>
 
         {/* 3-Mode Selector: Phone | License Plate | Thai Name */}
-        <div className="grid grid-cols-3 border border-[#333333] bg-black">
+        <div className="grid grid-cols-3 border border-[var(--line)] bg-[var(--sky-0)]/75">
           <button
             type="button"
             onClick={() => handleModeChange('phone')}
             className={`flex items-center justify-center gap-2 py-3.5 text-xs sm:text-base font-medium transition-colors cursor-pointer ${
               mode === 'phone'
-                ? 'bg-[#202020] text-white border-b-2 border-b-[#FFC000]'
-                : 'text-[#7D7D7D] hover:text-white border-b-2 border-b-transparent'
+                ? 'bg-[var(--sky-2)] text-white border-b-2 border-b-[#FFC000]'
+                : 'text-[var(--muted)] hover:text-white border-b-2 border-b-transparent'
             }`}
           >
             <Phone className="h-4 w-4 shrink-0" />
@@ -354,10 +354,10 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
           <button
             type="button"
             onClick={() => handleModeChange('plate')}
-            className={`flex items-center justify-center gap-2 py-3.5 text-xs sm:text-base font-medium transition-colors cursor-pointer border-l border-[#333333] ${
+            className={`flex items-center justify-center gap-2 py-3.5 text-xs sm:text-base font-medium transition-colors cursor-pointer border-l border-[var(--line)] ${
               mode === 'plate'
-                ? 'bg-[#202020] text-white border-b-2 border-b-[#FFC000]'
-                : 'text-[#7D7D7D] hover:text-white border-b-2 border-b-transparent'
+                ? 'bg-[var(--sky-2)] text-white border-b-2 border-b-[#FFC000]'
+                : 'text-[var(--muted)] hover:text-white border-b-2 border-b-transparent'
             }`}
           >
             <Car className="h-4 w-4 shrink-0" />
@@ -366,10 +366,10 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
           <button
             type="button"
             onClick={() => handleModeChange('name')}
-            className={`flex items-center justify-center gap-2 py-3.5 text-xs sm:text-base font-medium transition-colors cursor-pointer border-l border-[#333333] ${
+            className={`flex items-center justify-center gap-2 py-3.5 text-xs sm:text-base font-medium transition-colors cursor-pointer border-l border-[var(--line)] ${
               mode === 'name'
-                ? 'bg-[#202020] text-white border-b-2 border-b-[#FFC000]'
-                : 'text-[#7D7D7D] hover:text-white border-b-2 border-b-transparent'
+                ? 'bg-[var(--sky-2)] text-white border-b-2 border-b-[#FFC000]'
+                : 'text-[var(--muted)] hover:text-white border-b-2 border-b-transparent'
             }`}
           >
             <UserCheck className="h-4 w-4 shrink-0" />
@@ -381,7 +381,7 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
         {mode === 'name' ? (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm text-[#a6a6a6] mb-2">ชื่อตัว (ภาษาไทย)</label>
+              <label className="block text-sm text-[var(--muted)] mb-2">ชื่อตัว (ภาษาไทย)</label>
               <input
                 type="text"
                 value={firstName}
@@ -391,7 +391,7 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
               />
             </div>
             <div>
-              <label className="block text-sm text-[#a6a6a6] mb-2">นามสกุล (ไม่บังคับ)</label>
+              <label className="block text-sm text-[var(--muted)] mb-2">นามสกุล (ไม่บังคับ)</label>
               <input
                 type="text"
                 value={lastName}
@@ -401,14 +401,14 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
               />
             </div>
             <div>
-              <label className="block text-sm text-[#a6a6a6] mb-2">วันเกิดอ้างอิงทักษา</label>
+              <label className="block text-sm text-[var(--muted)] mb-2">วันเกิดอ้างอิงทักษา</label>
               <select
                 value={birthDayId}
                 onChange={(e) => setBirthDayId(e.target.value)}
                 className="lambo-input"
               >
                 {BIRTH_DAYS_TAKSA.map((d) => (
-                  <option key={d.id} value={d.id} className="bg-black text-white">
+                  <option key={d.id} value={d.id} className="bg-[var(--sky-0)]/75 text-white">
                     {d.label}
                   </option>
                 ))}
@@ -417,7 +417,7 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
           </div>
         ) : viewMode === 'single' ? (
           <div>
-            <label className="block text-sm text-[#a6a6a6] mb-2">
+            <label className="block text-sm text-[var(--muted)] mb-2">
               {mode === 'phone'
                 ? 'กรอกเบอร์โทรศัพท์ (10 หลัก)'
                 : 'กรอกเลขทะเบียนรถ (รองรับอักษรไทยและตัวเลข)'}
@@ -445,7 +445,7 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
               />
             </div>
             <div>
-              <label className="block text-sm text-[#29ABE2] font-medium mb-2">
+              <label className="block text-sm text-[var(--violet)] font-medium mb-2">
                 ตัวเลือก B ({mode === 'phone' ? 'เบอร์โทรศัพท์' : 'เลขทะเบียนรถ'})
               </label>
               <input
@@ -453,14 +453,14 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
                 value={inputB}
                 onChange={(e) => setInputB(e.target.value)}
                 placeholder={mode === 'phone' ? 'เช่น 082-246-5659' : 'เช่น กท 5959'}
-                className="lambo-input text-lg py-3.5 border-l-2 border-l-[#29ABE2]"
+                className="lambo-input text-lg py-3.5 border-l-2 border-l-[var(--violet)]"
               />
             </div>
           </div>
         )}
 
         {inputError && (
-          <p className="text-sm text-[#ff8a80] flex items-center gap-1.5">
+          <p className="text-sm text-[var(--coral)] flex items-center gap-1.5">
             <AlertCircle className="h-4 w-4 shrink-0" />
             {inputError}
           </p>
@@ -493,7 +493,7 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
       {mode === 'name' && nameResult && (
         <div className="space-y-6">
           <div className="lambo-card border-t-2 border-t-[#FFC000] p-5 sm:p-6 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#333333] pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
               <div>
                 <p className="font-display-latin text-[11px] text-[#FFC000] tracking-[0.225px]">
                   THAI NAME &amp; TAKSA REPORT
@@ -502,40 +502,40 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
                   {nameResult.firstName} {nameResult.lastName}
                 </h3>
               </div>
-              <span className="lambo-badge bg-black border border-[#494949] text-[#FFCE3E]">
+              <span className="lambo-badge bg-[var(--sky-0)]/75 border border-[var(--line)] text-[#FFD24D]">
                 {nameResult.dayMeta.label}
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="bg-black border border-[#333333] p-4">
-                <span className="text-xs text-[#7D7D7D] block">เลขศาสตร์ชื่อตัว</span>
+              <div className="bg-[var(--sky-0)]/75 border border-[var(--line)] p-4">
+                <span className="text-xs text-[var(--muted)] block">เลขศาสตร์ชื่อตัว</span>
                 <span className="text-3xl font-semibold text-[#FFC000] mt-1 block">
                   {nameResult.firstSum}
                 </span>
-                <p className="text-sm text-[#a6a6a6] mt-2 leading-[1.7]">
+                <p className="text-sm text-[var(--muted)] mt-2 leading-[1.7]">
                   {nameResult.firstInterpretation.description}
                 </p>
               </div>
 
-              <div className="bg-black border border-[#333333] p-4">
-                <span className="text-xs text-[#7D7D7D] block">เลขศาสตร์นามสกุล</span>
-                <span className="text-3xl font-semibold text-[#29ABE2] mt-1 block">
+              <div className="bg-[var(--sky-0)]/75 border border-[var(--line)] p-4">
+                <span className="text-xs text-[var(--muted)] block">เลขศาสตร์นามสกุล</span>
+                <span className="text-3xl font-semibold text-[var(--violet)] mt-1 block">
                   {nameResult.lastName ? nameResult.lastSum : '-'}
                 </span>
-                <p className="text-sm text-[#a6a6a6] mt-2 leading-[1.7]">
+                <p className="text-sm text-[var(--muted)] mt-2 leading-[1.7]">
                   {nameResult.lastInterpretation
                     ? nameResult.lastInterpretation.description
                     : 'ไม่ได้ระบุนามสกุล'}
                 </p>
               </div>
 
-              <div className="bg-black border border-[#333333] p-4">
-                <span className="text-xs text-[#7D7D7D] block">ผลรวมชื่อ + นามสกุล</span>
+              <div className="bg-[var(--sky-0)]/75 border border-[var(--line)] p-4">
+                <span className="text-xs text-[var(--muted)] block">ผลรวมชื่อ + นามสกุล</span>
                 <span className="text-3xl font-semibold text-white mt-1 block">
                   {nameResult.totalSum}
                 </span>
-                <p className="text-sm text-[#a6a6a6] mt-2 leading-[1.7]">
+                <p className="text-sm text-[var(--muted)] mt-2 leading-[1.7]">
                   {nameResult.totalInterpretation.description}
                 </p>
               </div>
@@ -543,7 +543,7 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
 
             {/* Character-by-character table */}
             <div>
-              <p className="text-xs text-[#7D7D7D] mb-2.5">ตารางถอดค่าอักษรและทักษา (ชื่อตัว)</p>
+              <p className="text-xs text-[var(--muted)] mb-2.5">ตารางถอดค่าอักษรและทักษา (ชื่อตัว)</p>
               <div className="flex flex-wrap gap-2">
                 {nameResult.firstChars.map((item, idx) => {
                   const isKalakini = item.taksa?.key === 'kalakini';
@@ -553,13 +553,13 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
                       className={`px-3 py-2 border text-center min-w-[60px] ${
                         isKalakini
                           ? 'bg-[#281f06] border-[#FFC000]'
-                          : 'bg-black border-[#333333]'
+                          : 'bg-[var(--sky-0)]/75 border-[var(--line)]'
                       }`}
                     >
                       <div className="text-base font-semibold text-white">{item.char}</div>
                       <div className="text-xs text-[#FFC000]">= {item.value}</div>
                       {item.taksa && (
-                        <div className="text-[10px] text-[#a6a6a6] mt-0.5">
+                        <div className="text-[10px] text-[var(--muted)] mt-0.5">
                           {item.taksa.key === 'kalakini' ? 'ฝึกสติ' : item.taksa.name}
                         </div>
                       )}
@@ -570,24 +570,24 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
             </div>
 
             {/* Taksa Distribution */}
-            <div className="pt-3 border-t border-[#333333] space-y-3">
+            <div className="pt-3 border-t border-[var(--line)] space-y-3">
               <h4 className="text-base font-medium text-white">โครงสร้างทักษาอักษรไทย</h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {nameResult.taksaSummary.map((t) => (
-                  <div key={t.key} className="bg-black border border-[#333333] p-3.5 space-y-1">
+                  <div key={t.key} className="bg-[var(--sky-0)]/75 border border-[var(--line)] p-3.5 space-y-1">
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={`text-sm font-medium ${
-                          t.key === 'kalakini' ? 'text-[#FFCE3E]' : 'text-white'
+                          t.key === 'kalakini' ? 'text-[#FFD24D]' : 'text-white'
                         }`}
                       >
                         {t.name} ({t.chars.join(', ')})
                       </span>
-                      <span className="lambo-badge bg-[#202020] text-[#FFC000]">
+                      <span className="lambo-badge bg-[var(--sky-2)] text-[#FFC000]">
                         {t.count} อักษร
                       </span>
                     </div>
-                    <p className="text-xs sm:text-sm text-[#a6a6a6] leading-[1.6]">{t.desc}</p>
+                    <p className="text-xs sm:text-sm text-[var(--muted)] leading-[1.6]">{t.desc}</p>
                   </div>
                 ))}
               </div>
@@ -600,9 +600,9 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
       {mode !== 'name' && viewMode === 'single' && result && balanceA && (
         <div className="space-y-6">
           <div className="lambo-card border-t-2 border-t-[#FFC000] p-5 sm:p-6 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#333333]">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--line)]">
               <div>
-                <p className="text-xs text-[#7D7D7D]">
+                <p className="text-xs text-[var(--muted)]">
                   {result.type === 'phone' ? 'เบอร์โทรศัพท์ที่วิเคราะห์' : 'เลขทะเบียนรถที่วิเคราะห์'}
                 </p>
                 <p className="text-2xl sm:text-3xl font-medium text-white mt-1">
@@ -619,35 +619,35 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
                 </p>
               </div>
               {result.type === 'phone' && (
-                <span className="lambo-badge bg-black border border-[#FFC000] text-[#FFC000]">
+                <span className="lambo-badge bg-[var(--sky-0)]/75 border border-[#FFC000] text-[#FFC000]">
                   7 ตัวท้ายเด่น: {result.core7}
                 </span>
               )}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="bg-black border border-[#333333] p-4 sm:p-5">
+              <div className="bg-[var(--sky-0)]/75 border border-[var(--line)] p-4 sm:p-5">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-sm text-[#7D7D7D]">
+                  <span className="text-sm text-[var(--muted)]">
                     {result.type === 'phone' ? 'ผลรวมทั้งหมด (10 หลัก)' : 'ผลรวมอักษร + ตัวเลขทั้งหมด'}
                   </span>
                   <span className="text-3xl font-semibold text-[#FFC000]">{result.totalSumAll}</span>
                 </div>
-                <p className="text-sm sm:text-base text-[#F5F5F5] mt-3 leading-[1.7]">
+                <p className="text-sm sm:text-base text-[var(--ink)] mt-3 leading-[1.7]">
                   {result.sumSummary.description}
                 </p>
               </div>
 
-              <div className="bg-black border border-[#333333] p-4 sm:p-5">
+              <div className="bg-[var(--sky-0)]/75 border border-[var(--line)] p-4 sm:p-5">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-sm text-[#7D7D7D]">
+                  <span className="text-sm text-[var(--muted)]">
                     {result.type === 'phone' ? 'ผลรวม 7 ตัวท้าย' : 'ผลรวมเฉพาะตัวเลข'}
                   </span>
-                  <span className="text-3xl font-semibold text-[#29ABE2]">
+                  <span className="text-3xl font-semibold text-[var(--violet)]">
                     {result.type === 'phone' ? result.totalSumCore7 : result.digitSum}
                   </span>
                 </div>
-                <p className="text-sm sm:text-base text-[#F5F5F5] mt-3 leading-[1.7]">
+                <p className="text-sm sm:text-base text-[var(--ink)] mt-3 leading-[1.7]">
                   {result.type === 'phone'
                     ? result.core7Summary.description
                     : result.digitSumSummary.description}
@@ -657,15 +657,15 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
 
             {result.type === 'plate' && result.charBreakdown.length > 0 && (
               <div className="pt-2">
-                <p className="text-xs text-[#7D7D7D] mb-2.5">ตารางถอดค่าอักษรและตัวเลข</p>
+                <p className="text-xs text-[var(--muted)] mb-2.5">ตารางถอดค่าอักษรและตัวเลข</p>
                 <div className="flex flex-wrap gap-2">
                   {result.charBreakdown.map((item, idx) => (
                     <div
                       key={idx}
                       className={`px-3 py-2 border text-center min-w-[48px] ${
                         item.kind === 'thai'
-                          ? 'bg-[#2e2300] border-[#594300]'
-                          : 'bg-black border-[#333333]'
+                          ? 'bg-[var(--spark-soft)] border-[var(--spark-border)]'
+                          : 'bg-[var(--sky-0)]/75 border-[var(--line)]'
                       }`}
                     >
                       <div className="text-base font-semibold text-white">{item.char}</div>
@@ -681,11 +681,11 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
 
           {result.pairs.length > 0 && (
             <div className="lambo-panel p-5 sm:p-6 space-y-4">
-              <div className="flex items-center justify-between border-b border-[#333333] pb-3">
+              <div className="flex items-center justify-between border-b border-[var(--line)] pb-3">
                 <h3 className="text-base sm:text-lg font-medium text-white">
                   คู่เลขเด่น ({result.pairs.length} คู่)
                 </h3>
-                <span className="text-xs text-[#7D7D7D]">เรียงตามลำดับจากหน้าไปหลัง</span>
+                <span className="text-xs text-[var(--muted)]">เรียงตามลำดับจากหน้าไปหลัง</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -694,11 +694,11 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
                   return (
                     <div
                       key={`${p.pair}-${idx}`}
-                      className="bg-[#202020] border border-[#333333] p-4 space-y-2.5"
+                      className="bg-[var(--sky-2)] border border-[var(--line)] p-4 space-y-2.5"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-3">
-                          <span className="inline-flex h-10 w-12 items-center justify-center bg-black border border-[#FFC000] text-[#FFC000] font-semibold text-lg">
+                          <span className="inline-flex h-10 w-12 items-center justify-center bg-[var(--sky-0)]/75 border border-[#FFC000] text-[#FFC000] font-semibold text-lg">
                             {p.pair}
                           </span>
                           <span className="text-sm sm:text-base font-medium text-white">
@@ -709,7 +709,7 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
                           {tone.label}
                         </span>
                       </div>
-                      <p className="text-sm text-[#a6a6a6] leading-[1.7]">{p.meaning}</p>
+                      <p className="text-sm text-[var(--muted)] leading-[1.7]">{p.meaning}</p>
                     </div>
                   );
                 })}
@@ -739,18 +739,18 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
                     {result.formatted}
                   </p>
                 </div>
-                <span className="px-3 py-1 bg-black border border-[#FFC000] text-[#FFC000] font-semibold text-sm">
+                <span className="px-3 py-1 bg-[var(--sky-0)]/75 border border-[#FFC000] text-[#FFC000] font-semibold text-sm">
                   สมดุล {balanceA.overall}/100
                 </span>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5 text-sm">
-                <div className="bg-black border border-[#333333] p-3">
-                  <span className="text-xs text-[#7D7D7D] block">ผลรวมทั้งหมด</span>
+                <div className="bg-[var(--sky-0)]/75 border border-[var(--line)] p-3">
+                  <span className="text-xs text-[var(--muted)] block">ผลรวมทั้งหมด</span>
                   <span className="text-xl font-semibold text-[#FFC000]">{result.totalSumAll}</span>
                 </div>
-                <div className="bg-black border border-[#333333] p-3">
-                  <span className="text-xs text-[#7D7D7D] block">จุดเด่นหลัก</span>
+                <div className="bg-[var(--sky-0)]/75 border border-[var(--line)] p-3">
+                  <span className="text-xs text-[var(--muted)] block">จุดเด่นหลัก</span>
                   <span className="text-sm font-medium text-white">{balanceA.topDimension.shortLabel}</span>
                 </div>
               </div>
@@ -759,38 +759,38 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
                 {result.pairs.map((p, idx) => (
                   <span
                     key={`${p.pair}-${idx}`}
-                    className="px-2.5 py-1 bg-black border border-[#333333] text-xs text-[#F5F5F5]"
+                    className="px-2.5 py-1 bg-[var(--sky-0)]/75 border border-[var(--line)] text-xs text-[var(--ink)]"
                   >
                     <strong className="text-[#FFC000]">{p.pair}</strong> {p.label}
                   </span>
                 ))}
               </div>
 
-              <p className="text-sm text-[#a6a6a6] leading-[1.7]">{result.sumSummary.description}</p>
+              <p className="text-sm text-[var(--muted)] leading-[1.7]">{result.sumSummary.description}</p>
             </div>
 
-            <div className="lambo-card border-t-2 border-t-[#29ABE2] p-5 space-y-4">
+            <div className="lambo-card border-t-2 border-t-[var(--violet)] p-5 space-y-4">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="font-display-latin text-[11px] text-[#29ABE2] tracking-[0.225px]">
+                  <p className="font-display-latin text-[11px] text-[var(--violet)] tracking-[0.225px]">
                     OPTION B
                   </p>
                   <p className="text-xl sm:text-2xl font-medium text-white mt-1">
                     {resultB.formatted}
                   </p>
                 </div>
-                <span className="px-3 py-1 bg-black border border-[#29ABE2] text-[#29ABE2] font-semibold text-sm">
+                <span className="px-3 py-1 bg-[var(--sky-0)]/75 border border-[var(--violet)] text-[var(--violet)] font-semibold text-sm">
                   สมดุล {balanceB.overall}/100
                 </span>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5 text-sm">
-                <div className="bg-black border border-[#333333] p-3">
-                  <span className="text-xs text-[#7D7D7D] block">ผลรวมทั้งหมด</span>
-                  <span className="text-xl font-semibold text-[#29ABE2]">{resultB.totalSumAll}</span>
+                <div className="bg-[var(--sky-0)]/75 border border-[var(--line)] p-3">
+                  <span className="text-xs text-[var(--muted)] block">ผลรวมทั้งหมด</span>
+                  <span className="text-xl font-semibold text-[var(--violet)]">{resultB.totalSumAll}</span>
                 </div>
-                <div className="bg-black border border-[#333333] p-3">
-                  <span className="text-xs text-[#7D7D7D] block">จุดเด่นหลัก</span>
+                <div className="bg-[var(--sky-0)]/75 border border-[var(--line)] p-3">
+                  <span className="text-xs text-[var(--muted)] block">จุดเด่นหลัก</span>
                   <span className="text-sm font-medium text-white">{balanceB.topDimension.shortLabel}</span>
                 </div>
               </div>
@@ -799,14 +799,14 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
                 {resultB.pairs.map((p, idx) => (
                   <span
                     key={`${p.pair}-${idx}`}
-                    className="px-2.5 py-1 bg-black border border-[#333333] text-xs text-[#F5F5F5]"
+                    className="px-2.5 py-1 bg-[var(--sky-0)]/75 border border-[var(--line)] text-xs text-[var(--ink)]"
                   >
-                    <strong className="text-[#29ABE2]">{p.pair}</strong> {p.label}
+                    <strong className="text-[var(--violet)]">{p.pair}</strong> {p.label}
                   </span>
                 ))}
               </div>
 
-              <p className="text-sm text-[#a6a6a6] leading-[1.7]">{resultB.sumSummary.description}</p>
+              <p className="text-sm text-[var(--muted)] leading-[1.7]">{resultB.sumSummary.description}</p>
             </div>
           </div>
 
@@ -830,7 +830,7 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
         <div className="space-y-6">
           <div className="lambo-panel p-5 sm:p-6 space-y-4">
             <div>
-              <p className="font-display-latin text-[11px] text-[#7D7D7D] tracking-[0.2px]">
+              <p className="font-display-latin text-[11px] text-[var(--muted)] tracking-[0.2px]">
                 DEEP ADVISORY
               </p>
               <h3 className="text-base sm:text-lg font-medium text-white flex items-center gap-2 mt-0.5">
@@ -871,7 +871,7 @@ export default function NumerologyTab({ settings, onOpenSettings, onSaveHistory 
             </button>
 
             {aiError && (
-              <div className="bg-[#291614] border border-[#59302d] p-4 text-sm text-[#ff8a80] flex items-start gap-2.5">
+              <div className="bg-[#FF8A80]/15 border border-[var(--coral)]/45 p-4 text-sm text-[var(--coral)] flex items-start gap-2.5">
                 <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{aiError}</span>
               </div>

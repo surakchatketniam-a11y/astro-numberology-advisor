@@ -30,7 +30,7 @@ function PersonCard({ title, accent, value, onChange }) {
 
   return (
     <div className={`lambo-card border-t-2 ${accent} p-5 space-y-4`}>
-      <p className="font-display-latin text-[11px] text-[#7D7D7D] tracking-[0.2px]">{title}</p>
+      <p className="font-display-latin text-[11px] text-[var(--muted)] tracking-[0.2px]">{title}</p>
       <ProfileBar
         current={{ day, month: value.month, yearAD: value.yearAD, birthTime: value.birthTime, birthProvince: '' }}
         defaultName={value.name}
@@ -52,7 +52,7 @@ function PersonCard({ title, accent, value, onChange }) {
           className="lambo-input px-2! text-sm"
         >
           {Array.from({ length: maxDay }, (_, i) => i + 1).map((d) => (
-            <option key={d} value={d} className="bg-black text-white">
+            <option key={d} value={d} className="bg-[var(--sky-0)]/75 text-white">
               {d}
             </option>
           ))}
@@ -64,7 +64,7 @@ function PersonCard({ title, accent, value, onChange }) {
           className="lambo-input px-2! text-sm"
         >
           {THAI_MONTHS.map((m, i) => (
-            <option key={m} value={i + 1} className="bg-black text-white">
+            <option key={m} value={i + 1} className="bg-[var(--sky-0)]/75 text-white">
               {m}
             </option>
           ))}
@@ -76,14 +76,14 @@ function PersonCard({ title, accent, value, onChange }) {
           className="lambo-input px-2! text-sm"
         >
           {years.map((y) => (
-            <option key={y} value={y} className="bg-black text-white">
+            <option key={y} value={y} className="bg-[var(--sky-0)]/75 text-white">
               {y + 543}
             </option>
           ))}
         </select>
       </div>
       <div>
-        <label className="block text-sm text-[#7D7D7D] mb-2 flex items-center gap-1.5">
+        <label className="block text-sm text-[var(--muted)] mb-2 flex items-center gap-1.5">
           <Clock className="h-4 w-4" /> เวลาเกิด (ไม่บังคับ — ให้ราศีจันทร์แม่นขึ้น)
         </label>
         <input
@@ -195,7 +195,7 @@ export default function CompatibilityTab({ settings, onOpenSettings, onSaveHisto
   return (
     <div className="space-y-6">
       <form onSubmit={handleAnalyze} className="lambo-panel p-5 sm:p-8 space-y-6">
-        <div className="border-b border-[#333333] pb-4">
+        <div className="border-b border-[var(--line)] pb-4">
           <p className="font-display-latin text-xs text-[#FFC000] tracking-[0.225px] mb-1">
             COMPATIBILITY ENGINE
           </p>
@@ -203,14 +203,14 @@ export default function CompatibilityTab({ settings, onOpenSettings, onSaveHisto
             <Heart className="h-5 w-5 text-[#FFC000] shrink-0" />
             ดูคู่ความเข้ากัน
           </h2>
-          <p className="text-sm sm:text-base text-[#7D7D7D] mt-1">
+          <p className="text-sm sm:text-base text-[var(--muted)] mt-1">
             เทียบราศีอาทิตย์ ราศีจันทร์ ธาตุ และเลขรหัสชีวิตของสองคน คำนวณจากตำแหน่งดาวจริงแบบออฟไลน์
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <PersonCard title="PERSON 01" accent="border-t-[#FFC000]" value={a} onChange={setA} />
-          <PersonCard title="PERSON 02" accent="border-t-[#29ABE2]" value={b} onChange={setB} />
+          <PersonCard title="PERSON 02" accent="border-t-[var(--violet)]" value={b} onChange={setB} />
         </div>
 
         <button
@@ -227,12 +227,12 @@ export default function CompatibilityTab({ settings, onOpenSettings, onSaveHisto
           <div className="lambo-card border-t-2 border-t-[#FFC000] p-5 sm:p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="min-w-0">
-                <p className="text-sm text-[#7D7D7D]">
+                <p className="text-sm text-[var(--muted)]">
                   {nameA} &amp; {nameB}
                 </p>
                 <h3 className="text-xl sm:text-2xl font-medium text-white mt-1">{result.label}</h3>
               </div>
-              <div className="px-5 py-3 bg-black border border-[#FFC000] text-center">
+              <div className="px-5 py-3 bg-[var(--sky-0)]/75 border border-[#FFC000] text-center">
                 <span className="text-3xl font-semibold text-[#FFC000]">{result.percent}</span>
                 <span className="text-sm text-[#FFC000]">%</span>
               </div>
@@ -240,13 +240,13 @@ export default function CompatibilityTab({ settings, onOpenSettings, onSaveHisto
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
               {[result.a, result.b].map((p, i) => (
-                <div key={i} className="bg-black border border-[#333333] p-4 space-y-1">
+                <div key={i} className="bg-[var(--sky-0)]/75 border border-[var(--line)] p-4 space-y-1">
                   <p className="font-medium text-white">{i === 0 ? nameA : nameB}</p>
-                  <p className="text-[#a6a6a6]">
+                  <p className="text-[var(--muted)]">
                     {p.sunSign.thName} ({p.sunSign.element}) • จันทร์{p.moonSign.thName.replace('ราศี', '')}
                     {p.moonUncertain ? ' (โดยประมาณ)' : ''} • เลขชีวิต {p.lifePath}
                   </p>
-                  <p className="text-[#7D7D7D]">
+                  <p className="text-[var(--muted)]">
                     {p.formattedDateTH} • {p.dayOfWeek.name}
                   </p>
                 </div>
@@ -259,18 +259,18 @@ export default function CompatibilityTab({ settings, onOpenSettings, onSaveHisto
                   <div className="flex items-center justify-between text-sm">
                     <span className="font-medium text-white">
                       {d.label}
-                      {d.approx && <span className="text-[#7D7D7D] font-normal"> (โดยประมาณ)</span>}
+                      {d.approx && <span className="text-[var(--muted)] font-normal"> (โดยประมาณ)</span>}
                     </span>
                     <span className="text-[#FFC000]">{d.score}%</span>
                   </div>
                   <Meter score={d.score} />
-                  <p className="text-sm text-[#a6a6a6] leading-[1.6]">{d.note}</p>
+                  <p className="text-sm text-[var(--muted)] leading-[1.6]">{d.note}</p>
                 </div>
               ))}
             </div>
 
             {result.notes.map((n) => (
-              <p key={n} className="text-sm text-[#7D7D7D]">
+              <p key={n} className="text-sm text-[var(--muted)]">
                 * {n}
               </p>
             ))}
@@ -278,38 +278,38 @@ export default function CompatibilityTab({ settings, onOpenSettings, onSaveHisto
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="lambo-card p-5 space-y-3">
-              <p className="text-sm font-medium text-[#4ade80] flex items-center gap-2">
+              <p className="text-sm font-medium text-[var(--mint)] flex items-center gap-2">
                 <ThumbsUp className="h-4 w-4" /> จุดเกื้อหนุน
               </p>
               {result.strengths.length ? (
-                <ul className="space-y-2 text-sm text-[#F5F5F5] leading-[1.6] list-disc pl-5">
+                <ul className="space-y-2 text-sm text-[var(--ink)] leading-[1.6] list-disc pl-5">
                   {result.strengths.map((t) => (
                     <li key={t}>{t}</li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-sm text-[#7D7D7D]">ความต่างคือโอกาสเรียนรู้ที่จะเติบโตไปด้วยกัน</p>
+                <p className="text-sm text-[var(--muted)]">ความต่างคือโอกาสเรียนรู้ที่จะเติบโตไปด้วยกัน</p>
               )}
             </div>
             <div className="lambo-card p-5 space-y-3">
-              <p className="text-sm font-medium text-[#FFCE3E] flex items-center gap-2">
+              <p className="text-sm font-medium text-[#FFD24D] flex items-center gap-2">
                 <Heart className="h-4 w-4" /> จุดที่ควรเข้าใจกัน
               </p>
               {result.cares.length ? (
-                <ul className="space-y-2 text-sm text-[#F5F5F5] leading-[1.6] list-disc pl-5">
+                <ul className="space-y-2 text-sm text-[var(--ink)] leading-[1.6] list-disc pl-5">
                   {result.cares.map((t) => (
                     <li key={t}>{t}</li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-sm text-[#7D7D7D]">ไม่พบจุดที่ต้องระวังเป็นพิเศษ</p>
+                <p className="text-sm text-[var(--muted)]">ไม่พบจุดที่ต้องระวังเป็นพิเศษ</p>
               )}
             </div>
           </div>
 
           <div className="lambo-panel p-5 sm:p-6">
-            <p className="text-xs font-medium text-[#FFCE3E] mb-2">แนวทางสำหรับทั้งคู่</p>
-            <ol className="space-y-1.5 text-base text-[#F5F5F5] list-decimal pl-5 leading-[1.6]">
+            <p className="text-xs font-medium text-[#FFD24D] mb-2">แนวทางสำหรับทั้งคู่</p>
+            <ol className="space-y-1.5 text-base text-[var(--ink)] list-decimal pl-5 leading-[1.6]">
               {result.tips.map((t) => (
                 <li key={t}>{t}</li>
               ))}
@@ -343,12 +343,12 @@ export default function CompatibilityTab({ settings, onOpenSettings, onSaveHisto
                 onClick={handleStop}
                 className="lambo-btn-ghost w-full px-5 py-3 text-sm font-medium flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Square className="h-3.5 w-3.5 text-[#ff8a80]" />
+                <Square className="h-3.5 w-3.5 text-[var(--coral)]" />
                 หยุดการวิเคราะห์
               </button>
             )}
             {aiError && (
-              <div className="bg-[#291614] border border-[#59302d] p-4 text-sm text-[#ff8a80] flex items-start gap-2.5">
+              <div className="bg-[#FF8A80]/15 border border-[var(--coral)]/45 p-4 text-sm text-[var(--coral)] flex items-start gap-2.5">
                 <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{aiError}</span>
               </div>

@@ -35,7 +35,7 @@ export default function NumerologyBalanceChart({
 
   return (
     <div className="lambo-panel p-5 sm:p-6 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#333333] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
         <div>
           <p className="font-display-latin text-[11px] text-[#FFC000] tracking-[0.225px]">
             5-DIMENSION ENERGY BALANCE
@@ -55,7 +55,7 @@ export default function NumerologyBalanceChart({
           {secondary && (
             <div className="flex items-center gap-2">
               <span className="h-3 w-3 bg-[#29ABE2] inline-block" />
-              <span className="text-[#29ABE2] font-medium">
+              <span className="text-[var(--violet)] font-medium">
                 {secondaryLabel} ({secondary.overall}/100)
               </span>
             </div>
@@ -65,7 +65,7 @@ export default function NumerologyBalanceChart({
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
         {/* Sharp Pentagon Radar SVG */}
-        <div className="md:col-span-5 flex justify-center bg-black border border-[#262626] p-3">
+        <div className="md:col-span-5 flex justify-center bg-[var(--sky-0)]/75 border border-[var(--line-soft)] p-3">
           <svg
             viewBox={`0 0 ${size} ${size}`}
             className="w-full max-w-[270px] h-auto"
@@ -160,20 +160,20 @@ export default function NumerologyBalanceChart({
             return (
               <div key={dim.key} className="space-y-1.5">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-[#F5F5F5]">{dim.label}</span>
+                  <span className="text-[var(--ink)]">{dim.label}</span>
                   <div className="flex items-center gap-3 font-medium">
                     <span className="text-[#FFC000]">{valA}</span>
                     {valB !== null && (
                       <>
                         <span className="text-[#494949]">/</span>
-                        <span className="text-[#29ABE2]">{valB}</span>
+                        <span className="text-[var(--violet)]">{valB}</span>
                       </>
                     )}
                   </div>
                 </div>
 
                 {/* Primary Bar */}
-                <div className="h-2 bg-black border border-[#262626] overflow-hidden">
+                <div className="h-2 bg-[var(--sky-0)]/75 border border-[var(--line-soft)] overflow-hidden">
                   <div
                     className="h-full bg-[#FFC000]"
                     style={{ width: `${valA}%` }}
@@ -182,7 +182,7 @@ export default function NumerologyBalanceChart({
 
                 {/* Secondary Bar (Compare Mode) */}
                 {valB !== null && (
-                  <div className="h-2 bg-black border border-[#262626] overflow-hidden">
+                  <div className="h-2 bg-[var(--sky-0)]/75 border border-[var(--line-soft)] overflow-hidden">
                     <div
                       className="h-full bg-[#29ABE2]"
                       style={{ width: `${valB}%` }}

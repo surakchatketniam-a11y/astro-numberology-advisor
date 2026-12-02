@@ -10,6 +10,7 @@ import {
   Hash,
   Heart,
   Image as ImageIcon,
+  Layers,
   Sparkles,
   Trash2,
   X,
@@ -21,6 +22,7 @@ const CATEGORY_META = {
   zodiac: { label: 'เช็กราศี & ดวงชะตา', icon: Sparkles },
   daily: { label: 'ดวงรายวัน', icon: CalendarDays },
   monthly: { label: 'ดวงรายเดือน', icon: CalendarRange },
+  tarot: { label: 'ดูดวงไพ่ทาโรต์', icon: Layers },
   compat: { label: 'ดูคู่ความเข้ากัน', icon: Heart },
   numerology: { label: 'วิเคราะห์เลขศาสตร์', icon: Hash },
   image: { label: 'วิเคราะห์ภาพคำทำนาย', icon: ImageIcon },
@@ -88,19 +90,19 @@ export default function HistoryModal({ isOpen, onClose, history, onDelete, onCle
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-black/80"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-[#05081F]/80 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="history-modal-title"
     >
       <div className="lambo-panel border-t-2 border-t-[#FFC000] w-full sm:max-w-2xl max-h-[88dvh] flex flex-col overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#333333] bg-[#181818]">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--line)] bg-[var(--sky-1)]">
           <div className="flex items-center gap-3">
-            <span className="h-10 w-10 bg-[#202020] border border-[#333333] flex items-center justify-center text-[#FFC000]">
+            <span className="h-10 w-10 bg-[var(--sky-2)] border border-[var(--line)] flex items-center justify-center text-[#FFC000]">
               <Clock className="h-4 w-4" />
             </span>
             <div>
-              <p className="font-display-latin text-[11px] text-[#7D7D7D] tracking-[0.2px]">
+              <p className="font-display-latin text-[11px] text-[var(--muted)] tracking-[0.2px]">
                 ARCHIVE LOG
               </p>
               <h2 id="history-modal-title" className="text-base sm:text-lg font-medium text-white">
@@ -114,7 +116,7 @@ export default function HistoryModal({ isOpen, onClose, history, onDelete, onCle
               type="button"
               onClick={handleExport}
               disabled={history.length === 0}
-              className="h-9 px-3 inline-flex items-center gap-1.5 text-xs sm:text-sm text-[#a6a6a6] hover:text-white hover:bg-[#202020] border border-[#333333] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="h-9 px-3 inline-flex items-center gap-1.5 text-xs sm:text-sm text-[var(--muted)] hover:text-white hover:bg-[var(--sky-2)] border border-[var(--line)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
               aria-label="สำรองประวัติเป็นไฟล์"
             >
               <Download className="h-4 w-4" />
@@ -123,7 +125,7 @@ export default function HistoryModal({ isOpen, onClose, history, onDelete, onCle
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="h-9 px-3 inline-flex items-center gap-1.5 text-xs sm:text-sm text-[#a6a6a6] hover:text-white hover:bg-[#202020] border border-[#333333] transition-colors cursor-pointer"
+              className="h-9 px-3 inline-flex items-center gap-1.5 text-xs sm:text-sm text-[var(--muted)] hover:text-white hover:bg-[var(--sky-2)] border border-[var(--line)] transition-colors cursor-pointer"
               aria-label="นำเข้าประวัติจากไฟล์"
             >
               <Upload className="h-4 w-4" />
@@ -140,7 +142,7 @@ export default function HistoryModal({ isOpen, onClose, history, onDelete, onCle
               <button
                 type="button"
                 onClick={onClearAll}
-                className="text-xs sm:text-sm text-[#ff8a80] hover:bg-[#291614] border border-transparent hover:border-[#59302d] px-3 py-1.5 transition-colors cursor-pointer"
+                className="text-xs sm:text-sm text-[var(--coral)] hover:bg-[#FF8A80]/15 border border-transparent hover:border-[var(--coral)]/45 px-3 py-1.5 transition-colors cursor-pointer"
               >
                 ล้างทั้งหมด
               </button>
@@ -148,7 +150,7 @@ export default function HistoryModal({ isOpen, onClose, history, onDelete, onCle
             <button
               type="button"
               onClick={onClose}
-              className="h-10 w-10 flex items-center justify-center text-[#969696] hover:text-white hover:bg-[#202020] transition-colors cursor-pointer"
+              className="h-10 w-10 flex items-center justify-center text-[var(--muted)] hover:text-white hover:bg-[var(--sky-2)] transition-colors cursor-pointer"
               aria-label="ปิดหน้าต่างประวัติ"
             >
               <X className="h-5 w-5" />
@@ -161,20 +163,20 @@ export default function HistoryModal({ isOpen, onClose, history, onDelete, onCle
             role="status"
             className={`px-5 py-2.5 text-sm border-b ${
               notice.kind === 'ok'
-                ? 'bg-[#0d1f15] border-[#1f5c3a] text-[#4ade80]'
-                : 'bg-[#291614] border-[#59302d] text-[#ff8a80]'
+                ? 'bg-[var(--mint-soft)] border-[var(--mint)]/45 text-[var(--mint)]'
+                : 'bg-[#FF8A80]/15 border-[var(--coral)]/45 text-[var(--coral)]'
             }`}
           >
             {notice.text}
           </div>
         )}
 
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 bg-black">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 bg-[var(--sky-0)]/75">
           {history.length === 0 ? (
-            <div className="lambo-panel p-12 text-center text-[#7D7D7D]">
+            <div className="lambo-panel p-12 text-center text-[var(--muted)]">
               <Clock className="h-10 w-10 mx-auto mb-3 text-[#494949]" />
               <p className="text-base font-medium text-white">ยังไม่มีประวัติการวิเคราะห์</p>
-              <p className="text-sm text-[#7D7D7D] mt-1">
+              <p className="text-sm text-[var(--muted)] mt-1">
                 เมื่อคุณคำนวณราศี เลขศาสตร์ หรือวิเคราะห์ด้วย AI ระบบจะบันทึกไว้ที่นี่โดยอัตโนมัติ
               </p>
             </div>
@@ -187,7 +189,7 @@ export default function HistoryModal({ isOpen, onClose, history, onDelete, onCle
               return (
                 <div
                   key={item.id}
-                  className="bg-[#181818] border border-[#333333] hover:border-[#494949] transition-colors"
+                  className="bg-[var(--sky-1)] border border-[var(--line)] hover:border-[var(--line)] transition-colors"
                 >
                   <div className="p-4 flex items-start justify-between gap-3">
                     <button
@@ -195,20 +197,20 @@ export default function HistoryModal({ isOpen, onClose, history, onDelete, onCle
                       onClick={() => setExpandedId(isExpanded ? null : item.id)}
                       className="flex-1 text-left flex items-start gap-3 cursor-pointer min-w-0"
                     >
-                      <span className="mt-0.5 h-9 w-9 bg-[#202020] border border-[#333333] flex items-center justify-center shrink-0 text-[#FFC000]">
+                      <span className="mt-0.5 h-9 w-9 bg-[var(--sky-2)] border border-[var(--line)] flex items-center justify-center shrink-0 text-[#FFC000]">
                         <Icon className="h-4 w-4" />
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-xs font-medium text-[#FFCE3E]">
+                          <span className="text-xs font-medium text-[#FFD24D]">
                             {meta.label}
                           </span>
                           {item.isAI && (
-                            <span className="lambo-badge bg-[#2e2300] text-[#FFC000] border border-[#594300]">
+                            <span className="lambo-badge bg-[var(--spark-soft)] text-[#FFC000] border border-[var(--spark-border)]">
                               Gemini AI
                             </span>
                           )}
-                          <span className="text-xs text-[#7D7D7D]">
+                          <span className="text-xs text-[var(--muted)]">
                             {formatThaiDateTime(item.createdAt)}
                           </span>
                         </div>
@@ -216,12 +218,12 @@ export default function HistoryModal({ isOpen, onClose, history, onDelete, onCle
                           {item.title}
                         </p>
                         {item.subtitle && (
-                          <p className="text-sm text-[#a6a6a6] mt-0.5 break-words">
+                          <p className="text-sm text-[var(--muted)] mt-0.5 break-words">
                             {item.subtitle}
                           </p>
                         )}
                       </div>
-                      <span className="text-[#969696] mt-1 shrink-0">
+                      <span className="text-[var(--muted)] mt-1 shrink-0">
                         {isExpanded ? (
                           <ChevronUp className="h-4 w-4" />
                         ) : (
@@ -233,7 +235,7 @@ export default function HistoryModal({ isOpen, onClose, history, onDelete, onCle
                     <button
                       type="button"
                       onClick={() => onDelete(item.id)}
-                      className="h-9 w-9 flex items-center justify-center text-[#7D7D7D] hover:text-[#ff8a80] hover:bg-[#291614] transition-colors cursor-pointer shrink-0"
+                      className="h-9 w-9 flex items-center justify-center text-[var(--muted)] hover:text-[var(--coral)] hover:bg-[#FF8A80]/15 transition-colors cursor-pointer shrink-0"
                       aria-label="ลบรายการนี้"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -241,9 +243,9 @@ export default function HistoryModal({ isOpen, onClose, history, onDelete, onCle
                   </div>
 
                   {isExpanded && (
-                    <div className="px-4 pb-4 pt-3 border-t border-[#262626] space-y-4">
+                    <div className="px-4 pb-4 pt-3 border-t border-[var(--line-soft)] space-y-4">
                       {item.analysis && (
-                        <div className="bg-black border border-[#333333] p-4 text-sm sm:text-base text-[#F5F5F5] whitespace-pre-wrap leading-[1.7] max-h-64 overflow-y-auto">
+                        <div className="bg-[var(--sky-0)]/75 border border-[var(--line)] p-4 text-sm sm:text-base text-[var(--ink)] whitespace-pre-wrap leading-[1.7] max-h-64 overflow-y-auto">
                           {item.analysis}
                         </div>
                       )}
